@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<title>Going back to the previous version · Nizho help</title>
+<link rel="canonical" href="https://nizho-os.github.io/nizhoweb/docs/recovery.html">
+<meta name="description" content="What Nizho keeps when it updates, what going back changes, and what to do when an update goes wrong.">
+<!-- Made by tools/import-help.py from docs/RECOVERY.md in nizho-os/nizho. Edit that file, not this one. -->
+<style>
+:root {
+  --bg: #ffffff; --bg-2: #f5f6f8; --ink: #111317; --ink-2: #4a505b; --line: #e3e6eb;
+  --accent: #0e8a5f; --warn: #a35a00; --info: #2f6db3; --pill-bg: #111317; --pill-fg: #ffffff;
+  --serif: "Noto Serif", "Source Serif Pro", Georgia, serif;
+  --sans: Inter, "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Noto Sans Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand .mk-l { display: none; }
+  :root:not([data-theme="light"]) .brand .mk-d { display: block; }
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --bg-2: #181b20; --ink: #eef0f3; --ink-2: #a8afba; --line: #2a2e35;
+    --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
+  }
+}
+:root[data-theme="dark"] .brand .mk-l { display: none; }
+:root[data-theme="dark"] .brand .mk-d { display: block; }
+:root[data-theme="dark"] {
+  --bg: #111317; --bg-2: #181b20; --ink: #eef0f3; --ink-2: #a8afba; --line: #2a2e35;
+  --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
+}
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; background: var(--bg); padding: 8px 12px; z-index: 9; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: clamp(36px, 5.4vw, 54px); line-height: 1.1; }
+h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.15; }
+h3 { font-size: 19px; line-height: 1.35; margin: 0; }
+p, ul, pre, figure { margin: 0; }
+code, pre { font-family: var(--mono); }
+code { font-size: 0.92em; }
+
+header.site { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.site .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.brand img { height: 22px; width: auto; display: block; }
+.brand .mk-d { display: none; }
+.where { color: var(--ink-2); font-size: 15px; padding-left: 16px; border-left: 1px solid var(--line); }
+nav.main { margin-left: auto; display: flex; gap: 22px; font-size: 15px; align-items: center; flex-wrap: wrap; }
+nav.main a { color: var(--ink-2); text-decoration: none; padding: 8px 0; }
+nav.main a:hover { color: var(--ink); }
+.theme { background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font: 14px var(--sans); cursor: pointer; min-height: 32px; }
+
+.layout { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+aside.toc { position: sticky; top: 88px; padding: 48px 0; font-size: 15px; }
+aside.toc h2 { font: 600 14px/1.4 var(--sans); color: var(--ink-2); margin: 0 0 10px; letter-spacing: 0; }
+aside.toc ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+aside.toc a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
+aside.toc a:hover { color: var(--ink); background: var(--bg-2); }
+aside.toc a[aria-current="true"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+aside.toc .group + .group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+aside.toc .aside-note { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+
+main { padding: 48px 0 96px; min-width: 0; }
+.measure { max-width: 62ch; }
+.lead { margin-top: 18px; font-size: 19px; color: var(--ink-2); }
+.legend { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--ink-2); }
+.dot.ok { background: var(--accent); } .dot.exp { background: var(--info); } .dot.no { background: none; border: 1.5px solid var(--ink-2); } .dot.warn { background: var(--warn); }
+
+section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+section > p, section > .measure > p { color: var(--ink); }
+section p + p { margin-top: 14px; }
+.body { margin-top: 18px; }
+h3 { margin-top: 40px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+h3 + p, h3 + ul { margin-top: 10px; }
+.label { font: 600 13px var(--sans); color: var(--ink-2); }
+.label.ok { color: var(--accent); } .label.warn { color: var(--warn); } .label.exp { color: var(--info); }
+.muted { color: var(--ink-2); }
+
+.aside { margin-top: 28px; background: var(--bg-2); border-radius: 12px; padding: 22px 24px; }
+.aside h3 { margin-top: 0; font-size: 16px; }
+.aside pre { margin-top: 12px; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.aside p { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+
+pre.code { margin-top: 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.75; overflow-x: auto; color: var(--ink); }
+.warnline { margin-top: 12px; font-size: 15px; color: var(--warn); }
+/* Smaller text gets its own measure, so it stays under about 75 characters a line. */
+.warnline, .aside p, p.muted { max-width: 60ch; }
+
+ul.plain { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+ul.plain li { display: flex; gap: 12px; color: var(--ink-2); }
+ul.plain li .dot { margin-top: 9px; }
+ul.plain strong { color: var(--ink); font-weight: 600; }
+
+table.proof { width: 100%; max-width: 940px; margin-top: 28px; border-collapse: collapse; font-size: 15px; }
+table.proof td:nth-child(2) { max-width: 54ch; }
+table.proof th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+table.proof td { vertical-align: top; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+table.proof td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+table.proof td:last-child { width: 9rem; padding-right: 0; }
+table.proof .state { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) {
+  table.proof thead { position: absolute; left: -999px; }
+  table.proof, table.proof tbody, table.proof tr, table.proof td { display: block; width: auto !important; }
+  table.proof tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.proof td { border: 0; padding: 2px 0; }
+  table.proof td:last-child { padding-top: 8px; }
+}
+
+figure.stack { margin-top: 28px; background: var(--bg-2); border-radius: 12px; padding: 22px 24px; }
+figure.stack pre { font-size: 14px; line-height: 1.95; overflow-x: auto; }
+figure.stack figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+/* On the grey panels the green reads at 4.0:1, so links there use the text colour (still underlined). */
+figure.stack a, .aside a { color: var(--ink); }
+
+.cols { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+.cols h3 { margin-top: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.cols ul { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); font-size: 15px; }
+
+details { border-bottom: 1px solid var(--line); }
+details summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; color: var(--ink-2); font-weight: 400; font-size: 20px; line-height: 1; transition: transform .2s ease-out; }
+details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+details p { padding-bottom: 20px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { details summary::after { transition: none; } }
+
+.next { margin-top: 72px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.next p:first-child { font-family: var(--serif); font-size: 22px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.pill { display: inline-block; background: var(--pill-bg); color: var(--pill-fg); border-radius: 999px; padding: 11px 22px; font-weight: 600; text-decoration: none; }
+.pill.quiet { background: none; color: var(--ink); border: 1px solid var(--line); }
+
+footer.site { border-top: 1px solid var(--line); }
+footer.site .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); }
+footer.site a { color: var(--ink-2); padding: 6px 0; }
+footer.site .end { margin-left: auto; }
+
+@media (max-width: 880px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  aside.toc { position: static; padding: 28px 0 0; }
+  aside.toc .group + .group, aside.toc .aside-note { display: none; }
+  aside.toc ul { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  aside.toc a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  main { padding-top: 28px; }
+  .where { display: none; }
+  /* On a phone the header wraps to two rows, so it scrolls away instead of covering the page. */
+  header.site { position: static; }
+  nav.main { margin-left: 0; gap: 4px 18px; }
+}
+.md { max-width: 76ch; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
+.md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.md h3 { margin-top: 32px; }
+.md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
+.md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
+.md .tw { overflow-x: auto; }
+.md table { border-collapse: collapse; font-size: 15px; width: 100%; }
+.md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.md td:first-child { font-weight: 600; }
+.src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
+aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Nizho home">
+      <img class="mk-l" src="../img/nizho-mark.png" alt="" width="27" height="22"><img class="mk-d" src="../img/nizho-mark-on-dark.png" alt="" width="27" height="22">
+      <span>Nizho</span>
+    </a>
+    <span class="where">Help</span>
+    <nav class="main" aria-label="Site">
+      <a href="./">Documentation</a>
+      <a href="../#honest">What we can show</a>
+      <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">Dark</button>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc">
+    <nav aria-label="Help pages">
+      <div class="group">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="recovery.html" aria-current="page">Going back to the previous version</a></li>
+          <li><a href="hardware.html">Hardware</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main id="main">
+    <h1>Going back to the previous version</h1>
+    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/RECOVERY.md">docs/RECOVERY.md</a> (the parts written for people using Nizho) at commit
+      <code>66c4606</code>. The full document is the reference.</p>
+    <div class="md">
+<p>Status on 2026-11-10. Read this before trusting any line below.</p>
+<ul>
+<li>The automatic rollback tests in <a href="https://github.com/nizho-os/nizho/blob/main/docs/RELEASE-VALIDATION.md">RELEASE-VALIDATION.md</a> were run in
+  October 2026 in virtual machines, on images built before the project was renamed to Nizho. They
+  have not been repeated on an image published as <code>ghcr.io/nizho-os/nizho</code>.</li>
+<li>No rollback has been tested on a real computer.</li>
+<li>The Nizho health checks described here are new. Their logic is tested with fake commands
+  (<code>scripts/test-greenboot-checks.py</code>). They have not run under greenboot on a booted Nizho, and no
+  rollback caused by them has been observed.</li>
+</ul>
+<h2>What Nizho keeps</h2>
+<p>Nizho installs each update next to the version you are using. The version you had stays on the
+disk as the previous version. Going back means starting the computer from that previous version.
+Only one previous version is kept.</p>
+<h2>What going back changes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part of the computer</th>
+<th>What happens when you go back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The system (<code>/usr</code>: programs and libraries that come with Nizho)</td>
+<td>Returns to the previous version.</td>
+</tr>
+<tr>
+<td>Your files (<code>/home</code>)</td>
+<td>Not touched. Nothing is restored and nothing is removed.</td>
+</tr>
+<tr>
+<td>Other data in <code>/var</code> (Flatpak apps and their data, logs)</td>
+<td>Not touched.</td>
+</tr>
+<tr>
+<td>System settings in <code>/etc</code></td>
+<td>Each version has its own copy. You get the previous version's copy as it was when you last used that version. Settings you changed after the update stay with the newer version.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Going back is not a backup. It does not bring back a deleted file. It does not undo what a newer
+app did to its own data, so an older app may fail to read data that a newer one rewrote. For your
+files, use <a href="https://github.com/nizho-os/nizho/blob/main/docs/BACKUP.md">BACKUP.md</a>.</p>
+<p>The <code>/etc</code> row comes from the ostree and bootc documentation
+(<a href="https://ostreedev.github.io/ostree/deployment/">ostree deployments</a>,
+<a href="https://bootc-dev.github.io/bootc/filesystem.html">bootc filesystem</a>). Nizho has tested two
+files in <code>/home</code> and <code>/var</code> across a rollback in a VM, and has not tested <code>/etc</code>.</p>
+<h2>What is covered and what is not</h2>
+<p>"VM, before the rename" means the October 2026 tests named at the top.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem after an update</th>
+<th>Covered?</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel panic, or a stop before the login screen can start</td>
+<td>Yes, by GRUB's boot counter and the boot options <code>panic=10 rd.shell=0 rd.emergency=reboot</code></td>
+<td>VM, before the rename. Not on Nizho, not on hardware.</td>
+</tr>
+<tr>
+<td>A required greenboot check fails</td>
+<td>Yes, after 3 starts</td>
+<td>VM, before the rename, with a test check that always fails.</td>
+</tr>
+<tr>
+<td>Login screen service failed or restarting in a loop</td>
+<td>Yes, since this change</td>
+<td>Script logic only. Before this change it was not detected.</td>
+</tr>
+<tr>
+<td>Black screen while every service looks healthy</td>
+<td>No</td>
+<td>The checks ask systemd, and cannot see the screen.</td>
+</tr>
+<tr>
+<td>Bad graphics driver</td>
+<td>Only if it makes <code>sddm.service</code> fail. A wrong or frozen picture is not detected. The check is skipped when no graphics device appears.</td>
+<td>Script logic only.</td>
+</tr>
+<tr>
+<td>Privacy daemon cannot start</td>
+<td>Yes, since this change</td>
+<td>Script logic only.</td>
+</tr>
+<tr>
+<td>Download interrupted</td>
+<td>bootc is designed to leave the running version untouched until a download is complete.</td>
+<td>Not tested by Nizho.</td>
+</tr>
+<tr>
+<td>Power lost or <code>/boot</code> full while the update is applied at shutdown</td>
+<td>The computer starts the version it had. <code>nizho-stale-trigger-check</code> stops greenboot from going back one version too far.</td>
+<td>VM, before the rename, with a forced failure. Real power loss and a really full <code>/boot</code> were not tested.</td>
+</tr>
+<tr>
+<td>Power lost while files are being written to the boot partition</td>
+<td>Unknown</td>
+<td>Not tested.</td>
+</tr>
+<tr>
+<td>First start of a new install fails</td>
+<td>No. There is no previous version. Reinstall from the USB stick.</td>
+<td>Not tested.</td>
+</tr>
+<tr>
+<td>Wrong clock</td>
+<td>No rollback. Secure connections can fail until the clock is right, so updates may not download.</td>
+<td>Not tested for updates.</td>
+</tr>
+<tr>
+<td>Boot loader damaged, or the firmware cannot find it</td>
+<td>No. Nothing in Nizho repairs it. Start from the install USB stick.</td>
+<td>Not tested.</td>
+</tr>
+<tr>
+<td>An app or the desktop breaks after you log in</td>
+<td>No. The checks end before login. Go back by hand.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>What to do</h2>
+<p><strong>The computer restarts a few times after an update and then works.</strong> It went back on its own.
+Open Updates to see which version is installed. Your files are as you left them.</p>
+<p><strong>The computer works but something is wrong since the update.</strong> Open Updates and choose "Use the
+previous version after restart", then restart. In a terminal the same thing is:</p>
+<pre><code>sudo bootc rollback
+</code></pre>
+<p>Then restart.</p>
+<p><strong>The screen stays black or the login screen never appears.</strong></p>
+<ol>
+<li>Hold the power button until the computer turns off. Turn it on again.</li>
+<li>When the boot menu appears, pick the second entry with the arrow keys and press Enter. That is
+   the previous version. If no menu appears, turn the computer on again and press Esc several
+   times as soon as it starts.</li>
+<li>If the previous version starts, log in, open Updates and choose "Use the previous version after
+   restart". Without this step the next start uses the broken version again.</li>
+</ol>
+<p>Step 2 depends on the boot menu showing both versions. This path has not been written up as tested
+on a Nizho install.</p>
+<p><strong>Nothing starts at all.</strong> Start from the Nizho USB stick. Reinstalling erases the disk. Restore
+your files from your backup (<a href="https://github.com/nizho-os/nizho/blob/main/docs/BACKUP.md">BACKUP.md</a>).</p>
+<p><strong>Updates says this computer is not set to receive Nizho updates.</strong> The computer follows an image
+that gets no updates, for example because the last step of the installer failed. The message shows
+the command to fix it:</p>
+<pre><code>sudo bootc switch ghcr.io/nizho-os/nizho:latest
+</code></pre>
+<p>Then restart. Nizho does not run this command for you. The check that produces the message was
+tested against sample <code>bootc status</code> output. It was not tested on an installed computer.</p>
+<p><strong>Updates refuses to download because the disk is nearly full.</strong> Updates asks for 3 GB free before
+a download. The number is a rough guess, and a download can still fail above it. Free some space
+and try again. Going back to the previous version is never refused for this reason. Updates that
+download in the background do not use this check.</p>
+    </div>
+  </main>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <a href="../">Home</a>
+    <a href="./">Documentation</a>
+    <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
+    <span>GPL-3.0</span>
+    <span class="end">Developer Preview documentation. Not affiliated with Fedora or the KDE project.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function current() { var t = root.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function label() {
+    btn.textContent = current() === 'dark' ? 'Light' : 'Dark';
+    var bg = current() === 'dark' ? '#111317' : '#ffffff';
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.removeAttribute('media'); m.setAttribute('content', bg); });
+  }
+  try { var saved = localStorage.getItem('nizho-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nizho-theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

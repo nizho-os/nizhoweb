@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<title>Keyboard shortcuts · Nizho help</title>
+<link rel="canonical" href="https://nizho-os.github.io/nizhoweb/docs/shortcuts.html">
+<meta name="description" content="Nizho&#x27;s keyboard shortcuts, and which ones were pressed in a test.">
+<!-- Made by tools/import-help.py from docs/SHORTCUTS.md in nizho-os/nizho. Edit that file, not this one. -->
+<style>
+:root {
+  --bg: #ffffff; --bg-2: #f5f6f8; --ink: #111317; --ink-2: #4a505b; --line: #e3e6eb;
+  --accent: #0e8a5f; --warn: #a35a00; --info: #2f6db3; --pill-bg: #111317; --pill-fg: #ffffff;
+  --serif: "Noto Serif", "Source Serif Pro", Georgia, serif;
+  --sans: Inter, "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Noto Sans Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand .mk-l { display: none; }
+  :root:not([data-theme="light"]) .brand .mk-d { display: block; }
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --bg-2: #181b20; --ink: #eef0f3; --ink-2: #a8afba; --line: #2a2e35;
+    --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
+  }
+}
+:root[data-theme="dark"] .brand .mk-l { display: none; }
+:root[data-theme="dark"] .brand .mk-d { display: block; }
+:root[data-theme="dark"] {
+  --bg: #111317; --bg-2: #181b20; --ink: #eef0f3; --ink-2: #a8afba; --line: #2a2e35;
+  --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
+}
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; background: var(--bg); padding: 8px 12px; z-index: 9; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: clamp(36px, 5.4vw, 54px); line-height: 1.1; }
+h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.15; }
+h3 { font-size: 19px; line-height: 1.35; margin: 0; }
+p, ul, pre, figure { margin: 0; }
+code, pre { font-family: var(--mono); }
+code { font-size: 0.92em; }
+
+header.site { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.site .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.brand img { height: 22px; width: auto; display: block; }
+.brand .mk-d { display: none; }
+.where { color: var(--ink-2); font-size: 15px; padding-left: 16px; border-left: 1px solid var(--line); }
+nav.main { margin-left: auto; display: flex; gap: 22px; font-size: 15px; align-items: center; flex-wrap: wrap; }
+nav.main a { color: var(--ink-2); text-decoration: none; padding: 8px 0; }
+nav.main a:hover { color: var(--ink); }
+.theme { background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font: 14px var(--sans); cursor: pointer; min-height: 32px; }
+
+.layout { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+aside.toc { position: sticky; top: 88px; padding: 48px 0; font-size: 15px; }
+aside.toc h2 { font: 600 14px/1.4 var(--sans); color: var(--ink-2); margin: 0 0 10px; letter-spacing: 0; }
+aside.toc ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+aside.toc a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
+aside.toc a:hover { color: var(--ink); background: var(--bg-2); }
+aside.toc a[aria-current="true"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+aside.toc .group + .group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+aside.toc .aside-note { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+
+main { padding: 48px 0 96px; min-width: 0; }
+.measure { max-width: 62ch; }
+.lead { margin-top: 18px; font-size: 19px; color: var(--ink-2); }
+.legend { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--ink-2); }
+.dot.ok { background: var(--accent); } .dot.exp { background: var(--info); } .dot.no { background: none; border: 1.5px solid var(--ink-2); } .dot.warn { background: var(--warn); }
+
+section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+section > p, section > .measure > p { color: var(--ink); }
+section p + p { margin-top: 14px; }
+.body { margin-top: 18px; }
+h3 { margin-top: 40px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+h3 + p, h3 + ul { margin-top: 10px; }
+.label { font: 600 13px var(--sans); color: var(--ink-2); }
+.label.ok { color: var(--accent); } .label.warn { color: var(--warn); } .label.exp { color: var(--info); }
+.muted { color: var(--ink-2); }
+
+.aside { margin-top: 28px; background: var(--bg-2); border-radius: 12px; padding: 22px 24px; }
+.aside h3 { margin-top: 0; font-size: 16px; }
+.aside pre { margin-top: 12px; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.aside p { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+
+pre.code { margin-top: 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.75; overflow-x: auto; color: var(--ink); }
+.warnline { margin-top: 12px; font-size: 15px; color: var(--warn); }
+/* Smaller text gets its own measure, so it stays under about 75 characters a line. */
+.warnline, .aside p, p.muted { max-width: 60ch; }
+
+ul.plain { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+ul.plain li { display: flex; gap: 12px; color: var(--ink-2); }
+ul.plain li .dot { margin-top: 9px; }
+ul.plain strong { color: var(--ink); font-weight: 600; }
+
+table.proof { width: 100%; max-width: 940px; margin-top: 28px; border-collapse: collapse; font-size: 15px; }
+table.proof td:nth-child(2) { max-width: 54ch; }
+table.proof th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+table.proof td { vertical-align: top; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+table.proof td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+table.proof td:last-child { width: 9rem; padding-right: 0; }
+table.proof .state { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) {
+  table.proof thead { position: absolute; left: -999px; }
+  table.proof, table.proof tbody, table.proof tr, table.proof td { display: block; width: auto !important; }
+  table.proof tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.proof td { border: 0; padding: 2px 0; }
+  table.proof td:last-child { padding-top: 8px; }
+}
+
+figure.stack { margin-top: 28px; background: var(--bg-2); border-radius: 12px; padding: 22px 24px; }
+figure.stack pre { font-size: 14px; line-height: 1.95; overflow-x: auto; }
+figure.stack figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+/* On the grey panels the green reads at 4.0:1, so links there use the text colour (still underlined). */
+figure.stack a, .aside a { color: var(--ink); }
+
+.cols { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+.cols h3 { margin-top: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.cols ul { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); font-size: 15px; }
+
+details { border-bottom: 1px solid var(--line); }
+details summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; color: var(--ink-2); font-weight: 400; font-size: 20px; line-height: 1; transition: transform .2s ease-out; }
+details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+details p { padding-bottom: 20px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { details summary::after { transition: none; } }
+
+.next { margin-top: 72px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.next p:first-child { font-family: var(--serif); font-size: 22px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.pill { display: inline-block; background: var(--pill-bg); color: var(--pill-fg); border-radius: 999px; padding: 11px 22px; font-weight: 600; text-decoration: none; }
+.pill.quiet { background: none; color: var(--ink); border: 1px solid var(--line); }
+
+footer.site { border-top: 1px solid var(--line); }
+footer.site .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); }
+footer.site a { color: var(--ink-2); padding: 6px 0; }
+footer.site .end { margin-left: auto; }
+
+@media (max-width: 880px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  aside.toc { position: static; padding: 28px 0 0; }
+  aside.toc .group + .group, aside.toc .aside-note { display: none; }
+  aside.toc ul { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  aside.toc a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  main { padding-top: 28px; }
+  .where { display: none; }
+  /* On a phone the header wraps to two rows, so it scrolls away instead of covering the page. */
+  header.site { position: static; }
+  nav.main { margin-left: 0; gap: 4px 18px; }
+}
+.md { max-width: 76ch; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
+.md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.md h3 { margin-top: 32px; }
+.md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
+.md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
+.md .tw { overflow-x: auto; }
+.md table { border-collapse: collapse; font-size: 15px; width: 100%; }
+.md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.md td:first-child { font-weight: 600; }
+.src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
+aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Nizho home">
+      <img class="mk-l" src="../img/nizho-mark.png" alt="" width="27" height="22"><img class="mk-d" src="../img/nizho-mark-on-dark.png" alt="" width="27" height="22">
+      <span>Nizho</span>
+    </a>
+    <span class="where">Help</span>
+    <nav class="main" aria-label="Site">
+      <a href="./">Documentation</a>
+      <a href="../#honest">What we can show</a>
+      <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">Dark</button>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc">
+    <nav aria-label="Help pages">
+      <div class="group">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="shortcuts.html" aria-current="page">Keyboard shortcuts</a></li>
+          <li><a href="recovery.html">Going back to the previous version</a></li>
+          <li><a href="hardware.html">Hardware</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main id="main">
+    <h1>Keyboard shortcuts</h1>
+    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/SHORTCUTS.md">docs/SHORTCUTS.md</a> at commit
+      <code>66c4606</code>. The full document is the reference.</p>
+    <div class="md">
+<p>The same list opens inside Nizho with <strong>Meta + /</strong> (Meta is the Windows or Super key). KDE's own shortcuts
+can be changed in System Settings › Shortcuts.</p>
+<p>"Pressed" means the key was pressed for real in a booted VM on 2026-11-01 and the result was seen to be what is written here, unless the row says otherwise.
+It has not been tried on real hardware.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What it does</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta + /</td>
+<td>Open this list</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + Alt + C</td>
+<td>Format wheel: convert a file</td>
+<td>Pressed (the wheel opens and waits for a file)</td>
+</tr>
+<tr>
+<td>Meta + Alt + E</td>
+<td>Edit wheel: crop, rotate and more</td>
+<td>Pressed (the wheel opens and waits for a file)</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>Open the app launcher</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Alt + F1</td>
+<td>Open the app launcher</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Ctrl + Alt + T</td>
+<td>Open a terminal</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Alt + Tab</td>
+<td>Switch between windows</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Alt + `</td>
+<td>Switch between windows of the same app</td>
+<td>Not pressed yet</td>
+</tr>
+<tr>
+<td>Meta + W</td>
+<td>Overview of all windows and spaces</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + D</td>
+<td>Peek at the desktop</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + PgUp / PgDn</td>
+<td>Maximise / minimise the window</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Alt + F4</td>
+<td>Close the window</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + ← / →</td>
+<td>Tile the window on the left or right half</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + ↑ / ↓</td>
+<td>Tile the window up or down. From a half it goes to a corner, and the other arrow undoes it</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + T</td>
+<td>Edit the tile layout</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Ctrl + F1, F2</td>
+<td>Go to space 1 or 2</td>
+<td>Pressed (F2 confirmed in the overview; F1 not checked separately)</td>
+</tr>
+<tr>
+<td>Ctrl + F3</td>
+<td>Go to space 3</td>
+<td>Not pressed yet</td>
+</tr>
+<tr>
+<td>Meta + Ctrl + →</td>
+<td>Go to the next space</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + Ctrl + ←</td>
+<td>Go to the previous space</td>
+<td>Pressed, but its result was not checked</td>
+</tr>
+<tr>
+<td>Meta + Ctrl + Shift + ← / →</td>
+<td>Move the window to the previous or next space</td>
+<td>Not pressed yet</td>
+</tr>
+<tr>
+<td>Meta + G</td>
+<td>Show all spaces as a grid</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + V</td>
+<td>Clipboard history, at the pointer</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Meta + L</td>
+<td>Lock the screen</td>
+<td>Pressed</td>
+</tr>
+<tr>
+<td>Ctrl + Alt + Del</td>
+<td>Log out, restart or shut down</td>
+<td>Pressed (the dialog shows Sleep, Restart, Shut Down, Log Out, Cancel)</td>
+</tr>
+</tbody>
+</table></div>
+<p>New accounts start with three spaces. The wheel keys open a ring that waits for a file: start dragging a file, then
+move it over the ring. To use a file without dragging, right-click it and choose Convert with the format wheel or
+Edit with the edit wheel.</p>
+    </div>
+  </main>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <a href="../">Home</a>
+    <a href="./">Documentation</a>
+    <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
+    <span>GPL-3.0</span>
+    <span class="end">Developer Preview documentation. Not affiliated with Fedora or the KDE project.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function current() { var t = root.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function label() {
+    btn.textContent = current() === 'dark' ? 'Light' : 'Dark';
+    var bg = current() === 'dark' ? '#111317' : '#ffffff';
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.removeAttribute('media'); m.setAttribute('content', bg); });
+  }
+  try { var saved = localStorage.getItem('nizho-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nizho-theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
