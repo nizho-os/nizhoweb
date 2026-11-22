@@ -12,8 +12,9 @@ not a security score.
 
 ## Deploying (GitHub Pages)
 
-Deployment is automated by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml),
-which publishes the `website/` folder on every push to `main`.
+Deployment is automated by [`.github/workflows/pages.yml`](.github/workflows/pages.yml),
+which publishes this repository on every push to `main`. The site moved here from
+the `website/` folder of [nizho-os/nizho](https://github.com/nizho-os/nizho), with its history.
 
 **One-time setup** (repo owner, in the browser):
 
@@ -23,7 +24,7 @@ which publishes the `website/` folder on every push to `main`.
 That's it. After the next push the site goes live at:
 
 ```
-https://nizho-os.github.io/nizho/
+https://nizho-os.github.io/nizhoweb/
 ```
 
 Re-run manually any time from the **Actions** tab → *Deploy website to GitHub
