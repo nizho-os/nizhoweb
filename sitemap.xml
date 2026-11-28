@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nizho-os.github.io/nizhoweb/</loc></url>
+  <url><loc>https://nizho-os.github.io/nizhoweb/privacy.html</loc></url>
+  <url><loc>https://nizho-os.github.io/nizhoweb/updates.html</loc></url>
   <url><loc>https://nizho-os.github.io/nizhoweb/docs/</loc></url>
   <url><loc>https://nizho-os.github.io/nizhoweb/docs/shortcuts.html</loc></url>
   <url><loc>https://nizho-os.github.io/nizhoweb/docs/recovery.html</loc></url>

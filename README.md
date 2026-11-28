@@ -30,6 +30,13 @@ https://nizho-os.github.io/nizhoweb/
 Re-run manually any time from the **Actions** tab → *Deploy website to GitHub
 Pages* → *Run workflow*.
 
+## Search engines
+
+`robots.txt` has to sit at the root of the domain, and a project site on GitHub
+Pages is served from `/nizhoweb/`, so this repository cannot provide one. Submit
+`https://nizho-os.github.io/nizhoweb/sitemap.xml` in Google Search Console (and
+Bing Webmaster Tools) once, and again if the page list changes.
+
 ## Links
 
 - **GitHub** (nav + footer) → the repository.
