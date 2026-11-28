@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nizho OS — a private, recoverable Linux desktop</title>
+<title>Nizho OS: a recoverable Linux desktop with privacy settings set up for you</title>
 <meta name="description" content="Nizho is a Linux desktop that sets up common privacy settings for you, shows you whether each one is in place, and keeps the previous version when it updates. Developer preview.">
-<meta property="og:title" content="Nizho — a private, recoverable Linux desktop">
+<meta property="og:title" content="Nizho: a recoverable Linux desktop with privacy settings set up for you">
 <meta property="og:description" content="Privacy settings set up for you, shown honestly, and updates that wait for you. Developer preview.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://nizho-os.github.io/nizhoweb/img/desktop-light.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Nizho desktop in its light look: a slim top bar, the Nizho Dock at the bottom, and a pale wallpaper with the Nizho triangle drawn in thin lines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nizho: a recoverable Linux desktop with privacy settings set up for you">
+<meta name="twitter:description" content="Privacy settings set up for you, shown honestly, and updates that wait for you. Developer preview.">
+<meta name="twitter:image" content="https://nizho-os.github.io/nizhoweb/img/desktop-light.png">
+<meta name="twitter:image:alt" content="The Nizho desktop in its light look: a slim top bar, the Nizho Dock at the bottom, and a pale wallpaper with the Nizho triangle drawn in thin lines.">
 <meta property="og:url" content="https://nizho-os.github.io/nizhoweb/">
 <meta property="og:site_name" content="Nizho OS">
 <link rel="canonical" href="https://nizho-os.github.io/nizhoweb/">
@@ -168,7 +176,7 @@ main { overflow-x: clip; }
 <header class="site">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Nizho home">
-      <img class="mk-l" src="img/nizho-mark.png" alt="" width="27" height="22"><img class="mk-d" src="img/nizho-mark-on-dark.png" alt="" width="27" height="22">
+      <picture class="mk-l"><source type="image/webp" srcset="img/nizho-mark.webp"><img src="img/nizho-mark.png" alt="" width="360" height="291"></picture><picture class="mk-d"><source type="image/webp" srcset="img/nizho-mark-on-dark.webp"><img src="img/nizho-mark-on-dark.png" alt="" width="360" height="291"></picture>
       Nizho
     </a>
     <nav class="main" aria-label="Main">
@@ -194,11 +202,11 @@ main { overflow-x: clip; }
       <a class="pill quiet" href="#honest">What we can and can’t show</a>
     </div>
     </div>
-    <div class="hvis" data-nosnippet><div class="hd" aria-hidden="true"><div class="hb"><img src="img/nizho-mark.png" alt="">Privacy Dashboard</div><h2>Privacy</h2><p class="hsub">What Nizho has set up on this computer. Covers only what’s listed here.</p><div class="r" style="--i:0"><div><b>Encrypted DNS</b><i>Requires system DNS lookups to be encrypted.</i></div><span class="stw"><span class="s1" style="--i:0">Checking</span><span class="s2s" style="--i:0">Configured</span></span></div><div class="r" style="--i:1"><div><b>Private network address</b><i>Uses a random hardware address on network connections.</i></div><span class="stw"><span class="s1" style="--i:1">Checking</span><span class="s2s" style="--i:1">Configured</span></span></div><div class="r" style="--i:2"><div><b>Computer name</b><i>Keeps the name chosen in setup: &quot;nizho&quot; unless you picked your own.</i></div><span class="stw"><span class="s1" style="--i:2">Checking</span><span class="s2s" style="--i:2">Configured</span></span></div><div class="r" style="--i:3"><div><b>Temporary IPv6 addresses</b><i>Uses temporary IPv6 addresses that change over time.</i></div><span class="stw"><span class="s1" style="--i:3">Checking</span><span class="s2s" style="--i:3">Configured</span></span></div><div class="r" style="--i:4"><div><b>Sandboxed browser</b><i>Opens Firefox in a sandbox. Of your files it sees only Downloads and its own folder.</i></div><span class="stw"><span class="s1" style="--i:4">Checking</span><span class="s2s" style="--i:4">Configured</span></span></div><div class="r" style="--i:5"><div><b>Firewall</b><i>Rejects connections other computers try to open to this one.</i></div><span class="stw"><span class="s1" style="--i:5">Checking</span><span class="s2s" style="--i:5">Configured</span></span></div><p class="hn">Checked just now.</p></div></div>
+    <div class="hvis" data-nosnippet><div class="hd" aria-hidden="true"><div class="hb"><picture><source type="image/webp" srcset="img/nizho-mark.webp"><img src="img/nizho-mark.png" alt="" width="360" height="291"></picture>Privacy Dashboard</div><h2>Privacy</h2><p class="hsub">What Nizho has set up on this computer. Covers only what’s listed here.</p><div class="r" style="--i:0"><div><b>Encrypted DNS</b><i>Requires system DNS lookups to be encrypted.</i></div><span class="stw"><span class="s1" style="--i:0">Checking</span><span class="s2s" style="--i:0">Configured</span></span></div><div class="r" style="--i:1"><div><b>Private network address</b><i>Uses a random hardware address on network connections.</i></div><span class="stw"><span class="s1" style="--i:1">Checking</span><span class="s2s" style="--i:1">Configured</span></span></div><div class="r" style="--i:2"><div><b>Computer name</b><i>Keeps the name chosen in setup: &quot;nizho&quot; unless you picked your own.</i></div><span class="stw"><span class="s1" style="--i:2">Checking</span><span class="s2s" style="--i:2">Configured</span></span></div><div class="r" style="--i:3"><div><b>Temporary IPv6 addresses</b><i>Uses temporary IPv6 addresses that change over time.</i></div><span class="stw"><span class="s1" style="--i:3">Checking</span><span class="s2s" style="--i:3">Configured</span></span></div><div class="r" style="--i:4"><div><b>Sandboxed browser</b><i>Opens Firefox in a sandbox. Of your files it sees only Downloads and its own folder.</i></div><span class="stw"><span class="s1" style="--i:4">Checking</span><span class="s2s" style="--i:4">Configured</span></span></div><div class="r" style="--i:5"><div><b>Firewall</b><i>Rejects connections other computers try to open to this one.</i></div><span class="stw"><span class="s1" style="--i:5">Checking</span><span class="s2s" style="--i:5">Configured</span></span></div><p class="hn">Checked just now.</p></div></div>
   </div>
   <div class="wrap" style="padding-bottom:56px">
     <figure class="shot">
-      <img src="img/desktop-light.png" width="1440" height="900" fetchpriority="high" decoding="async" alt="The Nizho desktop in its light look: a slim top bar with the date and system tray, the Nizho Dock at the bottom, and a pale wallpaper with the Nizho triangle drawn in thin lines.">
+      <picture><source type="image/webp" srcset="img/desktop-light.webp"><img src="img/desktop-light.png" width="1440" height="900" fetchpriority="high" decoding="async" alt="The Nizho desktop in its light look: a slim top bar with the date and system tray, the Nizho Dock at the bottom, and a pale wallpaper with the Nizho triangle drawn in thin lines."></picture>
       <figcaption class="note">The Nizho desktop in the light look, from a test in a virtual machine. You choose light or dark during setup.</figcaption>
     </figure>
   </div>
@@ -208,7 +216,7 @@ main { overflow-x: clip; }
       <h2>See it in a minute and a half</h2>
       <p class="lead" style="margin-top:14px">A recording of Nizho setup, sign-in, the desktop and the Privacy Dashboard. It was made in a virtual machine from the Nizho image built from commit 3891a11 on 9 November 2026. Waiting is cut out. Everything else is as it happened.</p>
       <figure class="shot">
-        <video controls preload="none" playsinline width="1440" height="900" poster="img/desktop-light.png" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)">
+        <video controls preload="none" playsinline width="1440" height="900" poster="img/desktop-light.webp" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)">
           <source src="media/nizho-tour.mp4" type="video/mp4">
           A short recording of Nizho setup and the desktop. Your browser can’t play it here; the screenshots on this page show the same screens.
         </video>
@@ -230,6 +238,7 @@ main { overflow-x: clip; }
         <div>
           <h3>Updates that wait for you</h3>
           <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself.</p>
+          <p style="margin-top:12px"><a href="updates.html">More about updates →</a></p>
         </div>
         <div>
           <h3>Plain answers, no score</h3>
@@ -252,14 +261,15 @@ main { overflow-x: clip; }
         <div class="row"><div><b>Firewall</b><span>Rejects connections other computers try to open to this one.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
         <div class="row"><div><b>Kernel hardening</b><span>Stricter memory and kernel settings that make some attacks harder.</span></div><div class="state test">Not tested</div></div>
       </div>
+      <p style="margin-top:20px"><a href="privacy.html">More about the privacy settings →</a></p>
       <p class="note" style="margin-top:14px">“Configured” means a checked setting is in place. It doesn’t mean you can’t be tracked: websites, accounts and apps can still identify you.</p>
       <div class="pair">
         <figure>
-          <img src="img/setup-privacy-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The last step of Nizho setup, titled Your privacy settings, listing six settings including the firewall, each marked Configured, with the note Checked just now.">
+          <picture><source type="image/webp" srcset="img/setup-privacy-light.webp"><img src="img/setup-privacy-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The last step of Nizho setup, titled Your privacy settings, listing six settings including the firewall, each marked Configured, with the note Checked just now."></picture>
           <figcaption class="note">Setup shows where each setting stands before you start.</figcaption>
         </figure>
         <figure>
-          <img src="img/dashboard-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The Nizho Privacy dashboard listing six settings, each marked Configured, with the note Checked 44 seconds ago.">
+          <picture><source type="image/webp" srcset="img/dashboard-light.webp"><img src="img/dashboard-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The Nizho Privacy dashboard listing six settings, each marked Configured, with the note Checked 44 seconds ago."></picture>
           <figcaption class="note">The Privacy dashboard, any time afterwards.</figcaption>
         </figure>
       </div>
@@ -305,7 +315,7 @@ main { overflow-x: clip; }
   <section id="try">
     <div class="wrap">
       <h2>Try it</h2>
-      <p class="lead" style="margin-top:14px">There’s no installer to download yet. A virtual machine is the safest way to look around.</p>
+      <p class="lead" style="margin-top:14px">There’s no installer to download yet. A virtual machine is the way we recommend to look around.</p>
       <div class="try">
         <div>
           <h3>In a virtual machine</h3>
