@@ -52,7 +52,8 @@ Bing Webmaster Tools) once, and again if the page list changes.
 
 - **Light theme by default**, dark on a toggle — the choice is
   remembered in `localStorage`; with no stored choice the page follows the OS.
-- Accent is a warm amber "ray" — *nizho* is Sanskrit for *ray of light*.
+- Accent is green: `#0e8a5f`, and `#3ad19a` on dark.
+- The name: *Nizho* comes from the Tamil *nizhal* (நிழல்), shadow.
 - Type: **Fraunces** (display) + **IBM Plex Sans / Mono** (body / technical).
 
 ---
