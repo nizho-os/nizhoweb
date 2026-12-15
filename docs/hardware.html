@@ -208,7 +208,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
   <main id="main">
     <h1>Hardware</h1>
     <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/HARDWARE.md">docs/HARDWARE.md</a> at commit
-      <code>74c6f0b</code>. The full document is the reference.</p>
+      <code>dfb8487</code>. The full document is the reference.</p>
     <div class="md">
 <p>Nizho itself has not run on real hardware yet. The two laptops below ran ArkaOS builds; Nizho began as a copy of ArkaOS and shares its base, but a result on ArkaOS is not a result on Nizho. No machine is listed here as working. This page records what testers report, including what failed.</p>
 <h2>How to run the tool</h2>
@@ -242,7 +242,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <td>First boot (2026-09-13): a raw image written to a USB stick, image version not recorded. Rollback test (2026-10-12): a USB stick with the image whose base digest is <code>684ffa4a</code>.</td>
 <td>First boot 2026-09-13. Rollback test 2026-10-12.</td>
 <td>Booted from the USB stick; the internal Windows disk was not touched. GRUB, kernel, setup wizard and KDE Plasma desktop at native resolution. Wi-Fi connects, touchpad, brightness and volume keys, suspend and resume. nizho-pulse read a temperature of 51 C. On 2026-10-12 a deliberately broken update rolled back after three failed boots and a healthy update stayed. On 2026-11-21 Arka Install, started with Secure Boot on, installed ArkaOS next to Windows 11 Home (no BitLocker), encrypted with a passphrase; Windows still starts.</td>
-<td>Browser had no audio (a fix is in the source, not confirmed on this laptop). Capsule installs did nothing because no Flathub remote existed (fix in the source, not confirmed). Old image crash-looped the serial login (agetty) on <code>ttyS0</code>, and the USB stick had a damaged primary GPT checksum. Everything looked small at first (scaling not recorded). After the 2026-11-21 install, Restart on the installer's last page did nothing once the stick was out, and the firmware kept Windows first in its boot order (both addressed in the source, not tried on the laptop again).</td>
+<td>Browser had no audio (a fix is in the source, not confirmed on this laptop). App Library installs did nothing because no Flathub remote existed (fix in the source, not confirmed). Old image crash-looped the serial login (agetty) on <code>ttyS0</code>, and the USB stick had a damaged primary GPT checksum. Everything looked small at first (scaling not recorded). After the 2026-11-21 install, Restart on the installer's last page did nothing once the stick was out, and the firmware kept Windows first in its boot order (both addressed in the source, not tried on the laptop again).</td>
 <td>Not recorded</td>
 </tr>
 <tr>
