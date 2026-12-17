@@ -78,6 +78,9 @@ def page(slug, src, title, desc, keep, nizho, css, commit):
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
 <title>{html.escape(title)} · Nizho help</title>
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="canonical" href="https://nizho-os.github.io/nizhoweb/docs/{slug}.html">
 <meta name="description" content="{html.escape(desc)}">
 <!-- Made by tools/import-help.py from docs/{src} in nizho-os/nizho. Edit that file, not this one. -->
