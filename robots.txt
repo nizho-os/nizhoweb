@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nizho-os.github.io/nizhoweb/sitemap.xml
