@@ -49,6 +49,9 @@
   --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
 }
 :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+:root .sd { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sl { display: none; } :root:not([data-theme="light"]) .sd { display: block; } }
+:root[data-theme="dark"] .sl { display: none; } :root[data-theme="dark"] .sd { display: block; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -255,11 +258,11 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <p>Nizho reduces what your local machine leaks by default. It does not make you anonymous, untrackable, or immune to attack. It doesn’t hide who you are online.</p>
 <h2>Where you see them</h2>
 <figure>
-<picture><source type="image/webp" srcset="img/setup-privacy-light.webp"><img src="img/setup-privacy-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The last step of Nizho setup, titled Your privacy settings, listing six settings including the firewall, each marked Configured, with the note Checked just now."></picture>
+<picture class="sl"><source type="image/webp" srcset="img/setup-privacy-light.webp"><img src="img/setup-privacy-light.png" width="1440" height="852" loading="lazy" decoding="async" alt="The last step of Nizho setup in the light look, titled Your privacy settings, listing six settings including the firewall, each marked Configured."></picture><picture class="sd"><source type="image/webp" srcset="img/setup-privacy-dark.webp"><img src="img/setup-privacy-dark.png" width="1440" height="852" loading="lazy" decoding="async" alt="The last step of Nizho setup in the dark look, titled Your privacy settings, listing six settings including the firewall, each marked Configured."></picture>
 <figcaption>Setup shows where each setting stands before you start.</figcaption>
 </figure>
 <figure>
-<picture><source type="image/webp" srcset="img/dashboard-light.webp"><img src="img/dashboard-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The Nizho Privacy dashboard showing 6 of 6 settings in place, checked 52 seconds ago, with each setting marked Configured."></picture>
+<picture class="sl"><source type="image/webp" srcset="img/dashboard-light.webp"><img src="img/dashboard-light.png" width="1440" height="900" loading="lazy" decoding="async" alt="The Nizho Privacy dashboard in the light look showing 6 of 6 settings in place, checked a few seconds ago, with each setting marked Configured."></picture><picture class="sd"><source type="image/webp" srcset="img/dashboard-dark.webp"><img src="img/dashboard-dark.png" width="1440" height="900" loading="lazy" decoding="async" alt="The Nizho Privacy dashboard in the dark look showing 6 of 6 settings in place, checked a few seconds ago, with each setting marked Configured."></picture>
 <figcaption>The Privacy dashboard, any time afterwards.</figcaption>
 </figure>
 <h2>This website</h2>
