@@ -83,6 +83,20 @@ def page(slug, src, title, desc, keep, nizho, css, commit):
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="canonical" href="https://nizho-os.github.io/nizhoweb/docs/{slug}.html">
 <meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)} · Nizho help">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nizho-os.github.io/nizhoweb/docs/{slug}.html">
+<meta property="og:site_name" content="Nizho OS">
+<meta property="og:image" content="https://nizho-os.github.io/nizhoweb/img/desktop-light.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Nizho desktop in its light look: a slim top bar, the Nizho Dock at the bottom, and the emerald ribbon wallpaper.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)} · Nizho help">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="https://nizho-os.github.io/nizhoweb/img/desktop-light.png">
+<meta name="twitter:image:alt" content="The Nizho desktop in its light look: a slim top bar, the Nizho Dock at the bottom, and the emerald ribbon wallpaper.">
 <!-- Made by tools/import-help.py from docs/{src} in nizho-os/nizho. Edit that file, not this one. -->
 <style>
 {css}
