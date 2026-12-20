@@ -347,7 +347,7 @@ s "Persistent"</pre>
       <p class="muted" style="margin-top:14px">What this does not do: it does not hide your IP address from sites you visit, and DNS-over-TLS moves your resolution to Quad9 rather than making it unobservable.</p>
 
       <h3 id="pulse">nizho-pulse, the reliability layer</h3>
-      <p>Local reliability monitoring and prediction. Currently focused on telemetry, detection, prediction and verification; recovery actions remain constrained and experimental. Nothing is sent off the device.</p>
+      <p>Local reliability monitoring and prediction. Currently focused on telemetry, detection, prediction and verification; recovery actions remain constrained and experimental. The nizho-pulsed service runs without network access (systemd PrivateNetwork=yes, local sockets only), so it has no way to send its readings off the device.</p>
       <ul class="plain">
         <li><i class="dot ok" aria-hidden="true"></i><span><strong>Telemetry:</strong> disk, memory, thermals, service failures, journal patterns, collected locally.</span></li>
         <li><i class="dot ok" aria-hidden="true"></i><span><strong>Detection:</strong> degradation surfaced with the signal that triggered it.</span></li>
