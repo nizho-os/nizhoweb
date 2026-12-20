@@ -337,7 +337,7 @@ Hardware                 x86_64 · UEFI</pre>
       </figure>
 
       <h3 id="nizhod">nizhod, the privacy service</h3>
-      <p>A system service that applies a fixed privacy state at boot and re-checks it while the machine runs. If something resets a setting, nizhod puts it back and records that it did.</p>
+      <p>A system service that applies a fixed privacy state at boot and re-checks it while the machine runs. If a setting stops matching, nizhod tries to apply it again, and the Privacy Dashboard marks it Needs attention until it is back.</p>
       <p class="muted" style="margin-top:14px">Its state can be read from the system bus. This is the output from a Nizho test image in a VM on 11 November 2026:</p>
       <pre class="code">$ busctl get-property org.nizho.nizhod /org/nizho/nizhod \
     org.nizho.nizhod DnsStatus Firewall BrowserSandbox
