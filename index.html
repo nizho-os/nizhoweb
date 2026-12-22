@@ -191,6 +191,7 @@ main { overflow-x: clip; }
     <nav class="main" aria-label="Main">
       <a href="#tour">Tour</a>
       <a href="#what" class="hide-s">What it is</a>
+      <a href="#inside" class="hide-s">In the preview</a>
       <a href="#privacy" class="hide-s">Privacy</a>
       <a href="#honest" class="hide-s">What we can show</a>
       <a href="#try">Try it</a>
@@ -229,7 +230,7 @@ main { overflow-x: clip; }
           <source src="media/nizho-tour.mp4" type="video/mp4">
           A short recording of Nizho setup and the desktop. Your browser can’t play it here; the screenshots on this page show the same screens.
         </video>
-        <figcaption class="note">82 seconds. No words are spoken; the labels on screen name each step. It does not show an update or a rollback, which have not been tested on a Nizho image yet.</figcaption>
+        <figcaption class="note">82 seconds. No words are spoken; the labels on screen name each step. It does not show an update or a rollback.</figcaption>
       </figure>
       <p style="margin-top:28px">There is also a shorter film made from the same kind of recordings, with camera moves and a few words added. It plays once when you first open this page.</p>
       <p style="margin-top:12px"><button class="pill quiet" type="button" data-film>Watch the 58-second film</button></p>
@@ -247,6 +248,7 @@ main { overflow-x: clip; }
         <div>
           <h3>Updates that wait for you</h3>
           <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself. So far this was seen on ArkaOS builds: both cases in a VM, and a failed start-up check also on one laptop. Not yet on a Nizho image.</p>
+          <p style="margin-top:12px"><strong>Known problem:</strong> in the current preview an update can fail to apply when you restart. You then stay on the version you have. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet. An installed copy applies that update with its old version, so it may need a step by hand; we’ll describe it on the updates page.</p>
           <p style="margin-top:12px"><a href="updates.html">More about updates →</a></p>
         </div>
         <div>
@@ -257,12 +259,31 @@ main { overflow-x: clip; }
     </div>
   </section>
 
+  <section id="inside">
+    <div class="wrap">
+      <h2>What’s in the preview</h2>
+      <p class="lead" style="margin-top:14px">Beyond the privacy settings, this is what the December 2026 preview adds to KDE Plasma. Each part says how far it’s been tested. None of it has run on a real computer with Nizho yet.</p>
+      <div class="rows">
+        <div class="row"><div><b>App Library</b><span>Finds apps on Flathub and installs them. It shows how much there is to download before you start, and how far it is while it runs.</span></div><div class="state test">Tested in a VM on a Nizho build (17 December 2026)</div></div>
+        <div class="row"><div><b>Convert and edit on a ring</b><span>Drag a file, press Meta + Alt + C and drop it on the format you want. Meta + Alt + E does the same for edits like crop and rotate. The work runs on your computer in a sandbox with no network access, and you get a copy; the original stays as it was.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026). On a Nizho build we have seen the format ring open in a VM</div></div>
+        <div class="row"><div><b>Meeting mode</b><span>One switch turns notifications off, keeps the screen on, stops the computer going to sleep by itself and makes scheduled upkeep wait, until you switch it off or sign out.</span></div><div class="state test">Tested in a VM on a Nizho build (17 December 2026)</div></div>
+        <div class="row"><div><b>A wallpaper that follows the day</b><span>The ribbon changes from morning to night. Sunrise and sunset are estimated from your time zone, so nothing is looked up online.</span></div><div class="state test">Seen working in a VM on a Nizho build (17 December 2026)</div></div>
+        <div class="row"><div><b>The app in front comes first</b><span>When apps compete, the one you’re using gets a larger share of the processor. The others keep running.</span></div><div class="state test">The setting was tested in a VM on a Nizho build (17 December 2026). We haven’t measured what it gains</div></div>
+        <div class="row"><div><b>Windows programs</b><span>Opening an .exe file hands it to Bottles, once you’ve installed Bottles from App Library. It runs some Windows programs, not all.</span></div><div class="state test">The hand-over was tested in a VM on a Nizho build (17 December 2026), not which programs run</div></div>
+        <div class="row"><div><b>A place for developer tools</b><span>Typing <code>dnf install</code> in a terminal puts the package in a container, so the system stays as it came. The container shares your home folder and is not a sandbox.</span></div><div class="state test">Not yet tested in a built image</div></div>
+        <div class="row"><div><b>Tamil and Hindi typing</b><span>Setup can add a second way to type, by sound or with a standard layout. Meta + Space switches to it and back.</span></div><div class="state test">Tested on a development computer, not yet in a built image</div></div>
+        <div class="row"><div><b>Three-finger swipes</b><span>Up shows all windows, down shows the desktop.</span></div><div class="state test">Known problem: in the current preview one swipe can do both. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet</div></div>
+        <div class="row"><div><b>Battery settings</b><span>A charging limit where the laptop allows one, and a saver that slows background apps when the battery is low.</span></div><div class="state test">Not yet tested on a laptop</div></div>
+      </div>
+    </div>
+  </section>
+
   <section id="privacy">
     <div class="wrap">
       <h2>The privacy settings</h2>
-      <p class="lead" style="margin-top:14px">What each one does, in plain words, and how far we’ve tested it. Our October 2026 VM tests ran on ArkaOS builds, the project Nizho began as. The only test on a Nizho image so far is a VM boot on 1 November 2026, which did not check these settings one by one.</p>
+      <p class="lead" style="margin-top:14px">What each one does, in plain words, and how far we’ve tested it. Our October 2026 VM tests ran on ArkaOS builds, the project Nizho began as. On Nizho images in a VM, the dashboard has shown all six checked settings as Configured, but apart from the browser we haven’t tested them there one by one.</p>
       <div class="rows">
-        <div class="row"><div><b>Encrypted DNS</b><span>Website-name lookups are sent encrypted (to Quad9). On a network that blocks this, you can allow unencrypted lookups on that network only, and the dashboard says so (this option is new and still being tested).</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
+        <div class="row"><div><b>Encrypted DNS</b><span>Website-name lookups are sent encrypted, to Quad9. <strong>Known problem:</strong> your network’s own DNS server can be asked as well, also encrypted, and can then see the names. A fix is being tested. On a network that blocks encrypted lookups, you can allow unencrypted lookups on that network only, and the dashboard says so (this option is new and still being tested).</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
         <div class="row"><div><b>Private network address</b><span>Uses a random hardware (MAC) address on networks, so networks see a different device ID.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
         <div class="row"><div><b>Computer name</b><span>Calls the computer “nizho” on networks by default. Setup lets you choose another name.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
         <div class="row"><div><b>Temporary IPv6 addresses</b><span>Uses IPv6 addresses that change over time.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
@@ -293,17 +314,19 @@ main { overflow-x: clip; }
         <div>
           <h3>Tested</h3>
           <ul>
-            <li>Most privacy settings above, in a VM on an ArkaOS build (not yet on Nizho)</li>
+            <li>Most privacy settings above, in a VM on an ArkaOS build (not yet one by one on Nizho)</li>
+            <li>Installing apps with App Library, and meeting mode, in a VM on a Nizho build (17 December 2026)</li>
             <li>Setup with a light or dark look, then your desktop</li>
             <li>Read-only system files at runtime</li>
-            <li>Going back to the previous version on its own after a broken update, keeping a good update, and going back by hand with one command (in a VM on 11 October 2026; the first two also on one real laptop on 12 October 2026)</li>
-            <li>Booting from USB on one laptop (an earlier version)</li>
+            <li>Going back to the previous version on its own after a broken update, keeping a good update, and going back by hand with one command (on ArkaOS builds: in a VM on 11 October 2026; the first two also on one real laptop on 12 October 2026)</li>
+            <li>Booting an ArkaOS build from USB on one laptop</li>
             <li>ArkaOS, which Nizho began as, installed next to Windows on two laptops (21 November and 11 December 2026). Not yet with a Nizho build.</li>
           </ul>
         </div>
         <div>
           <h3>Being tested</h3>
           <ul>
+            <li>Fixes for updates that don’t apply, for three-finger swipes, and for lookups that also reach your network’s DNS server</li>
             <li>Updates and going back on real laptops</li>
             <li>More real laptops</li>
             <li>nizho-pulse, which watches system health locally. Its predictions are estimates and it takes no action on its own.</li>
@@ -312,7 +335,8 @@ main { overflow-x: clip; }
         <div>
           <h3>Not yet</h3>
           <ul>
-            <li>A downloadable installer. One with disk encryption on by default is built and works in a VM, but isn’t published yet.</li>
+            <li>A downloadable installer. One with disk encryption on by default was tested in a VM on an ArkaOS build (12 October 2026), but isn’t published yet.</li>
+            <li>Nizho on a real computer. Only ArkaOS builds have run on one.</li>
             <li>Secure Boot with Nizho’s own keys</li>
             <li>Support for a wide range of hardware</li>
             <li>Anonymity of any kind. Nizho doesn’t hide who you are online.</li>

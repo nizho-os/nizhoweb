@@ -239,11 +239,11 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
     <h1>The privacy settings</h1>
     <div class="md">
 <p><span class="tag">Developer preview — not ready for everyday use</span></p>
-<p>What each one does, in plain words, and how far we’ve tested it. Our October 2026 VM tests ran on ArkaOS builds, the project Nizho began as. The only test on a Nizho image so far is a VM boot on 1 November 2026, which did not check these settings one by one.</p>
+<p>What each one does, in plain words, and how far we’ve tested it. Our October 2026 VM tests ran on ArkaOS builds, the project Nizho began as. On Nizho images in a VM, the dashboard has shown all six checked settings as Configured, but apart from the browser we haven’t tested them there one by one.</p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>What it does</th><th>How far we’ve tested it</th></tr></thead>
 <tbody>
-<tr><td>Encrypted DNS</td><td>Website-name lookups are sent encrypted (to Quad9). On a network that blocks this, you can allow unencrypted lookups on that network only, and the dashboard says so (this option is new and still being tested).</td><td class="t">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</td></tr>
+<tr><td>Encrypted DNS</td><td>Website-name lookups are sent encrypted, to Quad9. <strong>Known problem:</strong> your network’s own DNS server can be asked as well, also encrypted, and can then see the names. A fix is being tested. On a network that blocks encrypted lookups, you can allow unencrypted lookups on that network only, and the dashboard says so (this option is new and still being tested).</td><td class="t">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</td></tr>
 <tr><td>Private network address</td><td>Uses a random hardware (MAC) address on networks, so networks see a different device ID.</td><td class="t">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</td></tr>
 <tr><td>Computer name</td><td>Calls the computer “nizho” on networks by default. Setup lets you choose another name.</td><td class="t">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</td></tr>
 <tr><td>Temporary IPv6 addresses</td><td>Uses IPv6 addresses that change over time.</td><td class="t">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</td></tr>
