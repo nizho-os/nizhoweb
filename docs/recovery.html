@@ -176,19 +176,62 @@ footer.site .end { margin-left: auto; }
   header.site { position: static; }
   nav.main { margin-left: 0; gap: 4px 18px; }
 }
-.md { max-width: 76ch; }
-.md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
+/* Wide windows: page list, text, and what is on this page. */
+aside.on { display: none; }
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 40px; }
+  aside.on { display: block; }
+  aside.toc { align-self: stretch; position: static; padding: 0; }
+  aside.toc > .stay { position: sticky; top: 65px; max-height: calc(100vh - 65px); overflow-y: auto; padding: 40px 0 32px; scrollbar-width: thin; }
+  aside.toc.pages { border-right: 1px solid var(--line); padding-right: 20px; }
+  aside.toc.on { border-left: 1px solid var(--line); padding-left: 20px; }
+  aside.toc.on a { padding: 5px 10px; font-size: 14px; }
+  aside.toc .mid { display: none; }
+  aside.toc .mid + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  main { width: 100%; max-width: 920px; margin: 0 auto; padding-top: 40px; }
+  .measure, .md, .src, .lead { max-width: none; }
+  .md > .contents { display: none; }
+}
+@media (min-width: 1600px) {
+  .layout { grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 56px; }
+  aside.toc { font-size: 16px; } aside.toc.on a { font-size: 15px; }
+  main { font-size: 18px; max-width: 960px; }
+}
+@media (min-width: 2100px) { .layout { grid-template-columns: 340px minmax(0, 1fr) 360px; } main { font-size: 20px; max-width: 1180px; } }
+@media (min-width: 1280px) { .layout.two { grid-template-columns: 280px minmax(0, 1fr); } .two main { max-width: 1240px; } }
+@media (min-width: 2100px) { .two main { max-width: 1600px; } }
+.md { max-width: 76ch; overflow-wrap: break-word; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw, .md > .contents, .contents > ol { margin-top: 16px; }
 .md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .md h3 { margin-top: 32px; }
 .md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
 .md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
 .md .tw { overflow-x: auto; }
+.md img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
+.md .shot-d { display: none; }
+:root[data-theme="dark"] .md .shot-l { display: none; } :root[data-theme="dark"] .md .shot-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md .shot-l { display: none; } :root:not([data-theme="light"]) .md .shot-d { display: block; } }
+.md p > em:only-child { display: block; margin-top: -8px; font-size: 14px; font-style: normal; color: var(--ink-2); }
+.md code { overflow-wrap: anywhere; } .md pre code { overflow-wrap: normal; }
+@media (max-width: 700px) { .md th, .md td { overflow-wrap: break-word; } }
 .md table { border-collapse: collapse; font-size: 15px; width: 100%; }
 .md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 .md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
 .md td:first-child { font-weight: 600; }
 .src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
 aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+@media (min-width: 1280px) { .md, .src { max-width: none; } }
 </style>
 </head>
 <body>
@@ -209,41 +252,53 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
   </div>
 </header>
 <div class="layout">
-  <aside class="toc">
+  <aside class="toc pages"><div class="stay">
     <nav aria-label="Help pages">
       <div class="group">
         <h2>Help</h2>
         <ul>
+          <li><a href="guide.html">User guide</a></li>
           <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
           <li><a href="recovery.html" aria-current="page">Going back to the previous version</a></li>
           <li><a href="hardware.html">Hardware</a></li>
           <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
+      <div class="group">
+        <h2>About Nizho</h2>
+        <ul>
+          <li><a href="./#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="./#prove">What we prove, and what we don’t</a></li>
+          <li><a href="./#how-it-works">How Nizho works</a></li>
+          <li><a href="./#status">Project status</a></li>
+          <li><a href="./#faq">Questions</a></li>
+        </ul>
+      </div>
     </nav>
-  </aside>
+  </div></aside>
   <main id="main">
     <h1>Going back to the previous version</h1>
-    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/RECOVERY.md">docs/RECOVERY.md</a> (the parts written for people using Nizho) at commit
-      <code>c6ae43c</code>. The full document is the reference.</p>
+    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/RECOVERY.md">docs/RECOVERY.md</a> (the parts written for people using Nizho) as drafted on 23 December 2026. The full document is the reference.</p>
     <div class="md">
-<p>Status on 2026-11-10. Read this before trusting any line below.</p>
+<p>Status on 2026-12-23. Read this before trusting any line below.</p>
 <ul>
 <li>The automatic rollback tests in <a href="https://github.com/nizho-os/nizho/blob/main/docs/RELEASE-VALIDATION.md">RELEASE-VALIDATION.md</a> were run in
-  October 2026 in virtual machines, on images built before the project was renamed to Nizho. They
-  have not been repeated on an image published as <code>ghcr.io/nizho-os/nizho</code>.</li>
+  October 2026 in virtual machines, on images built before the project was renamed to Nizho. On
+  2026-12-23 a failed health check, a good update and going back by hand were repeated in a virtual
+  machine on a Nizho test build, which is newer than the preview and not released.</li>
 <li>Automatic rollback has been tested in a VM and on one real laptop (12 October 2026, an ArkaOS
   build) for an update that failed its health check; a healthy update also stayed installed there.
-  The case where a new version doesn't start at all has been tested only in a VM.</li>
+  The case where a new version doesn't start at all has been tested only in a VM, on an ArkaOS
+  build. Going back has not been tried with the preview image itself, or on a laptop with Nizho.</li>
 <li>The Nizho health checks described here are new. Their logic is tested with fake commands
-  (<code>scripts/test-greenboot-checks.py</code>). They have not run under greenboot on a booted Nizho, and no
-  rollback caused by them has been observed.</li>
+  (<code>scripts/test-greenboot-checks.py</code>). They ran and passed under greenboot in a virtual machine on a Nizho test build (2026-12-23). No
+  rollback caused by them has been observed: the test used a check made to fail.</li>
 </ul>
-<h2>What Nizho keeps</h2>
+<h2 id="what-nizho-keeps">What Nizho keeps</h2>
 <p>Nizho installs each update next to the version you are using. The version you had stays on the
 disk as the previous version. Going back means starting the computer from that previous version.
 Only one previous version is kept.</p>
-<h2>What going back changes</h2>
+<h2 id="what-going-back-changes">What going back changes</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -277,7 +332,7 @@ files, use <a href="https://github.com/nizho-os/nizho/blob/main/docs/BACKUP.md">
 (<a href="https://ostreedev.github.io/ostree/deployment/">ostree deployments</a>,
 <a href="https://bootc-dev.github.io/bootc/filesystem.html">bootc filesystem</a>). Nizho has tested two
 files in <code>/home</code> and <code>/var</code> across a rollback in a VM, and has not tested <code>/etc</code>.</p>
-<h2>What is covered and what is not</h2>
+<h2 id="what-is-covered-and-what-is-not">What is covered and what is not</h2>
 <p>"VM, before the rename" means the October 2026 tests named at the top.</p>
 <div class="tw"><table>
 <thead>
@@ -296,7 +351,7 @@ files in <code>/home</code> and <code>/var</code> across a rollback in a VM, and
 <tr>
 <td>A required greenboot check fails</td>
 <td>Yes, after 3 starts</td>
-<td>VM, before the rename, with a test check that always fails.</td>
+<td>VM, before the rename, and on a Nizho test build (2026-12-23), with a test check that always fails.</td>
 </tr>
 <tr>
 <td>Login screen service failed or restarting in a loop</td>
@@ -321,7 +376,7 @@ files in <code>/home</code> and <code>/var</code> across a rollback in a VM, and
 <tr>
 <td>Download interrupted</td>
 <td>bootc is designed to leave the running version untouched until a download is complete.</td>
-<td>Not tested by Nizho.</td>
+<td>VM, Nizho test build (2026-12-23): the network was cut during a download, and the same version started again.</td>
 </tr>
 <tr>
 <td>Power lost or <code>/boot</code> full while the update is applied at shutdown</td>
@@ -355,14 +410,15 @@ files in <code>/home</code> and <code>/var</code> across a rollback in a VM, and
 </tr>
 </tbody>
 </table></div>
-<h2>What to do</h2>
+<h2 id="what-to-do">What to do</h2>
 <p><strong>The computer restarts a few times after an update and then works.</strong> It went back on its own.
 Open Updates to see which version is installed. Your files are as you left them.</p>
 <p><strong>The computer works but something is wrong since the update.</strong> Open Updates and choose "Use the
 previous version after restart", then restart. In a terminal the same thing is:</p>
 <pre><code>sudo bootc rollback
 </code></pre>
-<p>Then restart.</p>
+<p>Then restart. Updates does the other two steps without a terminal as well. In a terminal they are
+<code>sudo /usr/libexec/nizho-upgrade check</code> and <code>sudo /usr/libexec/nizho-upgrade upgrade</code>.</p>
 <p><strong>The screen stays black or the login screen never appears.</strong></p>
 <ol>
 <li>Hold the power button until the computer turns off. Turn it on again.</li>
@@ -389,6 +445,19 @@ and try again. Going back to the previous version is never refused for this reas
 download in the background do not use this check.</p>
     </div>
   </main>
+  <aside class="toc on"><div class="stay">
+    <nav aria-label="On this page">
+      <div class="group">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what-nizho-keeps">What Nizho keeps</a></li>
+          <li><a href="#what-going-back-changes">What going back changes</a></li>
+          <li><a href="#what-is-covered-and-what-is-not">What is covered and what is not</a></li>
+          <li><a href="#what-to-do">What to do</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
 </div>
 <footer class="site">
   <div class="wrap">
@@ -418,6 +487,15 @@ download in the background do not use this check.</p>
     try { localStorage.setItem('nizho-theme', next); } catch (e) {}
     label();
   });
+  // Mark the section being read. The list works without this.
+  var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var n = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) n = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+    links.forEach(function (a, i) { if (i === n) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); var box = a.closest('.stay'); box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); } } else a.removeAttribute('aria-current'); });
+  }
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
 })();
 </script>
 </body>

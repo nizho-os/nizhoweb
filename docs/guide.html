@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<title>User guide · Nizho help</title>
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="canonical" href="https://nizho-os.github.io/nizhoweb/docs/guide.html">
+<meta name="description" content="How to use Nizho, from the USB stick to everyday use, and what to do when something goes wrong.">
+<meta property="og:title" content="User guide · Nizho help">
+<meta property="og:description" content="How to use Nizho, from the USB stick to everyday use, and what to do when something goes wrong.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nizho-os.github.io/nizhoweb/docs/guide.html">
+<meta property="og:site_name" content="Nizho OS">
+<meta property="og:image" content="https://nizho-os.github.io/nizhoweb/img/desktop-light.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Nizho desktop in its light look: a slim top bar, the Nizho Dock at the bottom, and the emerald ribbon wallpaper.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="User guide · Nizho help">
+<meta name="twitter:description" content="How to use Nizho, from the USB stick to everyday use, and what to do when something goes wrong.">
+<meta name="twitter:image" content="https://nizho-os.github.io/nizhoweb/img/desktop-light.png">
+<meta name="twitter:image:alt" content="The Nizho desktop in its light look: a slim top bar, the Nizho Dock at the bottom, and the emerald ribbon wallpaper.">
+<!-- Made by tools/import-help.py from docs/GUIDE.md in nizho-os/nizho. Edit that file, not this one. -->
+<style>
+:root {
+  --bg: #ffffff; --bg-2: #f5f6f8; --ink: #111317; --ink-2: #4a505b; --line: #e3e6eb;
+  --accent: #0e8a5f; --warn: #a35a00; --info: #2f6db3; --pill-bg: #111317; --pill-fg: #ffffff;
+  --serif: "Noto Serif", "Source Serif Pro", Georgia, serif;
+  --sans: Inter, "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Noto Sans Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand .mk-l { display: none; }
+  :root:not([data-theme="light"]) .brand .mk-d { display: block; }
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --bg-2: #181b20; --ink: #eef0f3; --ink-2: #a8afba; --line: #2a2e35;
+    --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
+  }
+}
+:root[data-theme="dark"] .brand .mk-l { display: none; }
+:root[data-theme="dark"] .brand .mk-d { display: block; }
+:root[data-theme="dark"] {
+  --bg: #111317; --bg-2: #181b20; --ink: #eef0f3; --ink-2: #a8afba; --line: #2a2e35;
+  --accent: #3ad19a; --warn: #f0b860; --info: #8ab8f0; --pill-bg: #eef0f3; --pill-fg: #111317;
+}
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; background: var(--bg); padding: 8px 12px; z-index: 9; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: clamp(36px, 5.4vw, 54px); line-height: 1.1; }
+h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.15; }
+h3 { font-size: 19px; line-height: 1.35; margin: 0; }
+p, ul, pre, figure { margin: 0; }
+code, pre { font-family: var(--mono); }
+code { font-size: 0.92em; }
+
+header.site { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.site .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.brand img { height: 22px; width: auto; display: block; }
+.brand .mk-d { display: none; }
+.where { color: var(--ink-2); font-size: 15px; padding-left: 16px; border-left: 1px solid var(--line); }
+nav.main { margin-left: auto; display: flex; gap: 22px; font-size: 15px; align-items: center; flex-wrap: wrap; }
+nav.main a { color: var(--ink-2); text-decoration: none; padding: 8px 0; }
+nav.main a:hover { color: var(--ink); }
+.theme { background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font: 14px var(--sans); cursor: pointer; min-height: 32px; }
+
+.layout { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+aside.toc { position: sticky; top: 88px; padding: 48px 0; font-size: 15px; }
+aside.toc h2 { font: 600 14px/1.4 var(--sans); color: var(--ink-2); margin: 0 0 10px; letter-spacing: 0; }
+aside.toc ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+aside.toc a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
+aside.toc a:hover { color: var(--ink); background: var(--bg-2); }
+aside.toc a[aria-current="true"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+aside.toc .group + .group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+aside.toc .aside-note { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+
+main { padding: 48px 0 96px; min-width: 0; }
+.measure { max-width: 62ch; }
+.lead { margin-top: 18px; font-size: 19px; color: var(--ink-2); }
+.legend { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--ink-2); }
+.dot.ok { background: var(--accent); } .dot.exp { background: var(--info); } .dot.no { background: none; border: 1.5px solid var(--ink-2); } .dot.warn { background: var(--warn); }
+
+section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+section > p, section > .measure > p { color: var(--ink); }
+section p + p { margin-top: 14px; }
+.body { margin-top: 18px; }
+h3 { margin-top: 40px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+h3 + p, h3 + ul { margin-top: 10px; }
+.label { font: 600 13px var(--sans); color: var(--ink-2); }
+.label.ok { color: var(--accent); } .label.warn { color: var(--warn); } .label.exp { color: var(--info); }
+.muted { color: var(--ink-2); }
+
+.aside { margin-top: 28px; background: var(--bg-2); border-radius: 12px; padding: 22px 24px; }
+.aside h3 { margin-top: 0; font-size: 16px; }
+.aside pre { margin-top: 12px; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.aside p { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+
+pre.code { margin-top: 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.75; overflow-x: auto; color: var(--ink); }
+.warnline { margin-top: 12px; font-size: 15px; color: var(--warn); }
+/* Smaller text gets its own measure, so it stays under about 75 characters a line. */
+.warnline, .aside p, p.muted { max-width: 60ch; }
+
+ul.plain { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+ul.plain li { display: flex; gap: 12px; color: var(--ink-2); }
+ul.plain li .dot { margin-top: 9px; }
+ul.plain strong { color: var(--ink); font-weight: 600; }
+
+table.proof { width: 100%; max-width: 940px; margin-top: 28px; border-collapse: collapse; font-size: 15px; }
+table.proof td:nth-child(2) { max-width: 54ch; }
+table.proof th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+table.proof td { vertical-align: top; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+table.proof td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+table.proof td:last-child { width: 9rem; padding-right: 0; }
+table.proof .state { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) {
+  table.proof thead { position: absolute; left: -999px; }
+  table.proof, table.proof tbody, table.proof tr, table.proof td { display: block; width: auto !important; }
+  table.proof tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.proof td { border: 0; padding: 2px 0; }
+  table.proof td:last-child { padding-top: 8px; }
+}
+
+figure.stack { margin-top: 28px; background: var(--bg-2); border-radius: 12px; padding: 22px 24px; }
+figure.stack pre { font-size: 14px; line-height: 1.95; overflow-x: auto; }
+figure.stack figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+/* On the grey panels the green reads at 4.0:1, so links there use the text colour (still underlined). */
+figure.stack a, .aside a { color: var(--ink); }
+
+.cols { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+.cols h3 { margin-top: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.cols ul { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); font-size: 15px; }
+
+details { border-bottom: 1px solid var(--line); }
+details summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; color: var(--ink-2); font-weight: 400; font-size: 20px; line-height: 1; transition: transform .2s ease-out; }
+details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+details p { padding-bottom: 20px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { details summary::after { transition: none; } }
+
+.next { margin-top: 72px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.next p:first-child { font-family: var(--serif); font-size: 22px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.pill { display: inline-block; background: var(--pill-bg); color: var(--pill-fg); border-radius: 999px; padding: 11px 22px; font-weight: 600; text-decoration: none; }
+.pill.quiet { background: none; color: var(--ink); border: 1px solid var(--line); }
+
+footer.site { border-top: 1px solid var(--line); }
+footer.site .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); }
+footer.site a { color: var(--ink-2); padding: 6px 0; }
+footer.site .end { margin-left: auto; }
+
+@media (max-width: 880px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  aside.toc { position: static; padding: 28px 0 0; }
+  aside.toc .group + .group, aside.toc .aside-note { display: none; }
+  aside.toc ul { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  aside.toc a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  main { padding-top: 28px; }
+  .where { display: none; }
+  /* On a phone the header wraps to two rows, so it scrolls away instead of covering the page. */
+  header.site { position: static; }
+  nav.main { margin-left: 0; gap: 4px 18px; }
+}
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
+/* Wide windows: page list, text, and what is on this page. */
+aside.on { display: none; }
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 40px; }
+  aside.on { display: block; }
+  aside.toc { align-self: stretch; position: static; padding: 0; }
+  aside.toc > .stay { position: sticky; top: 65px; max-height: calc(100vh - 65px); overflow-y: auto; padding: 40px 0 32px; scrollbar-width: thin; }
+  aside.toc.pages { border-right: 1px solid var(--line); padding-right: 20px; }
+  aside.toc.on { border-left: 1px solid var(--line); padding-left: 20px; }
+  aside.toc.on a { padding: 5px 10px; font-size: 14px; }
+  aside.toc .mid { display: none; }
+  aside.toc .mid + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  main { width: 100%; max-width: 920px; margin: 0 auto; padding-top: 40px; }
+  .measure, .md, .src, .lead { max-width: none; }
+  .md > .contents { display: none; }
+}
+@media (min-width: 1600px) {
+  .layout { grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 56px; }
+  aside.toc { font-size: 16px; } aside.toc.on a { font-size: 15px; }
+  main { font-size: 18px; max-width: 960px; }
+}
+@media (min-width: 2100px) { .layout { grid-template-columns: 340px minmax(0, 1fr) 360px; } main { font-size: 20px; max-width: 1180px; } }
+@media (min-width: 1280px) { .layout.two { grid-template-columns: 280px minmax(0, 1fr); } .two main { max-width: 1240px; } }
+@media (min-width: 2100px) { .two main { max-width: 1600px; } }
+.md { max-width: 76ch; overflow-wrap: break-word; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw, .md > .contents, .contents > ol { margin-top: 16px; }
+.md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.md h3 { margin-top: 32px; }
+.md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
+.md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
+.md .tw { overflow-x: auto; }
+.md img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
+.md .shot-d { display: none; }
+:root[data-theme="dark"] .md .shot-l { display: none; } :root[data-theme="dark"] .md .shot-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md .shot-l { display: none; } :root:not([data-theme="light"]) .md .shot-d { display: block; } }
+.md p > em:only-child { display: block; margin-top: -8px; font-size: 14px; font-style: normal; color: var(--ink-2); }
+.md code { overflow-wrap: anywhere; } .md pre code { overflow-wrap: normal; }
+@media (max-width: 700px) { .md th, .md td { overflow-wrap: break-word; } }
+.md table { border-collapse: collapse; font-size: 15px; width: 100%; }
+.md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.md td:first-child { font-weight: 600; }
+.src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
+aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+@media (min-width: 1280px) { .md, .src { max-width: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Nizho home">
+      <picture class="mk-l"><source type="image/webp" srcset="../img/nizho-mark.webp"><img src="../img/nizho-mark.png" alt="" width="360" height="291"></picture><picture class="mk-d"><source type="image/webp" srcset="../img/nizho-mark-on-dark.webp"><img src="../img/nizho-mark-on-dark.png" alt="" width="360" height="291"></picture>
+      <span>Nizho</span>
+    </a>
+    <span class="where">Help</span>
+    <nav class="main" aria-label="Site">
+      <a href="./">Documentation</a>
+      <a href="../#honest">What we can show</a>
+      <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">Dark</button>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc pages"><div class="stay">
+    <nav aria-label="Help pages">
+      <div class="group">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="guide.html" aria-current="page">User guide</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="recovery.html">Going back to the previous version</a></li>
+          <li><a href="hardware.html">Hardware</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2>About Nizho</h2>
+        <ul>
+          <li><a href="./#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="./#prove">What we prove, and what we don’t</a></li>
+          <li><a href="./#how-it-works">How Nizho works</a></li>
+          <li><a href="./#status">Project status</a></li>
+          <li><a href="./#faq">Questions</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
+  <main id="main">
+    <h1>User guide</h1>
+    <p class="src">Written on 23 December 2026.</p>
+    <div class="md">
+<p>Nizho is a developer preview. Keep a backup of anything you care about, and do not make it your only computer yet.</p>
+<p>This guide is written from the source of the test build of 23 December 2026. That build is newer than the published preview. The larger differences are marked "not in the preview yet". Almost everything here was tried in a virtual machine only, or not at all. Nizho has been installed on one laptop, a Nokia PureBook X14, on 23 December 2026: next to Windows, with disk encryption and Secure Boot on. Both systems start, and the recovery key worked. Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there. Your computer may behave differently.</p>
+<div class="contents"><p>Contents:</p>
+<ol>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#make-the-usb-stick">Make the USB stick</a></li>
+<li><a href="#start-from-the-stick">Start from the stick</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#disk-encryption-pin-and-recovery-key">Disk encryption, PIN and recovery key</a></li>
+<li><a href="#first-start-and-setup">First start and setup</a></li>
+<li><a href="#the-desktop">The desktop</a></li>
+<li><a href="#files-convert-and-edit">Files: convert and edit</a></li>
+<li><a href="#settings-page-by-page">Settings, page by page</a></li>
+<li><a href="#wi-fi-home-networks-hotspot-bluetooth-and-sound">Wi-Fi, home networks, hotspot, Bluetooth and sound</a></li>
+<li><a href="#privacy">Privacy</a></li>
+<li><a href="#the-browser-and-your-downloads">The browser and your downloads</a></li>
+<li><a href="#apps">Apps</a></li>
+<li><a href="#windows-programs">Windows programs</a></li>
+<li><a href="#updates-and-going-back">Updates and going back</a></li>
+<li><a href="#backup">Backup</a></li>
+<li><a href="#battery">Battery</a></li>
+<li><a href="#developer-tools">Developer tools</a></li>
+<li><a href="#remote-login">Remote login</a></li>
+<li><a href="#phone-link">Phone link</a></li>
+<li><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
+<li><a href="#when-something-goes-wrong">When something goes wrong</a></li>
+</ol></div>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A PC that starts in UEFI mode. The installer refuses the old "Legacy" or "CSM" mode.</li>
+<li>A USB stick of 16 GB or more. Writing the installer erases it.</li>
+<li>At least 40 GB of free disk space. To install next to Windows, shrink Windows by at least 42000 MB.</li>
+<li>4 GB of memory or more. With less, expect it to be slow.</li>
+<li>The charger, plugged in for the whole install.</li>
+<li>A backup of your files, kept somewhere other than this computer.</li>
+<li>Paper and a pen, for the recovery key.</li>
+</ul>
+<p><strong>The installer is not published for download yet.</strong> There is no official file to fetch today. The project builds test copies with <a href="https://github.com/nizho-os/nizho/blob/main/.github/workflows/live-iso.yml">its installer workflow</a>. The next two parts are for when you have the file, <code>nizho-live.iso</code>.</p>
+<h2 id="make-the-usb-stick">Make the USB stick</h2>
+<p>These steps use common tools that are not part of Nizho. We have not tried each of them with the Nizho installer.</p>
+<p>If you have the file <code>nizho-live.iso.sha256</code>, first check that the download is complete. The two long codes must be the same.</p>
+<ul>
+<li>Windows, in PowerShell: <code>Get-FileHash .\nizho-live.iso -Algorithm SHA256</code></li>
+<li>macOS, in Terminal: <code>shasum -a 256 nizho-live.iso</code></li>
+<li>Linux, in a terminal: <code>sha256sum -c nizho-live.iso.sha256</code></li>
+</ul>
+<h3 id="from-windows">From Windows</h3>
+<ol>
+<li>Install Rufus or Fedora Media Writer from its own website.</li>
+<li>Choose <code>nizho-live.iso</code> and your USB stick. Check the stick's name and size.</li>
+<li>If Rufus asks how to write the file, choose <strong>DD Image</strong> mode.</li>
+<li>Wait until it says it is finished, then remove the stick properly.</li>
+</ol>
+<h3 id="from-macos">From macOS</h3>
+<ol>
+<li>Install balenaEtcher or Fedora Media Writer.</li>
+<li>Choose <code>nizho-live.iso</code>, then the USB stick, then write.</li>
+<li>If macOS then says the disk is not readable, choose <strong>Eject</strong>. Do not choose Initialize.</li>
+</ol>
+<h3 id="from-linux">From Linux</h3>
+<ol>
+<li>Run <code>lsblk -o NAME,SIZE,MODEL,TRAN</code> with the stick in. Find the line with <code>usb</code> and the stick's size.</li>
+<li>Unmount any part of the stick that is mounted.</li>
+<li>Write it, with your stick's name in place of <code>sdX</code>:<pre><code>sudo dd if=nizho-live.iso of=/dev/sdX bs=4M status=progress conv=fsync
+</code></pre>
+</li>
+</ol>
+<p><strong>Check the name twice.</strong> <code>dd</code> erases whatever disk you name, without asking.</p>
+<h2 id="start-from-the-stick">Start from the stick</h2>
+<ol>
+<li>Plug in the stick and the charger.</li>
+<li>Restart, and press the boot menu key again and again as the computer starts.</li>
+<li>Pick the USB stick. If it is listed twice, pick the line that starts with <strong>UEFI</strong>.</li>
+<li>In the menu that appears, choose <strong>Install Nizho</strong>. If the screen stays black or looks broken, start again and choose <strong>Install Nizho (basic graphics)</strong>.</li>
+</ol>
+<p>These are the usual keys. Makers change them between models, so try the next one if the first has no effect.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Maker</th>
+<th>Boot menu key</th>
+<th>Firmware settings key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HP</td>
+<td>F9, or Esc then F9</td>
+<td>F10</td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>F12</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>Lenovo</td>
+<td>F12 (some need the small Novo button)</td>
+<td>F1 or F2</td>
+</tr>
+<tr>
+<td>ASUS</td>
+<td>Esc or F8</td>
+<td>F2 or Del</td>
+</tr>
+<tr>
+<td>Acer</td>
+<td>F12 (may need turning on in the firmware settings)</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>MSI</td>
+<td>F11</td>
+<td>Del</td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>Esc or F10</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>Other laptops and desktops</td>
+<td>F12, F11, F10 or Esc</td>
+<td>Del or F2</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Windows you can also hold Shift while choosing Restart, then pick <strong>Use a device</strong>.</p>
+<p><strong>Secure Boot.</strong> The stick is made to start with Secure Boot on or off, using Fedora's signed start files. You can leave it as it is. Decide before you install: the PIN unlock is tied to the Secure Boot setting you install with.</p>
+<p><strong>Storage mode.</strong> If the installer shows no internal disk, your firmware may be set to RAID, Intel RST or VMD. It has to be AHCI. If Windows is on the laptop, first find your maker's steps for that change, because Windows can stop starting after it.</p>
+<h2 id="install">Install</h2>
+<p>For now, installing Nizho, setting it up and signing in need a person who can see: the screen reader can't be turned on there yet. More on the page <a href="accessibility.html">Accessibility</a>.</p>
+<p>The installer asks for the keyboard layout first. Pick the one you will use to type the PIN or passphrase when the computer starts.</p>
+<p><strong>Check this laptop</strong> reads your hardware and disks and changes no disk. It only tells you what it read. It is not a test of Nizho on your computer.</p>
+<p><strong>No disk is written to until you confirm on the review page.</strong></p>
+<p>Then pick where to install.</p>
+<h3 id="next-to-windows">Next to Windows</h3>
+<p>This has been tried in virtual machines and on one laptop, with Secure Boot on and disk encryption.</p>
+<p>Do this in Windows first:</p>
+<ol>
+<li>Back up your files.</li>
+<li>If Windows uses BitLocker (device encryption), save the BitLocker recovery key. On many home laptops it is in your Microsoft account, at account.microsoft.com/devices/recoverykey. Windows may ask for it once after Nizho is installed.</li>
+<li>Right-click Start and open <strong>Disk Management</strong>.</li>
+<li>Right-click the <strong>C:</strong> drive and choose <strong>Shrink Volume</strong>.</li>
+<li>Enter at least <strong>42000</strong> as the amount to shrink, in MB. Enter more if you want room for your files in Nizho.</li>
+<li>Leave the new space empty. It shows as <strong>Unallocated</strong>. Do not make a new drive in it.</li>
+<li>Restart into the Nizho stick.</li>
+</ol>
+<p>The installer does not shrink Windows for you. It installs into the free space and keeps your other partitions. It needs a GPT disk.</p>
+<p>Windows and Nizho usually share the small "EFI" partition that holds start files. If it has too little room, or already holds another Fedora-family system, Nizho makes its own.</p>
+<h3 id="on-an-empty-disk">On an empty disk</h3>
+<p>Choose the empty disk and continue. A disk smaller than 40 GB is not offered. The stick you started from is not offered either.</p>
+<h3 id="erasing-a-disk">Erasing a disk</h3>
+<p>Choose a disk under <strong>Or erase a disk</strong>. <strong>Everything on that disk is deleted, including Windows if it is there. It cannot be undone.</strong> The installer asks you to confirm.</p>
+<h3 id="the-review-page-and-the-end">The review page and the end</h3>
+<p>Read the review page. It lists what is kept, what is created and what is erased. Then confirm.</p>
+<p>Keep the computer on until it finishes. If it stops with an error, take a photo of the screen before restarting, because the log is lost at restart.</p>
+<p>At the end, write down the recovery key, then click <strong>Restart</strong> and take the stick out when the screen goes dark. If you installed next to Windows, pick Nizho or Windows in the menu that appears when the computer starts. If Windows starts with no menu, see <a href="#the-laptop-starts-another-system">The laptop starts another system</a>.</p>
+<p>To remove Nizho later, see <a href="https://github.com/nizho-os/nizho/blob/main/docs/REMOVE-FROM-WINDOWS.md">Remove Nizho from Windows</a>. Those steps have not been run on a real Windows computer.</p>
+<h2 id="disk-encryption-pin-and-recovery-key">Disk encryption, PIN and recovery key</h2>
+<p>Encryption is on unless you turn it off. When the computer is off, opening the disk takes the PIN, the passphrase or the recovery key.</p>
+<p>There are two ways to unlock at start:</p>
+<ul>
+<li><strong>PIN</strong> (if the computer has a TPM 2.0 chip). The chip opens the disk when you type the PIN, as long as Secure Boot is set up the way it was when you installed. At least 6 characters.</li>
+<li><strong>Passphrase</strong> (no TPM chip, or you tick "Use a long passphrase instead of the TPM chip"). At least 8 characters. A few unrelated words work well.</li>
+</ul>
+<p>The <strong>recovery key</strong> is a second way in. It is a long code, shown <strong>once</strong>, at the end of the install. With a PIN, you need it when the chip cannot unlock the disk. With a passphrase, you need it if you forget the passphrase.</p>
+<p><strong>Why you may be asked for the recovery key again.</strong> The chip compares the Secure Boot state at every start. If Secure Boot was turned off, or its keys changed (this can happen after a firmware update or a firmware reset), or the disk was moved to another computer, the chip does not open the disk and you need the key. If you turned Secure Boot off yourself, turn it back on as it was and the PIN should work again.</p>
+<p><strong>Write it on paper.</strong> Type it with the dashes when asked. Keep the paper away from the computer. A photo works too, if the photo is not only on this computer. If you lose both the PIN or passphrase and the recovery key, your files cannot be opened. Nobody can get them back for you.</p>
+<p>Every restart asks for the PIN or passphrase, also the restarts Nizho makes while it goes back after a bad update.</p>
+<p>If you choose <strong>Don't encrypt Nizho</strong>, anyone with the computer or its disk can read your files.</p>
+<h2 id="first-start-and-setup">First start and setup</h2>
+<p>Setup starts by itself. Press any key to begin. It asks, in this order:</p>
+<ol>
+<li>Light or dark look.</li>
+<li>A username: lowercase letters and numbers.</li>
+<li>A password, at least 8 characters. You sign in with it and approve system changes with it.</li>
+<li>The computer's name. The default is "nizho". Other devices on a network may see this name.</li>
+<li>Green or blue accent.</li>
+<li>Your time zone.</li>
+<li>Language, keyboard layout, and optionally typing in Tamil or Hindi.</li>
+<li>Ask for the password at start, or sign in automatically. Under <strong>Advanced options</strong> you can install VARA or Git and give the name and email for your commits.</li>
+<li>Whether to link your phone. The default answer keeps it off.</li>
+<li>The privacy settings and how they stand right now.</li>
+<li>A short practice with the format wheel. Your own files are not changed.</li>
+</ol>
+<p><img alt="The privacy settings page of Nizho setup, in an older test build" src="https://nizho-os.github.io/nizhoweb/img/setup-privacy-light.png"></p>
+<p><em>Setup in an older test build, in a virtual machine. Some wording has changed since.</em></p>
+<p>The first time you sign in, a <strong>Welcome</strong> window offers Wi-Fi, Firefox, installing apps and the privacy settings. You can find each of them later in the app launcher.</p>
+<h2 id="the-desktop">The desktop</h2>
+<p>Nizho is KDE Plasma with its own top bar, launcher, dock and menus.</p>
+<p><img alt="The Nizho desktop in an older test build" src="https://nizho-os.github.io/nizhoweb/img/desktop-light.png"></p>
+<p><em>The desktop in an older test build (17 December), in a virtual machine. The top bar and dock have changed since.</em></p>
+<h3 id="top-bar">Top bar</h3>
+<p>From left to right: the launcher button, search, the privacy status, the spaces, small icons from running apps, the menu button and the clock. Each screen gets a bar.</p>
+<p>The <strong>privacy status</strong> says how many of the six settings are in place. Click it to see them.</p>
+<h3 id="search-and-launcher">Search and launcher</h3>
+<p>Press the <strong>Meta</strong> key (the Windows key) or click the button at the top left. The round search button opens the same launcher with the cursor in the search box.</p>
+<ul>
+<li>Search finds apps and settings on this computer. It does not search your files, and what you type is not sent online.</li>
+<li>Type a sum, such as <code>=12*8</code>, to get the answer. Enter copies it.</li>
+<li>Right-click an app to pin or unpin it.</li>
+<li>Lock, Log Out, Restart and Shut Down are here too.</li>
+</ul>
+<p>To find a file, use <strong>Files</strong>. File indexing is turned off for new accounts.</p>
+<h3 id="quick-settings-menu">Quick settings menu</h3>
+<p>The button beside the clock opens a menu with Wi-Fi, Bluetooth, Do Not Disturb and Phone link, volume and brightness, what is using the camera, microphone or screen, drives, printing and music when there is something to show, notifications, clipboard history, the battery, Settings, Lock and power. In the preview it is smaller: Wi-Fi, Bluetooth, Do Not Disturb, phone link, volume, brightness and what is using the camera, microphone or screen.</p>
+<h3 id="dock">Dock</h3>
+<p>The dock at the bottom has Files, Firefox, Terminal, App Library, the privacy page, Calculator, Settings and the Trash. A dot marks a running app. It hides when a window covers it; move the pointer to the bottom edge to bring it back. Right-click it to keep it visible. Choose its position in Settings, Appearance.</p>
+<h3 id="spaces">Spaces</h3>
+<p>A space is a separate screenful of windows. A new account has three. Click a peak in the top bar, or press <strong>Meta+Ctrl+left or right</strong>. <strong>Meta+W</strong> shows all windows and spaces.</p>
+<h3 id="touchpad">Touchpad</h3>
+<p>Three fingers up shows all windows, three fingers down shows the desktop, and three fingers left or right switches spaces. This needs a touchpad that reports three fingers. It has not been tried on a real touchpad.</p>
+<h3 id="meeting-mode">Meeting mode</h3>
+<p>Turn it on in Settings, <strong>Meeting mode</strong>, then press <strong>Save changes</strong>. While it is on:</p>
+<ul>
+<li>notifications go to the history without a pop-up (urgent ones still show),</li>
+<li>the screen does not dim or lock by itself, and on most computers it does not sleep while idle; the page says which applies (Meta+L still locks),</li>
+<li>updates, maintenance jobs and the daily backup that have not started wait,</li>
+<li>file indexing pauses.</li>
+</ul>
+<p>It does not change the firewall or the privacy settings. It does not turn itself on. Turn it off when you are done.</p>
+<h2 id="files-convert-and-edit">Files: convert and edit</h2>
+<p>The copy is saved next to the original, and the original is not changed.</p>
+<ul>
+<li><strong>Format wheel:</strong> start dragging a file, press <strong>Meta+Alt+C</strong>, and drop the file on the format you want.</li>
+<li><strong>Edit wheel:</strong> the same with <strong>Meta+Alt+E</strong>, for crop, rotate, trim, merging PDFs and more.</li>
+<li><strong>Without dragging:</strong> right-click the file in Files and choose <strong>Convert with the format wheel</strong> or <strong>Edit with the edit wheel</strong>.</li>
+<li><strong>Make smaller</strong> shrinks pictures, sound, video or PDFs. A copy is kept only if it is smaller.</li>
+<li><strong>Remove hidden details</strong> saves a copy without details such as where a photo was taken or who wrote a document. It cannot remove what you can see or hear in the file itself.</li>
+</ul>
+<p>The work runs on your computer in a sandbox with no network access. Converting a document can change its layout; check the result.</p>
+<h2 id="settings-page-by-page">Settings, page by page</h2>
+<p>Open Settings from the dock. The search box at the top of the list finds a page by a word.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi</td>
+<td>Networks, joining, forgetting, sharing the password as a code, home network, real or made-up address, cable connections</td>
+</tr>
+<tr>
+<td>Bluetooth</td>
+<td>Turn on, search, pair, connect, disconnect, forget</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>Choose where sound plays and which microphone records, volume, test sound</td>
+</tr>
+<tr>
+<td>Devices</td>
+<td>Display (resolution, scale, refresh rate), keyboard, mouse, touchpad, printers, touchpad gestures, Tamil and Hindi typing (this row is not in the preview yet), phone link</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Wallpaper, light or dark, accent colour, reduce motion, night light, dock position</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>Camera and microphone dots, privacy notices, format wheel, window helpers</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>The six settings, activity log, app permissions. In the preview these open in their own windows</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Choose a drive, back up now, get a file back</td>
+</tr>
+<tr>
+<td>Meeting mode</td>
+<td>The switch described above</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Version, open the Updates app, automatic app updates (not in the preview yet)</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>Only on a computer with a battery: charge limit, battery saver, 60 Hz on battery (not in the preview yet)</td>
+</tr>
+<tr>
+<td>General</td>
+<td>Sign-in and screen lock, date and time, language, users and password, default apps, sleep and lid, computer name, help, report a problem, system health. The preview has fewer rows here</td>
+</tr>
+<tr>
+<td>Developer tools</td>
+<td>The developer container, name and email for commits, VARA Hub</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Remote login, system image status, TPM measurements, logs</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the preview, Wi-Fi, Bluetooth and Sound share one page called Internet or open in their own windows. Some rows open KDE's own settings window. Changing system settings may ask for your password.</p>
+<p>The wallpaper is a ribbon that changes through the day. Sunrise and sunset are estimated from your time zone, so no location is looked up.</p>
+<p><strong>Report a problem</strong> (not in the preview yet) shows what would be sent before anything leaves the computer. It opens a page on GitHub in your browser.</p>
+<h2 id="wi-fi-home-networks-hotspot-bluetooth-and-sound">Wi-Fi, home networks, hotspot, Bluetooth and sound</h2>
+<h3 id="wi-fi">Wi-Fi</h3>
+<p>Use the menu beside the clock, or Settings, <strong>Wi-Fi</strong>. Choose a network and type its password.</p>
+<ul>
+<li><strong>College or office Wi-Fi</strong> (not in the preview yet) that asks for a user name has its own fields. With the common kinds (PEAP, TTLS), people nearby can read your user name. The password is not sent that way.</li>
+<li><strong>Hidden network</strong> (not in the preview yet): choose <strong>Join another network</strong>.</li>
+<li><strong>Sign-in page</strong> (hotel, cafe, hostel): use <strong>Open sign-in page</strong> (not in the preview yet). If a notice says the network needs a sign-in page, <strong>Use network DNS</strong> pauses encrypted DNS on that network while you sign in.</li>
+<li><strong>Share this Wi-Fi:</strong> shows a code a phone can scan. Anyone who scans it can join.</li>
+</ul>
+<p>On Wi-Fi, Nizho keeps Fedora's default: a made-up hardware address for each network name, the same one each time you return. If a hostel or office registers devices by address, open that network and choose the real address (not in the preview yet).</p>
+<h3 id="home-networks">Home networks</h3>
+<p>Open a saved network and turn on <strong>Home network</strong> for your own home. This matters only for phone link and remote login: they open only on home networks. Mark a network as home only if you trust everyone on it.</p>
+<h3 id="hotspot">Hotspot</h3>
+<p><strong>Using your phone's hotspot:</strong> choose it in the Wi-Fi list like any network. When a network is marked as metered, app updates skip it, and system update downloads wait until 3 days have passed since the last one. Nizho's Wi-Fi page has no switch for metered.</p>
+<p><strong>Sharing this computer's internet as a hotspot:</strong> there is no switch for this in Nizho yet.</p>
+<h3 id="bluetooth">Bluetooth</h3>
+<p>Put the device in pairing mode, open Settings, <strong>Bluetooth</strong>, search, and choose it. Compare or type the code if one is shown. Bluetooth pairing has not been tried on real hardware with Nizho.</p>
+<h3 id="sound">Sound</h3>
+<p>Use the volume slider in the menu beside the clock, or Settings, <strong>Sound</strong>, to choose speakers, headphones and microphone, and to play a test sound.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Nizho sets six things when the computer starts and checks them again about once a minute. <strong>Configured</strong> means the setting is in place. It does not mean your apps or your traffic are private. Websites, accounts and apps can still identify you, and your internet address is not hidden.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>What it does not cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encrypted DNS</td>
+<td>The system looks up website names over an encrypted connection to Quad9</td>
+<td>An app that looks names up itself. A VPN with its own DNS server answers the lookups itself (not in the preview yet, and not tested). Quad9 sees the names. The sites you visit can still be seen from your traffic in other ways</td>
+</tr>
+<tr>
+<td>Private network address</td>
+<td>A made-up hardware address: one per Wi-Fi network name, one per saved cable connection. In the preview, a cable gets a new one each time</td>
+<td>A network set to use the real address. One network sees the same address each time. Networks with the same name see the same address. A network can tell devices apart in other ways</td>
+</tr>
+<tr>
+<td>Computer name</td>
+<td>Keeps the name you chose, "nizho" by default, and does not send it when asking a network for an address (the preview still sends it)</td>
+<td>Phone link announces the name while it is on. Other programs can send what they like</td>
+</tr>
+<tr>
+<td>Temporary IPv6 addresses</td>
+<td>IPv6 addresses that change over time</td>
+<td>IPv4. The first part of an IPv6 address still shows which network you are on</td>
+</tr>
+<tr>
+<td>Sandboxed browser</td>
+<td>Firefox is opened in a sandbox</td>
+<td>Other browsers and apps. Sound, including recording, passes through. The check reads the installed files and does not test a running browser</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>Turns away connections other computers try to open to this one</td>
+<td>Connections this computer starts. Phone link and remote login at home while they are on</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="The privacy overview in an older test build" src="https://nizho-os.github.io/nizhoweb/img/dashboard-light.png"></p>
+<p><em>The privacy overview in an older test build, in a virtual machine. In the newer build it is a page inside Settings.</em></p>
+<p>On Settings, <strong>Privacy</strong>:</p>
+<ul>
+<li>Click a setting to see what is in use now and what is not covered.</li>
+<li><strong>Re-apply settings</strong> asks for your password.</li>
+<li><strong>Activity</strong> lists what Nizho recorded on this computer.</li>
+<li><strong>App permissions</strong> shows what apps from App Library may use, and lets you change it. Restart the app afterwards. It shows what an app is allowed to use, and does not show what it has done.</li>
+<li>On a network that blocks encrypted DNS, you can allow unencrypted lookups on that network only. The page then says so.</li>
+</ul>
+<p>Some programs talk to the internet by design. For example, the computer checks a Fedora page over plain HTTP to notice sign-in pages, and asks a few time servers for the time without encryption. The <a href="https://github.com/nizho-os/nizho/blob/main/docs/THREAT-MODEL.md">threat model</a> lists these.</p>
+<p><strong>Camera, microphone and screen dots</strong> in the top bar show which program says it is using them.</p>
+<h2 id="the-browser-and-your-downloads">The browser and your downloads</h2>
+<p>Firefox runs inside a sandbox.</p>
+<ul>
+<li><strong>Downloads go to your Downloads folder.</strong> That folder is the one the browser can read and write. It also sees its own profile, and files you pick in the file window.</li>
+<li>To upload a file from somewhere else, use the file window that opens. Dragging a file from Files worked in a virtual machine test.</li>
+<li>Bookmarks, saved passwords and history are kept in <code>~/.local/share/nizho/firefox-profile</code>.</li>
+<li><code>firefox --private-session</code> in a terminal starts with an empty profile that is thrown away. Downloads are still kept.</li>
+<li><strong>Screen sharing does not work</strong> in this Firefox. The sandbox does not pass the camera or security keys through, so expect them not to work. Opening another app from a web page does not work either.</li>
+<li>The network and audio are not sandboxed.</li>
+</ul>
+<p>A browser you install from App Library is not inside this sandbox. It has Flatpak's own permissions.</p>
+<h2 id="apps">Apps</h2>
+<p>Open <strong>App Library</strong> from the dock. It lists apps from Flathub, shows what each one can reach and how much it will download, and installs it for your account. No password is needed. The list "Picked by Nizho" is a selection. Nobody at Nizho has reviewed those apps' code.</p>
+<p>In a terminal:</p>
+<pre><code>nizho search vlc
+nizho install org.videolan.VLC
+nizho list
+nizho update
+nizho remove org.videolan.VLC
+</code></pre>
+<p>Not in the preview yet: apps update once a day on mains power, unless the network is marked as metered. An update that changes what an app can reach waits for you in App Library.</p>
+<p><code>dnf</code> cannot change the system, because the system is read-only while it runs. <code>.deb</code> and AppImage files are not installed. See <a href="https://github.com/nizho-os/nizho/blob/main/docs/APP-COMPATIBILITY.md">Will my app run?</a> for Office, Adobe and games.</p>
+<h2 id="windows-programs">Windows programs</h2>
+<p>Nizho does not run <code>.exe</code> or <code>.msi</code> files by itself. Install <strong>Bottles</strong> from App Library, then open the file. Bottles runs many Windows programs, not all. Games with anti-cheat and programs that install drivers generally do not run. Bottles has wide permissions, so only run a program you would run on Windows.</p>
+<h2 id="updates-and-going-back">Updates and going back</h2>
+<p>A new version downloads in the background and is used from your next restart. Updates do not restart the computer on their own. The download waits on battery or on a metered network, unless the last one was more than 3 days ago.</p>
+<p>Open the <strong>Updates</strong> app to check, download, restart, or go back. These ask for an administrator password.</p>
+<p><strong>Go back yourself:</strong> in Updates choose <strong>Use the previous version after restart</strong>, then restart. Or in a terminal:</p>
+<pre><code>sudo bootc rollback
+</code></pre>
+<p><strong>Automatic rollback:</strong> if a new version fails its start-up checks, the computer restarts, and after three failed starts it goes back to the previous version. This has been seen in virtual machines, not with the preview image itself and not on a laptop with Nizho. A black screen with everything else running is not detected. In that case restart, choose the second line in the start menu, and then use Updates to stay on it.</p>
+<p>Going back changes the system only. Your files in your home folder stay as they are, and deleted files do not come back. Only one previous version is kept. More in <a href="recovery.html">Going back</a>.</p>
+<h2 id="backup">Backup</h2>
+<p>Settings, <strong>Backup</strong>: choose an external drive, then <strong>Back up now</strong>. The backup is encrypted. After setup a daily backup runs when the drive is plugged in. On battery at 20% or less it waits for the charger.</p>
+<ul>
+<li><strong>Write down the recovery key</strong> that is shown once, and keep it away from this computer. Without it, a backup cannot be opened on another computer.</li>
+<li><strong>Get a file back</strong> puts an old copy in a folder you choose. Your current files are not changed.</li>
+<li>It skips caches, the trash and other mounted drives.</li>
+<li>A drive kept next to the computer can be lost with it. Keep a second copy somewhere else for important files.</li>
+</ul>
+<p>Try getting one file back, so you know it works for you. Backup has not been tried with a real external drive.</p>
+<p>To copy documents and pictures from a Windows or macOS drive, there is a terminal command, <code>nizho-import</code>. See <a href="https://github.com/nizho-os/nizho/blob/main/docs/IMPORT.md">Import</a>.</p>
+<h2 id="battery">Battery</h2>
+<p>Settings, <strong>Battery</strong> appears on computers with a battery.</p>
+<ul>
+<li><strong>Limit charging</strong>, where the laptop's firmware allows it.</li>
+<li><strong>Battery saver</strong> slows apps in the background and uses the power saver profile. It turns on by itself at 20%.</li>
+<li><strong>60 Hz on battery</strong> (not in the preview yet), on screens that have a faster rate.</li>
+</ul>
+<p>Battery behaviour has not been measured on a laptop with Nizho. Hibernate is turned off.</p>
+<h2 id="developer-tools">Developer tools</h2>
+<p>Settings, <strong>Developer tools</strong> sets up one Fedora container, <code>nizho-dev</code>, for compilers, languages and VS Code. In a terminal, <code>dnf install</code> puts packages in that container. The container shares your home folder and network. It is not a sandbox. It needs 4 GB free.</p>
+<p>Git and VARA can be chosen in setup. Details, databases, Docker commands and serial boards are in <a href="https://github.com/nizho-os/nizho/blob/main/docs/INSTALLING-SOFTWARE.md">Installing software</a>. Much of this has not been tried on a running Nizho.</p>
+<h2 id="remote-login">Remote login</h2>
+<p>This lets another computer sign in to this one over SSH. It is off.</p>
+<ol>
+<li>Mark your network as a home network.</li>
+<li>Settings, <strong>Advanced</strong>, <strong>Keys</strong>: add the other computer's public key.</li>
+<li>Turn on <strong>Allow remote login</strong>.</li>
+</ol>
+<p>On a new install of the test build of 23 December this failed, because the computer had no SSH keys yet. A fix is not released yet.</p>
+<p>Only keys work unless you also allow passwords. Passwords can be guessed by anyone on your home network. <strong>Turn off after an hour</strong> is useful for a one-off.</p>
+<h2 id="phone-link">Phone link</h2>
+<p>The phone link uses the KDE Connect app on your phone. It is off.</p>
+<ol>
+<li>Mark your network as a home network.</li>
+<li>Turn it on in Settings, <strong>Devices</strong>.</li>
+<li>Install KDE Connect on the phone and pair. Check the request on both.</li>
+</ol>
+<p>A paired phone can send files, which are saved to Downloads without asking, share the clipboard and notifications, and control the pointer, depending on the phone app's settings. While the link is on, other networks can see that this computer runs KDE Connect, but cannot connect to it. It has not been tried with a real phone.</p>
+<p>To copy files by USB cable, choose "File transfer" on the phone and open it in Files. This has not been tried on Nizho.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Press <strong>Meta + /</strong> to see the list on the computer. Meta is the Windows key.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta, or Alt+F1</td>
+<td>Launcher</td>
+</tr>
+<tr>
+<td>Ctrl+Alt+T</td>
+<td>Terminal</td>
+</tr>
+<tr>
+<td>Alt+Tab</td>
+<td>Switch windows</td>
+</tr>
+<tr>
+<td>Meta+W</td>
+<td>All windows and spaces</td>
+</tr>
+<tr>
+<td>Meta+D</td>
+<td>Show the desktop</td>
+</tr>
+<tr>
+<td>Meta+arrows</td>
+<td>Tile the window</td>
+</tr>
+<tr>
+<td>Meta+PgUp / PgDn</td>
+<td>Maximise / minimise</td>
+</tr>
+<tr>
+<td>Alt+F4</td>
+<td>Close the window</td>
+</tr>
+<tr>
+<td>Meta+Ctrl+left or right</td>
+<td>Previous or next space</td>
+</tr>
+<tr>
+<td>Meta+G</td>
+<td>All spaces as a grid</td>
+</tr>
+<tr>
+<td>Meta+V</td>
+<td>Clipboard history</td>
+</tr>
+<tr>
+<td>Meta+Alt+C</td>
+<td>Format wheel (while dragging a file)</td>
+</tr>
+<tr>
+<td>Meta+Alt+E</td>
+<td>Edit wheel (while dragging a file)</td>
+</tr>
+<tr>
+<td>Meta+L</td>
+<td>Lock the screen</td>
+</tr>
+<tr>
+<td>Ctrl+Alt+Del</td>
+<td>Log out, restart or shut down</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full list, with which keys were tried, is in <a href="shortcuts.html">Keyboard shortcuts</a>.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
+<p>The commands below are standard Linux tools. On the one laptop with Nizho, an old ArkaOS entry was removed from the start-up list with <code>efibootmgr</code>. The other steps that change the start-up list or the EFI partition have <strong>not been tested on a Nizho computer</strong>. Read all the steps first.</p>
+<h3 id="the-laptop-starts-another-system">The laptop starts another system</h3>
+<p>After installing, the computer may go straight to Windows or an old system.</p>
+<ol>
+<li>Restart and open the firmware settings (see the key table above).</li>
+<li>Find the boot order and put <strong>Nizho</strong> first.</li>
+<li>On AMI firmware, the order that counts is often inside <strong>UEFI NVME Drive BBS Priorities</strong> (or "Hard Drive BBS Priorities"). Changing only the top list may have no effect. Put Nizho first there.</li>
+<li>Save and restart.</li>
+</ol>
+<p>You can also pick Nizho once from the boot menu key.</p>
+<h3 id="windows-shows-a-recovery-screen">Windows shows a recovery screen after the install</h3>
+<p>Choose <strong>Continue</strong>, then restart from inside Windows. Do not choose to reset. This was seen once. The cause is not known.</p>
+<h3 id="an-old-deleted-system-still-shows-in-the-start-menu">An old, deleted system still shows in the start menu</h3>
+<p>Deleting a system's partitions leaves two things behind: its <strong>files</strong> on the shared EFI partition, and its <strong>entry</strong> in the computer's own memory. Either one can keep it in the list.</p>
+<p><strong>First, look.</strong> In Nizho:</p>
+<pre><code>sudo efibootmgr -v
+</code></pre>
+<p>In Windows, open Terminal (Admin):</p>
+<pre><code>bcdedit /enum firmware
+</code></pre>
+<p>In the Nizho list, each line has a number after <code>Boot</code>, such as <code>Boot0003</code>, a name, and a path. <code>BootCurrent</code> is the entry you started from now.</p>
+<p><strong>Recognise the right entry.</strong> It has the old system's name or its folder in the path. Each line also shows a partition code in <code>HD(...)</code>. Compare it with:</p>
+<pre><code>lsblk -o NAME,SIZE,FSTYPE,PARTUUID
+</code></pre>
+<p><strong>Never remove:</strong></p>
+<ul>
+<li><strong>Windows Boot Manager</strong>,</li>
+<li><strong>Nizho</strong>,</li>
+<li>the entry named in <code>BootCurrent</code>,</li>
+<li>an entry you do not recognise.</li>
+</ul>
+<p>Photograph the list before changing it. Then remove one entry, with its four digits in place of XXXX:</p>
+<pre><code>sudo efibootmgr -b XXXX -B
+</code></pre>
+<p>Restart and look again. Some firmware adds an entry back while the files are still there.</p>
+<p><strong>The files.</strong> Only if you are sure the folder belongs to the deleted system. Find the EFI partition (small, <code>vfat</code>), then look, with its name in place of <code>nvme0n1pN</code>:</p>
+<pre><code>sudo mount /dev/nvme0n1pN /mnt
+ls /mnt/EFI
+</code></pre>
+<p><strong>Leave these folders alone:</strong> <code>Microsoft</code> (Windows), <code>BOOT</code> (the computer's fallback) and <code>fedora</code>. <strong>Nizho itself starts from a folder named <code>fedora</code></strong>, so an old Fedora-family system may look the same. If in doubt, leave it. A leftover folder takes little space.</p>
+<p>To remove another folder, back it up first, with its name in place of NAME:</p>
+<pre><code>sudo cp -r /mnt/EFI/NAME ~/efi-backup-NAME
+sudo rm -r /mnt/EFI/NAME
+sudo umount /mnt
+</code></pre>
+<p><strong>If you moved from ArkaOS with an update</strong> (no reinstall), ArkaOS is still on the disk on purpose, as a pinned older version. To drop it, find its number with <code>ostree admin status</code>, then run <code>sudo ostree admin pin --unpin NUMBER</code>. It goes after a later update.</p>
+<h3 id="it-asks-for-the-recovery-key">It asks for the recovery key</h3>
+<p>Type the key with its dashes. This happens when Secure Boot was changed or turned off, after some firmware updates or resets, or if the disk is in another computer. Put Secure Boot back the way it was and try the PIN again. Without the key and the PIN, the files cannot be opened.</p>
+<h3 id="a-forgotten-password">A forgotten password</h3>
+<p>Another administrator account can reset it in Settings, General, <strong>Users and password</strong> (not in the preview yet). If it is the only administrator account, there is no tried way yet to reset it.</p>
+<h3 id="no-wi-fi">No Wi-Fi</h3>
+<ol>
+<li>Check airplane mode, and any Wi-Fi switch or key on the laptop.</li>
+<li>Restart once. If you have Windows on the same computer, shut it down fully and not to sleep.</li>
+<li>See whether the computer finds a Wi-Fi card: <code>lspci -nnk | grep -iA3 network</code>.</li>
+<li>To get online meanwhile, use a cable, a USB network adapter, or USB tethering from a phone.</li>
+<li>Report it. <code>nizho-hwreport --redact-check &gt; report.md</code> makes a hardware report that leaves out network names and serial numbers. Read it before you post it.</li>
+</ol>
+<h3 id="apps-or-text-too-small-or-too-big">Apps or text too small or too big</h3>
+<p>Settings, <strong>Devices</strong>, <strong>Display</strong>: change the <strong>Scale</strong>, then apply. In a browser, Ctrl and plus or minus changes only the page.</p>
+<h3 id="is-the-battery-worn">Is the battery worn?</h3>
+<p>In a terminal:</p>
+<pre><code>upower -i $(upower -e | grep BAT)
+</code></pre>
+<p>Compare <code>energy-full</code> (what it holds now) with <code>energy-full-design</code> (what it held when new). The <code>capacity</code> line gives it as a percentage. A worn battery needs replacing; a setting will not restore it. In Windows, <code>powercfg /batteryreport</code> shows the same two numbers.</p>
+<h3 id="the-screen-stays-black-after-an-update">The screen stays black after an update</h3>
+<p>Hold the power button until it turns off. Start again, pick the second line in the start menu, sign in, open Updates and choose <strong>Use the previous version after restart</strong>. If no menu shows, press Esc several times as the computer starts.</p>
+<h3 id="anything-else">Anything else</h3>
+<p>Settings, General, <strong>Report a problem</strong>. See also <a href="../#limits">Tested hardware and known limits</a>.</p>
+    </div>
+  </main>
+  <aside class="toc on"><div class="stay">
+    <nav aria-label="On this page">
+      <div class="group">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what-you-need">What you need</a></li>
+          <li><a href="#make-the-usb-stick">Make the USB stick</a></li>
+          <li><a href="#start-from-the-stick">Start from the stick</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#disk-encryption-pin-and-recovery-key">Disk encryption, PIN and recovery key</a></li>
+          <li><a href="#first-start-and-setup">First start and setup</a></li>
+          <li><a href="#the-desktop">The desktop</a></li>
+          <li><a href="#files-convert-and-edit">Files: convert and edit</a></li>
+          <li><a href="#settings-page-by-page">Settings, page by page</a></li>
+          <li><a href="#wi-fi-home-networks-hotspot-bluetooth-and-sound">Wi-Fi, home networks, hotspot, Bluetooth and sound</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#the-browser-and-your-downloads">The browser and your downloads</a></li>
+          <li><a href="#apps">Apps</a></li>
+          <li><a href="#windows-programs">Windows programs</a></li>
+          <li><a href="#updates-and-going-back">Updates and going back</a></li>
+          <li><a href="#backup">Backup</a></li>
+          <li><a href="#battery">Battery</a></li>
+          <li><a href="#developer-tools">Developer tools</a></li>
+          <li><a href="#remote-login">Remote login</a></li>
+          <li><a href="#phone-link">Phone link</a></li>
+          <li><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#when-something-goes-wrong">When something goes wrong</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <a href="../">Home</a>
+    <a href="./">Documentation</a>
+    <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
+    <a href="https://github.com/nizho-os/nizho/issues" rel="noopener">Report a problem</a>
+    <a href="https://github.com/nizho-os/nizho/security/policy" rel="noopener">Security</a>
+    <a href="https://github.com/nizho-os/nizho/blob/main/LICENSE" rel="noopener">Licence: GPL-3.0</a>
+    <span class="end">Developer Preview documentation. Not affiliated with Fedora or the KDE project.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function current() { var t = root.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function label() {
+    btn.textContent = current() === 'dark' ? 'Light' : 'Dark';
+    var bg = current() === 'dark' ? '#111317' : '#ffffff';
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.removeAttribute('media'); m.setAttribute('content', bg); });
+  }
+  try { var saved = localStorage.getItem('nizho-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nizho-theme', next); } catch (e) {}
+    label();
+  });
+  // Mark the section being read. The list works without this.
+  var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var n = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) n = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+    links.forEach(function (a, i) { if (i === n) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); var box = a.closest('.stay'); box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); } } else a.removeAttribute('aria-current'); });
+  }
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+})();
+</script>
+</body>
+</html>

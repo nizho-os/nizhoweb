@@ -105,6 +105,7 @@ section { padding: 88px 0; border-bottom: 1px solid var(--line); }
 /* The evidence label wraps: it is the honest part of each row and must stay readable on a phone. */
 .state { font-size: 14px; font-weight: 600; line-height: 1.45; align-self: start; text-wrap: pretty; }
 @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr); } }
+#privacy .state { font-weight: 400; }
 .state.ok { color: var(--accent); } .state.test { color: var(--warn); }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; }
@@ -123,8 +124,17 @@ section { padding: 88px 0; border-bottom: 1px solid var(--line); }
 .try p { color: var(--ink-2); font-size: 15px; margin-top: 6px; }
 .try a { display: inline-block; margin-top: 12px; font-weight: 600; }
 @media (max-width: 820px) { .try { grid-template-columns: 1fr; } }
+.limits { margin-top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+.limits dl { margin: 12px 0 0; }
+.limits dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 4px 32px; padding: 14px 0; border-top: 1px solid var(--line); }
+.limits dt { font-weight: 600; } .limits dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+.limits > a { display: inline-block; margin-top: 10px; font-weight: 600; }
+@media (max-width: 640px) { .limits { padding: 20px 16px; } .limits dl > div { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1200px) { .limits { padding: 28px 32px; } .limits dl > div { gap: 4px 48px; } .limits dd { font-size: 16px; } }
+@media (min-width: 2100px) { .limits dd { font-size: 18px; } }
 pre { font: 13px/1.5 var(--mono); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; margin: 12px 0 0; }
 
+@media (max-width: 400px) { header.site .wrap { gap: 12px; padding: 0 16px; } nav.main { gap: 12px; font-size: 14px; } .theme { padding: 4px 9px; } }
 footer.site { padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }
 footer.site .wrap { display: flex; gap: 24px; flex-wrap: wrap; }
 footer.site .end { margin-left: auto; }
@@ -177,6 +187,27 @@ button.pill { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 a, button { touch-action: manipulation; }
 h1, h2, h3 { text-wrap: balance; }
 main { overflow-x: clip; }
+/* Wide windows: the page is wider and each heading stands beside its content. */
+@media (min-width: 1200px) {
+  .wrap { max-width: max(1640px, 91vw); padding: 0 40px; }
+  section .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 11fr); gap: 0 72px; align-items: start; }
+  .head { position: sticky; top: 32px; }
+  .body > :first-child { margin-top: 0; }
+  .body > .rows, .body > .try { border-top: 0; }
+  .body > .rows > .row:first-child { padding-top: 4px; }
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 8px 48px; padding: 20px 2px; }
+  .row b { font-size: 18px; } .row span { font-size: 16px; } .state { font-size: 15px; }
+  .three { grid-template-columns: 1fr; gap: 0; }
+  .three > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 0 48px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .three > div:first-child { padding-top: 0; } .three > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .three h3 { grid-row: 1 / span 4; } .three p { grid-column: 2; font-size: 17px; }
+  .cols { grid-template-columns: 1.5fr 1fr 1.1fr; gap: 48px; } .cols h3 { font-size: 18px; } .cols ul { font-size: 16px; }
+  .try > div { padding: 0 32px 0 0; } .try p { font-size: 16px; }
+  .hero2 { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); gap: 72px; padding-top: 64px; }
+  .hero2 h1 { font-size: clamp(50px, 4.5vw, 84px); } .hero2 .lead { font-size: 21px; max-width: 680px; }
+  nav.main { font-size: 16px; gap: 28px; }
+}
+@media (min-width: 2100px) { .wrap { max-width: max(2080px, 91vw); } body { font-size: 19px; } h2 { font-size: 46px; } .lead { font-size: 22px; } .row b, .cols h3, .three h3 { font-size: 21px; } .row span, .three p, .cols ul, .try p { font-size: 18px; } }
 </style>
 </head>
 <body>
@@ -204,7 +235,7 @@ main { overflow-x: clip; }
 <main id="main">
   <div class="wrap hero hero2">
     <div class="hcopy">
-    <span class="tag">Developer preview — not ready for everyday use</span>
+    <span class="tag">Developer preview, not ready for everyday use</span>
     <h1><span class="hw"><span style="--i:0">A</span></span> <span class="hw"><span style="--i:1">Linux</span></span> <span class="hw"><span style="--i:2">desktop</span></span> <span class="hw"><span style="--i:3">that</span></span> <span class="hw"><span style="--i:4">sets</span></span> <span class="hw"><span style="--i:5">up</span></span> <span class="hw"><span style="--i:6">your</span></span> <span class="hw"><span style="--i:7">privacy,</span></span> <span class="hw"><span style="--i:8">and</span></span> <span class="hw"><span style="--i:9">shows</span></span> <span class="hw"><span style="--i:10">you</span></span> <span class="hw"><span style="--i:11">where</span></span> <span class="hw"><span style="--i:12">it</span></span> <span class="hw"><span style="--i:13">stands.</span></span></h1>
     <p class="lead">Nizho OS turns on common privacy settings for you, tells you plainly whether each one is in place, and keeps your previous system on disk when it updates. It’s built on Fedora, bootc and KDE Plasma.</p>
     <div class="ctas">
@@ -212,7 +243,7 @@ main { overflow-x: clip; }
       <a class="pill quiet" href="#honest">What we can and can’t show</a>
     </div>
     </div>
-    <div class="hvis" data-nosnippet><div class="hd" aria-hidden="true"><div class="hb"><picture class="sl"><source type="image/webp" srcset="img/nizho-mark.webp"><img src="img/nizho-mark.png" alt="" width="360" height="291"></picture><picture class="sd"><source type="image/webp" srcset="img/nizho-mark-on-dark.webp"><img src="img/nizho-mark-on-dark.png" alt="" width="360" height="291" loading="lazy"></picture>Privacy Dashboard</div><h2>Privacy</h2><p class="hsub">What Nizho has set up on this computer. Covers only what’s listed here.</p><div class="r" style="--i:0"><div><b>Encrypted DNS</b><i>Requires system DNS lookups to be encrypted.</i></div><span class="stw"><span class="s1" style="--i:0">Checking</span><span class="s2s" style="--i:0">Configured</span></span></div><div class="r" style="--i:1"><div><b>Private network address</b><i>Uses a random hardware address on network connections.</i></div><span class="stw"><span class="s1" style="--i:1">Checking</span><span class="s2s" style="--i:1">Configured</span></span></div><div class="r" style="--i:2"><div><b>Computer name</b><i>Keeps the name chosen in setup: &quot;nizho&quot; unless you picked your own.</i></div><span class="stw"><span class="s1" style="--i:2">Checking</span><span class="s2s" style="--i:2">Configured</span></span></div><div class="r" style="--i:3"><div><b>Temporary IPv6 addresses</b><i>Uses temporary IPv6 addresses that change over time.</i></div><span class="stw"><span class="s1" style="--i:3">Checking</span><span class="s2s" style="--i:3">Configured</span></span></div><div class="r" style="--i:4"><div><b>Sandboxed browser</b><i>Opens Firefox in a sandbox. Of your files it sees only Downloads and its own folder.</i></div><span class="stw"><span class="s1" style="--i:4">Checking</span><span class="s2s" style="--i:4">Configured</span></span></div><div class="r" style="--i:5"><div><b>Firewall</b><i>Rejects connections other computers try to open to this one.</i></div><span class="stw"><span class="s1" style="--i:5">Checking</span><span class="s2s" style="--i:5">Configured</span></span></div><p class="hn">Checked just now.</p></div></div>
+    <div class="hvis" data-nosnippet><div class="hd" aria-hidden="true"><div class="hb"><picture class="sl"><source type="image/webp" srcset="img/nizho-mark.webp"><img src="img/nizho-mark.png" alt="" width="360" height="291"></picture><picture class="sd"><source type="image/webp" srcset="img/nizho-mark-on-dark.webp"><img src="img/nizho-mark-on-dark.png" alt="" width="360" height="291" loading="lazy"></picture>Privacy Dashboard</div><h2>Privacy</h2><p class="hsub">What Nizho has set up on this computer. Covers only what’s listed here.</p><div class="r" style="--i:0"><div><b>Encrypted DNS</b><i>Requires system DNS lookups to be encrypted.</i></div><span class="stw"><span class="s1" style="--i:0">Checking</span><span class="s2s" style="--i:0">Configured</span></span></div><div class="r" style="--i:1"><div><b>Private network address</b><i>A made-up hardware address for each Wi-Fi name, and a new one each time you connect a cable.</i></div><span class="stw"><span class="s1" style="--i:1">Checking</span><span class="s2s" style="--i:1">Configured</span></span></div><div class="r" style="--i:2"><div><b>Computer name</b><i>Keeps the name chosen in setup: &quot;nizho&quot; unless you picked your own.</i></div><span class="stw"><span class="s1" style="--i:2">Checking</span><span class="s2s" style="--i:2">Configured</span></span></div><div class="r" style="--i:3"><div><b>Temporary IPv6 addresses</b><i>Uses temporary IPv6 addresses that change over time.</i></div><span class="stw"><span class="s1" style="--i:3">Checking</span><span class="s2s" style="--i:3">Configured</span></span></div><div class="r" style="--i:4"><div><b>Sandboxed browser</b><i>Opens Firefox in a sandbox. Of your files it sees only Downloads, its own folder and files you pick.</i></div><span class="stw"><span class="s1" style="--i:4">Checking</span><span class="s2s" style="--i:4">Configured</span></span></div><div class="r" style="--i:5"><div><b>Firewall</b><i>Rejects connections other computers try to open to this one.</i></div><span class="stw"><span class="s1" style="--i:5">Checking</span><span class="s2s" style="--i:5">Configured</span></span></div><p class="hn">Checked just now.</p></div></div>
   </div>
   <div class="wrap" style="padding-bottom:56px">
     <figure class="shot">
@@ -223,8 +254,13 @@ main { overflow-x: clip; }
 
   <section id="tour">
     <div class="wrap">
+      <div class="head">
       <h2>See it in a minute and a half</h2>
       <p class="lead" style="margin-top:14px">A recording of Nizho setup, sign-in, the desktop and the Privacy Dashboard. It was made in a virtual machine from the Nizho image built from commit 3891a11 on 9 November 2026. Waiting is cut out. Everything else is as it happened.</p>
+      <p style="margin-top:28px">There is also a shorter film made from the same kind of recordings, with camera moves and a few words added. It plays once when you first open this page.</p>
+      <p style="margin-top:12px"><button class="pill quiet" type="button" data-film>Watch the 58-second film</button></p>
+      </div>
+      <div class="body">
       <figure class="shot">
         <video aria-label="Recording of Nizho setup, sign-in, the desktop and the Privacy Dashboard, no sound" controls preload="none" playsinline width="1440" height="900" poster="img/desktop-light.webp" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)">
           <source src="media/nizho-tour.mp4" type="video/mp4">
@@ -232,14 +268,16 @@ main { overflow-x: clip; }
         </video>
         <figcaption class="note">82 seconds. No words are spoken; the labels on screen name each step. It does not show an update or a rollback.</figcaption>
       </figure>
-      <p style="margin-top:28px">There is also a shorter film made from the same kind of recordings, with camera moves and a few words added. It plays once when you first open this page.</p>
-      <p style="margin-top:12px"><button class="pill quiet" type="button" data-film>Watch the 58-second film</button></p>
+      </div>
     </div>
   </section>
 
   <section id="what">
     <div class="wrap">
+      <div class="head">
       <h2>What it is</h2>
+      </div>
+      <div class="body">
       <div class="three">
         <div>
           <h3>Privacy settings, already on</h3>
@@ -247,7 +285,7 @@ main { overflow-x: clip; }
         </div>
         <div>
           <h3>Updates that wait for you</h3>
-          <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself. So far this was seen on ArkaOS builds: both cases in a VM, and a failed start-up check also on one laptop. Not yet on a Nizho image.</p>
+          <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. The images are public and signed, and an update without Nizho’s signature is refused. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself. Going back after a failed start-up check was tested in a VM on a Nizho test build (23 December 2026), and on ArkaOS builds in a VM and on one laptop. A version that doesn’t start at all was tried only in a VM on an ArkaOS build. None of this has been tried with the preview image itself, or on a laptop with Nizho.</p>
           <p style="margin-top:12px"><strong>Known problem:</strong> in the current preview an update can fail to apply when you restart. You then stay on the version you have. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet. An installed copy applies that update with its old version, so it may need a step by hand; we’ll describe it on the updates page.</p>
           <p style="margin-top:12px"><a href="updates.html">More about updates →</a></p>
         </div>
@@ -256,40 +294,48 @@ main { overflow-x: clip; }
           <p>The Privacy dashboard lists each setting as <em>Configured</em> or <em>Needs attention</em> and when it was last checked. It never gives you a percentage or says you’re “protected”.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <section id="inside">
     <div class="wrap">
+      <div class="head">
       <h2>What’s in the preview</h2>
-      <p class="lead" style="margin-top:14px">Beyond the privacy settings, this is what the December 2026 preview adds to KDE Plasma. Each part says how far it’s been tested. None of it has run on a real computer with Nizho yet.</p>
+      <p class="lead" style="margin-top:14px">Beyond the privacy settings, this is what the December 2026 preview adds to KDE Plasma. Each part says how far it’s been tested. A Nizho test build is newer than the preview and not released. On the one laptop with Nizho, only file conversion has been tried so far, from the command line.</p>
+      </div>
+      <div class="body">
       <div class="rows">
         <div class="row"><div><b>App Library</b><span>Finds apps on Flathub and installs them. It shows how much there is to download before you start, and how far it is while it runs.</span></div><div class="state test">Tested in a VM on a Nizho build (17 December 2026)</div></div>
-        <div class="row"><div><b>Convert and edit on a ring</b><span>Drag a file, press Meta + Alt + C and drop it on the format you want. Meta + Alt + E does the same for edits like crop and rotate. The work runs on your computer in a sandbox with no network access, and you get a copy; the original stays as it was.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026). On a Nizho build we have seen the format ring open in a VM</div></div>
+        <div class="row"><div><b>Convert and edit on a ring</b><span>Drag a file, press Meta + Alt + C and drop it on the format you want. Meta + Alt + E does the same for edits like crop and rotate. The work runs on your computer in a sandbox with no network access, and you get a copy; the original stays as it was.</span></div><div class="state test">The ring was tested in a VM on an ArkaOS build (October 2026) and seen open on a Nizho build. Converting from the command line was tested in a VM on a Nizho test build (23 December 2026)</div></div>
         <div class="row"><div><b>Meeting mode</b><span>One switch turns notifications off, keeps the screen on, stops the computer going to sleep by itself and makes scheduled upkeep wait, until you switch it off or sign out.</span></div><div class="state test">Tested in a VM on a Nizho build (17 December 2026)</div></div>
         <div class="row"><div><b>A wallpaper that follows the day</b><span>The ribbon changes from morning to night. Sunrise and sunset are estimated from your time zone, so nothing is looked up online.</span></div><div class="state test">Seen working in a VM on a Nizho build (17 December 2026)</div></div>
         <div class="row"><div><b>The app in front comes first</b><span>When apps compete, the one you’re using gets a larger share of the processor. The others keep running.</span></div><div class="state test">The setting was tested in a VM on a Nizho build (17 December 2026). We haven’t measured what it gains</div></div>
         <div class="row"><div><b>Windows programs</b><span>Opening an .exe file hands it to Bottles, once you’ve installed Bottles from App Library. It runs some Windows programs, not all.</span></div><div class="state test">The hand-over was tested in a VM on a Nizho build (17 December 2026), not which programs run</div></div>
         <div class="row"><div><b>A place for developer tools</b><span>Typing <code>dnf install</code> in a terminal puts the package in a container, so the system stays as it came. The container shares your home folder and is not a sandbox.</span></div><div class="state test">Not yet tested in a built image</div></div>
-        <div class="row"><div><b>Tamil and Hindi typing</b><span>Setup can add a second way to type, by sound or with a standard layout. Meta + Space switches to it and back.</span></div><div class="state test">Tested on a development computer, not yet in a built image</div></div>
+        <div class="row"><div><b>Tamil and Hindi typing</b><span>Setup can add a second way to type, by sound or with a standard layout. Meta + Space switches to it and back.</span></div><div class="state test">Tamil was tested in a VM on a Nizho test build (23 December 2026). Hindi hasn’t been tried in a built image</div></div>
         <div class="row"><div><b>Three-finger swipes</b><span>Up shows all windows, down shows the desktop.</span></div><div class="state test">Known problem: in the current preview one swipe can do both. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet</div></div>
         <div class="row"><div><b>Battery settings</b><span>A charging limit where the laptop allows one, and a saver that slows background apps when the battery is low.</span></div><div class="state test">Not yet tested on a laptop</div></div>
+      </div>
       </div>
     </div>
   </section>
 
   <section id="privacy">
     <div class="wrap">
+      <div class="head">
       <h2>The privacy settings</h2>
-      <p class="lead" style="margin-top:14px">What each one does, in plain words, and how far we’ve tested it. Our October 2026 VM tests ran on ArkaOS builds, the project Nizho began as. On Nizho images in a VM, the dashboard has shown all six checked settings as Configured, but apart from the browser we haven’t tested them there one by one.</p>
+      <p class="lead" style="margin-top:14px">What each one does, in plain words, and how far we’ve tested it. The VM tests of October 2026 ran on ArkaOS builds, the project Nizho began as. The tests of 23 December 2026 ran on Nizho test builds, which are newer than the preview and not released. On that day the settings were also read out on one laptop with such a build.</p>
+      </div>
+      <div class="body">
       <div class="rows">
-        <div class="row"><div><b>Encrypted DNS</b><span>Website-name lookups are sent encrypted, to Quad9. <strong>Known problem:</strong> your network’s own DNS server can be asked as well, also encrypted, and can then see the names. A fix is being tested. On a network that blocks encrypted lookups, you can allow unencrypted lookups on that network only, and the dashboard says so (this option is new and still being tested).</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
-        <div class="row"><div><b>Private network address</b><span>Uses a random hardware (MAC) address on networks, so networks see a different device ID.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
-        <div class="row"><div><b>Computer name</b><span>Calls the computer “nizho” on networks by default. Setup lets you choose another name.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
-        <div class="row"><div><b>Temporary IPv6 addresses</b><span>Uses IPv6 addresses that change over time.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
-        <div class="row"><div><b>Sandboxed browser</b><span>Firefox runs in a sandbox. Of your files it sees only Downloads and its own profile folder.</span></div><div class="state test">Tested in a VM on a Nizho build (11 November 2026): Firefox saw only Downloads and its own folder, the saved profile kept its history after a restart, and a private session saved nothing. Not yet tested on hardware</div></div>
-        <div class="row"><div><b>Firewall</b><span>Rejects connections other computers try to open to this one.</span></div><div class="state test">Tested in a VM on an ArkaOS build (October 2026), not yet on Nizho</div></div>
-        <div class="row"><div><b>Kernel hardening</b><span>Stricter memory and kernel settings that make some attacks harder.</span></div><div class="state test">Not tested</div></div>
+        <div class="row"><div><b>Encrypted DNS</b><span>Website-name lookups are sent encrypted, to Quad9. <strong>Known problem:</strong> your network’s own DNS server can be asked as well, also encrypted, and can then see the names. A fix worked in a VM on 23 December 2026 but isn’t in the preview yet. On a network that blocks encrypted lookups, you can allow unencrypted lookups on that network only, and the dashboard says so (this option is new and still being tested).</span></div><div class="state test">Nizho test build with the fix, VM, 23&nbsp;Dec&nbsp;2026</div></div>
+        <div class="row"><div><b>Private network address</b><span>Uses a made-up hardware (MAC) address: one for each Wi-Fi network name, which is also Fedora’s default, and a new one each time you connect a cable, which Nizho adds. Nizho checks that both settings stay in place.</span></div><div class="state test">Older ArkaOS build, VM, Oct 2026</div></div>
+        <div class="row"><div><b>Computer name</b><span>Calls the computer “nizho” on networks by default. Setup lets you choose another name.</span></div><div class="state test">Nizho test build, VM, 23 Dec 2026</div></div>
+        <div class="row"><div><b>Temporary IPv6 addresses</b><span>Uses IPv6 addresses that change over time.</span></div><div class="state test">Older ArkaOS build, VM, Oct 2026</div></div>
+        <div class="row"><div><b>Sandboxed browser</b><span>Firefox runs in a sandbox. Of your files it sees only Downloads, its own profile folder and files you pick in the file window.</span></div><div class="state test">Nizho build, VM, 11 Nov 2026</div></div>
+        <div class="row"><div><b>Firewall</b><span>Rejects connections other computers try to open to this one.</span></div><div class="state test">Older ArkaOS build, VM, Oct 2026</div></div>
+        <div class="row"><div><b>Kernel hardening</b><span>Start options that clear memory when it is handed out and again when it is freed, and a lockdown setting that blocks ways to change the kernel while it runs. Hibernation is off because of it. The dashboard doesn’t check these.</span></div><div class="state test">In the image, effect not tested</div></div>
       </div>
       <p style="margin-top:20px"><a href="privacy.html">More about the privacy settings →</a></p>
       <p class="note" style="margin-top:14px">“Configured” means a checked setting is in place. It doesn’t mean you can’t be tracked: websites, accounts and apps can still identify you.</p>
@@ -303,31 +349,36 @@ main { overflow-x: clip; }
           <figcaption class="note">The Privacy dashboard, any time afterwards.</figcaption>
         </figure>
       </div>
+      </div>
     </div>
   </section>
 
   <section id="honest">
     <div class="wrap">
+      <div class="head">
       <h2>What we can show, and what we can’t</h2>
       <p class="lead" style="margin-top:14px">Every item sits in exactly one column. We move something left only after testing it.</p>
+      </div>
+      <div class="body">
       <div class="cols">
         <div>
           <h3>Tested</h3>
           <ul>
-            <li>Most privacy settings above, in a VM on an ArkaOS build (not yet one by one on Nizho)</li>
+            <li>Most privacy settings above, in a VM on an ArkaOS build. The browser sandbox, encrypted DNS and the computer name also in a VM on Nizho builds</li>
             <li>Installing apps with App Library, and meeting mode, in a VM on a Nizho build (17 December 2026)</li>
             <li>Setup with a light or dark look, then your desktop</li>
             <li>Read-only system files at runtime</li>
-            <li>Going back to the previous version on its own after a broken update, keeping a good update, and going back by hand with one command (on ArkaOS builds: in a VM on 11 October 2026; the first two also on one real laptop on 12 October 2026)</li>
+            <li>Going back to the previous version on its own after a broken update, keeping a good update, and going back by hand with one command. In a VM on a Nizho test build (23 December 2026) and on an ArkaOS build (11 October 2026); the first two also on one real laptop with an ArkaOS build (12 October 2026)</li>
+            <li>Refusing an update that is not signed or is signed with another key, in a VM on a Nizho test build (23 December 2026)</li>
+            <li>Installing Nizho from its USB installer on one laptop, a Nokia PureBook X14, next to Windows, with disk encryption and Secure Boot on (a test build, 23 December 2026). Both systems start, and the recovery key opened the disk.</li>
             <li>Booting an ArkaOS build from USB on one laptop</li>
-            <li>ArkaOS, which Nizho began as, installed next to Windows on two laptops (21 November and 11 December 2026). Not yet with a Nizho build.</li>
+            <li>ArkaOS, which Nizho began as, installed next to Windows on two laptops (21 November and 11 December 2026).</li>
           </ul>
         </div>
         <div>
           <h3>Being tested</h3>
           <ul>
-            <li>Fixes for updates that don’t apply, for three-finger swipes, and for lookups that also reach your network’s DNS server</li>
-            <li>Updates and going back on real laptops</li>
+            <li>Fixes for updates that don’t apply, for three-finger swipes, and for lookups that also reach your network’s DNS server. They are not in the preview yet.</li>
             <li>More real laptops</li>
             <li>nizho-pulse, which watches system health locally. Its predictions are estimates and it takes no action on its own.</li>
           </ul>
@@ -335,21 +386,26 @@ main { overflow-x: clip; }
         <div>
           <h3>Not yet</h3>
           <ul>
-            <li>A downloadable installer. One with disk encryption on by default was tested in a VM on an ArkaOS build (12 October 2026), but isn’t published yet.</li>
-            <li>Nizho on a real computer. Only ArkaOS builds have run on one.</li>
+            <li>A download. The installer has been used on one laptop, but it isn’t published.</li>
+            <li>On a laptop with Nizho: sound, microphone, camera, Bluetooth, touchpad gestures, sleep, updating and going back. None of these has been tried there.</li>
             <li>Secure Boot with Nizho’s own keys</li>
             <li>Support for a wide range of hardware</li>
+            <li>NVIDIA’s own driver. An image with it was built, but it has never been started on a laptop.</li>
             <li>Anonymity of any kind. Nizho doesn’t hide who you are online.</li>
           </ul>
         </div>
+      </div>
       </div>
     </div>
   </section>
 
   <section id="try">
     <div class="wrap">
+      <div class="head">
       <h2>Try it</h2>
-      <p class="lead" style="margin-top:14px">There’s no installer to download yet. A virtual machine is the way we recommend to look around.</p>
+      <p class="lead" style="margin-top:14px">There’s nothing to download yet. To look around, build the image yourself and start it in a virtual machine.</p>
+      </div>
+      <div class="body">
       <div class="try">
         <div>
           <h3>In a virtual machine</h3>
@@ -358,7 +414,7 @@ main { overflow-x: clip; }
         </div>
         <div>
           <h3>From a USB stick</h3>
-          <p>For testing only. ArkaOS builds have run on two laptops; Nizho itself not yet. Wi-Fi, graphics or sleep may not work on yours.</p>
+          <p>For testing only. Nizho has been installed on one laptop so far, and ArkaOS builds on two. Wi-Fi, graphics or sleep may not work on yours.</p>
           <a href="docs/#getting-started">USB notes →</a>
         </div>
         <div>
@@ -368,6 +424,18 @@ main { overflow-x: clip; }
           <a href="https://github.com/nizho-os/nizho/blob/main/docs/BUILDING.md">Build guide →</a>
         </div>
       </div>
+      <div class="limits">
+        <h3 id="limits">Tested hardware and known limits</h3>
+        <dl>
+          <div><dt>No download yet</dt><dd>The installer was used from a USB stick on one laptop. It isn’t published.</dd></div>
+          <div><dt>One laptop</dt><dd>A Nizho test build was installed on a Nokia PureBook X14 (Intel i5-10210U) on 23 December 2026, next to Windows, with disk encryption and Secure Boot on. Both systems start. Windows showed its recovery screen once, the first time it was started from the Nizho menu; the cause is not known. Remote login could not be turned on. Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there.</dd></div>
+          <div><dt>The start files are not encrypted</dt><dd>Disk encryption covers the system and your files. It does not cover the small part of the disk that starts the computer. Someone with the laptop in their hands could change it.</dd></div>
+          <div><dt>No anonymity</dt><dd>Websites, accounts and apps can still identify you, and your internet address is not hidden.</dd></div>
+          <div><dt>No wide hardware support</dt><dd>On other computers, Wi-Fi, graphics or sleep may not work. NVIDIA’s own driver is not in the preview.</dd></div>
+        </dl>
+        <a href="docs/hardware.html">More about tested hardware →</a>
+      </div>
+      </div>
     </div>
   </section>
 </main>
@@ -375,6 +443,7 @@ main { overflow-x: clip; }
 <footer class="site">
   <div class="wrap">
     <a href="docs/">Documentation</a>
+    <a href="docs/guide.html">User guide</a>
     <a href="https://github.com/nizho-os/nizho">Source code</a>
     <a href="https://github.com/nizho-os/nizho/issues" rel="noopener">Report a problem</a>
     <a href="https://github.com/nizho-os/nizho/security/policy" rel="noopener">Security</a>

@@ -176,19 +176,62 @@ footer.site .end { margin-left: auto; }
   header.site { position: static; }
   nav.main { margin-left: 0; gap: 4px 18px; }
 }
-.md { max-width: 76ch; }
-.md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
+/* Wide windows: page list, text, and what is on this page. */
+aside.on { display: none; }
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 40px; }
+  aside.on { display: block; }
+  aside.toc { align-self: stretch; position: static; padding: 0; }
+  aside.toc > .stay { position: sticky; top: 65px; max-height: calc(100vh - 65px); overflow-y: auto; padding: 40px 0 32px; scrollbar-width: thin; }
+  aside.toc.pages { border-right: 1px solid var(--line); padding-right: 20px; }
+  aside.toc.on { border-left: 1px solid var(--line); padding-left: 20px; }
+  aside.toc.on a { padding: 5px 10px; font-size: 14px; }
+  aside.toc .mid { display: none; }
+  aside.toc .mid + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  main { width: 100%; max-width: 920px; margin: 0 auto; padding-top: 40px; }
+  .measure, .md, .src, .lead { max-width: none; }
+  .md > .contents { display: none; }
+}
+@media (min-width: 1600px) {
+  .layout { grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 56px; }
+  aside.toc { font-size: 16px; } aside.toc.on a { font-size: 15px; }
+  main { font-size: 18px; max-width: 960px; }
+}
+@media (min-width: 2100px) { .layout { grid-template-columns: 340px minmax(0, 1fr) 360px; } main { font-size: 20px; max-width: 1180px; } }
+@media (min-width: 1280px) { .layout.two { grid-template-columns: 280px minmax(0, 1fr); } .two main { max-width: 1240px; } }
+@media (min-width: 2100px) { .two main { max-width: 1600px; } }
+.md { max-width: 76ch; overflow-wrap: break-word; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw, .md > .contents, .contents > ol { margin-top: 16px; }
 .md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .md h3 { margin-top: 32px; }
 .md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
 .md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
 .md .tw { overflow-x: auto; }
+.md img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
+.md .shot-d { display: none; }
+:root[data-theme="dark"] .md .shot-l { display: none; } :root[data-theme="dark"] .md .shot-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md .shot-l { display: none; } :root:not([data-theme="light"]) .md .shot-d { display: block; } }
+.md p > em:only-child { display: block; margin-top: -8px; font-size: 14px; font-style: normal; color: var(--ink-2); }
+.md code { overflow-wrap: anywhere; } .md pre code { overflow-wrap: normal; }
+@media (max-width: 700px) { .md th, .md td { overflow-wrap: break-word; } }
 .md table { border-collapse: collapse; font-size: 15px; width: 100%; }
 .md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 .md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
 .md td:first-child { font-weight: 600; }
 .src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
 aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+@media (min-width: 1280px) { .md, .src { max-width: none; } }
 </style>
 </head>
 <body>
@@ -209,26 +252,46 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
   </div>
 </header>
 <div class="layout">
-  <aside class="toc">
+  <aside class="toc pages"><div class="stay">
     <nav aria-label="Help pages">
       <div class="group">
         <h2>Help</h2>
         <ul>
+          <li><a href="guide.html">User guide</a></li>
           <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
           <li><a href="recovery.html">Going back to the previous version</a></li>
           <li><a href="hardware.html">Hardware</a></li>
           <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
         </ul>
       </div>
+      <div class="group">
+        <h2>About Nizho</h2>
+        <ul>
+          <li><a href="./#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="./#prove">What we prove, and what we don’t</a></li>
+          <li><a href="./#how-it-works">How Nizho works</a></li>
+          <li><a href="./#status">Project status</a></li>
+          <li><a href="./#faq">Questions</a></li>
+        </ul>
+      </div>
     </nav>
-  </aside>
+  </div></aside>
   <main id="main">
     <h1>Accessibility</h1>
-    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/ACCESSIBILITY.md">docs/ACCESSIBILITY.md</a> (the parts written for people using Nizho) at commit
-      <code>c6ae43c</code>. The full document is the reference.</p>
+    <p class="src">Written on 23 December 2026. The document on GitHub, <a href="https://github.com/nizho-os/nizho/blob/main/docs/ACCESSIBILITY.md">docs/ACCESSIBILITY.md</a>, is older and will be updated.</p>
     <div class="md">
-<p>This page says what Nizho does for accessibility, what the code audit of 2026-11-10 found, and what nobody has tested. It does not claim that Nizho meets any accessibility standard. Nobody has run a screen reader or a keyboard-only pass over the whole system for this audit.</p>
-<h2>What Plasma, Qt and GTK already provide</h2>
+<p><strong>For now, installing Nizho, setting it up and signing in need a person who can see: the screen reader can't be turned on there yet.</strong></p>
+<p>This page says what Nizho has for accessibility, what we found, and what nobody has tested. It does not claim that Nizho meets any accessibility standard.</p>
+<h2 id="checked-on-23-december-2026">Checked on 23 December 2026</h2>
+<p>We ran the Orca screen reader with Nizho's own programs, mostly with the keyboard, in a test session on a development computer. The code was newer than the preview. What Orca would say was written to a file; nobody listened to it. No person with a disability took part.</p>
+<ul>
+<li>Many controls had no name that Orca could read, or could not be reached with Tab. This was so in setup, the installer, the login screen, Settings, App Library, the format and edit wheels and the editor. No corrected version is released yet.</li>
+<li>In the picture editor, drawing, free cropping and blacking out a part by hand need a mouse.</li>
+<li>Most text in Nizho's own programs does not grow with the desktop's font size. Display scaling at 200 % did make it larger.</li>
+<li>In the light look, the ring that shows where you are and some grey text are too faint for the usual contrast rules.</li>
+<li>Installation and setup have no zoom, larger text or high contrast.</li>
+</ul>
+<h2 id="what-plasma-qt-and-gtk-already-provide">What Plasma, Qt and GTK already provide</h2>
 <p>These come from KDE, Qt and GTK. Nizho does not write them.</p>
 <div class="tw"><table>
 <thead>
@@ -242,12 +305,12 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <tr>
 <td>Orca screen reader</td>
 <td><code>orca</code></td>
-<td>Probably yes, see below</td>
+<td>Yes, but only on the desktop, after signing in. Hardly tried on a finished system, see below</td>
 </tr>
 <tr>
 <td>Speech engine</td>
 <td><code>speech-dispatcher</code>, <code>speech-dispatcher-espeak-ng</code>, <code>espeak-ng</code></td>
-<td>Probably yes, see below</td>
+<td>Yes. Sound was not tested</td>
 </tr>
 <tr>
 <td>Accessibility bus (AT-SPI)</td>
@@ -267,7 +330,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <tr>
 <td>Large text</td>
 <td>System Settings, Fonts, and display scaling</td>
-<td>Part of Plasma; not tried by us with Nizho's own apps</td>
+<td>Part of Plasma. Most text in Nizho's own programs follows display scaling only</td>
 </tr>
 <tr>
 <td>High contrast</td>
@@ -277,7 +340,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <tr>
 <td>On-screen keyboard</td>
 <td><code>plasma-keyboard</code> (Wayland virtual keyboard)</td>
-<td>No, see the gaps</td>
+<td>Yes. It is off on a computer without a touchscreen until you turn it on in System Settings, Virtual Keyboard. Not tried</td>
 </tr>
 <tr>
 <td>Reduce animations</td>
@@ -286,23 +349,33 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 </tr>
 </tbody>
 </table></div>
-<h3>Is Orca installed? Unconfirmed</h3>
-<p>The Containerfile does not name <code>orca</code>, <code>speech-dispatcher</code> or <code>espeak-ng</code>. It installs the group <code>@kde-desktop-environment</code>. In the Fedora 44 package groups (the <code>comps-Everything</code> file of the release repository), that environment lists the group <code>desktop-accessibility</code>. That group lists <code>at-spi2-core</code>, <code>at-spi2-atk</code>, <code>brltty</code>, <code>orca</code> and <code>speech-dispatcher</code> as default packages. <code>speech-dispatcher</code> requires <code>speech-dispatcher-espeak-ng</code>, which brings <code>espeak-ng</code>.</p>
-<p>So Orca and a speech engine are expected in the image. This was not confirmed against a built image. The launcher notes in <code>docs/NIZHO-SHELL-PLAN.md</code> record an Orca test in a VM on 2026-10-20, which fits. To confirm, run this on the booted image:</p>
+<h3 id="is-orca-installed">Is Orca installed?</h3>
+<p>The build list of the preview names <code>orca</code>, <code>speech-dispatcher</code>, <code>espeak-ng</code> and <code>plasma-keyboard</code>. <code>brltty</code> and the accessibility bus should come with the KDE package group. On 20 October 2026 the launcher was tried with Orca in a virtual machine, on an ArkaOS build (the project Nizho began as). We have not checked that Orca can be heard on a finished Nizho system. On the desktop, Meta+Alt+S should start and stop it. To see what is installed:</p>
 <pre><code>rpm -q orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng at-spi2-core brltty
 </code></pre>
-<p>If any of them says "not installed", that is the top gap. Add the packages in the table below to the Containerfile install line. This task did not change the Containerfile.</p>
-<h2>What is not tested</h2>
+<h2 id="what-is-not-tested">What is not tested</h2>
 <ul>
-<li>No screen reader was run for this audit. Every accessible name above is a statement about code, not about what Orca says.</li>
-<li>No real users with disabilities took part.</li>
-<li>No keyboard-only pass was made on a screen. Tab order, focus visibility and Escape were read in code only.</li>
-<li>No high contrast scheme, large text setting or scaling was tried with Nizho's own apps.</li>
-<li>The fixes were built and unit tested only. Their look and behaviour on screen were not checked.</li>
-<li>Hardware was not used.</li>
+<li>Most of the finished system: the test of 23 December ran Nizho's programs on a development computer, with an older Plasma than Nizho has.</li>
+<li>Sound, braille and voice control.</li>
+<li>The real login screen, the real installer, the lock screen, the dock of the preview, notifications, and the windows that ask for an administrator's password.</li>
+<li>High contrast colours, touch, sticky keys, slow keys and bounce keys.</li>
+<li>Use by people with disabilities.</li>
+<li>Any laptop.</li>
 </ul>
     </div>
   </main>
+  <aside class="toc on"><div class="stay">
+    <nav aria-label="On this page">
+      <div class="group">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#checked-on-23-december-2026">Checked on 23 December 2026</a></li>
+          <li><a href="#what-plasma-qt-and-gtk-already-provide">What Plasma, Qt and GTK already provide</a></li>
+          <li><a href="#what-is-not-tested">What is not tested</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
 </div>
 <footer class="site">
   <div class="wrap">
@@ -332,6 +405,15 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
     try { localStorage.setItem('nizho-theme', next); } catch (e) {}
     label();
   });
+  // Mark the section being read. The list works without this.
+  var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var n = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) n = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+    links.forEach(function (a, i) { if (i === n) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); var box = a.closest('.stay'); box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); } } else a.removeAttribute('aria-current'); });
+  }
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
 })();
 </script>
 </body>
