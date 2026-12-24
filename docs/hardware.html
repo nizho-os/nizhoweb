@@ -176,19 +176,70 @@ footer.site .end { margin-left: auto; }
   header.site { position: static; }
   nav.main { margin-left: 0; gap: 4px 18px; }
 }
-.md { max-width: 76ch; }
-.md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
+/* Wide windows: page list, text, and what is on this page. */
+aside.on { display: none; }
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 40px; }
+  aside.on { display: block; }
+  aside.toc { align-self: stretch; position: static; padding: 0; }
+  aside.toc > .stay { position: sticky; top: 65px; max-height: calc(100vh - 65px); overflow-y: auto; padding: 40px 0 32px; scrollbar-width: thin; }
+  aside.toc.pages { border-right: 1px solid var(--line); padding-right: 20px; }
+  aside.toc.on { border-left: 1px solid var(--line); padding-left: 20px; }
+  aside.toc.on a { padding: 5px 10px; font-size: 14px; }
+  aside.toc .mid { display: none; }
+  aside.toc .mid + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  main { width: 100%; max-width: 920px; margin: 0 auto; padding-top: 40px; }
+  .measure, .md, .src, .lead { max-width: none; }
+  .md > .contents { display: none; }
+}
+@media (min-width: 1600px) {
+  .layout { grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 56px; }
+  aside.toc { font-size: 16px; } aside.toc.on a { font-size: 15px; }
+  main { font-size: 18px; max-width: 960px; }
+}
+@media (min-width: 2100px) { .layout { grid-template-columns: 340px minmax(0, 1fr) 360px; } main { font-size: 20px; max-width: 1180px; } }
+@media (min-width: 1280px) { .layout.two { grid-template-columns: 280px minmax(0, 1fr); } .two main { max-width: 1240px; } }
+@media (min-width: 2100px) { .two main { max-width: 1600px; } }
+.md { max-width: 76ch; overflow-wrap: break-word; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw, .md > .contents, .contents > ol { margin-top: 16px; }
 .md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .md h3 { margin-top: 32px; }
 .md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
 .md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
 .md .tw { overflow-x: auto; }
+.md img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
+.md .shot-d { display: none; }
+:root[data-theme="dark"] .md .shot-l { display: none; } :root[data-theme="dark"] .md .shot-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md .shot-l { display: none; } :root:not([data-theme="light"]) .md .shot-d { display: block; } }
+.md p > em:only-child { display: block; margin-top: -8px; font-size: 14px; font-style: normal; color: var(--ink-2); }
+.md code { overflow-wrap: anywhere; } .md pre code { overflow-wrap: normal; }
+@media (max-width: 700px) { .md th, .md td { overflow-wrap: break-word; } }
 .md table { border-collapse: collapse; font-size: 15px; width: 100%; }
 .md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 .md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+/* A table with six columns may be wider than the text, up to the page lists on both sides. */
+@media (min-width: 1800px) {
+  .md .tw:has(th:nth-child(6)) { --w: calc(min(100vw - 16px, 2240px) - 756px); width: var(--w); margin-left: calc((100% - var(--w)) / 2); }
+  .tw:has(th:nth-child(6)) table { table-layout: fixed; }
+  .tw th:nth-child(1):nth-last-child(6) { width: 15%; } .tw th:nth-child(2):nth-last-child(5) { width: 13%; } .tw th:nth-child(3):nth-last-child(4) { width: 106px; }
+  .tw th:nth-child(6) { width: 100px; }
+}
+@media (min-width: 2100px) { .md .tw:has(th:nth-child(6)) { --w: calc(min(100vw - 16px, 2240px) - 876px); } }
 .md td:first-child { font-weight: 600; }
 .src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
 aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+@media (min-width: 1280px) { .md, .src { max-width: none; } }
 </style>
 </head>
 <body>
@@ -209,39 +260,49 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
   </div>
 </header>
 <div class="layout">
-  <aside class="toc">
+  <aside class="toc pages"><div class="stay">
     <nav aria-label="Help pages">
       <div class="group">
         <h2>Help</h2>
         <ul>
+          <li><a href="guide.html">User guide</a></li>
           <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
           <li><a href="recovery.html">Going back to the previous version</a></li>
           <li><a href="hardware.html" aria-current="page">Hardware</a></li>
           <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
+      <div class="group">
+        <h2>About Nizho</h2>
+        <ul>
+          <li><a href="./#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="./#prove">What we prove, and what we don’t</a></li>
+          <li><a href="./#how-it-works">How Nizho works</a></li>
+          <li><a href="./#status">Project status</a></li>
+          <li><a href="./#faq">Questions</a></li>
+        </ul>
+      </div>
     </nav>
-  </aside>
+  </div></aside>
   <main id="main">
     <h1>Hardware</h1>
-    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/HARDWARE.md">docs/HARDWARE.md</a> at commit
-      <code>c6ae43c</code>. The full document is the reference.</p>
+    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/HARDWARE.md">docs/HARDWARE.md</a> as drafted on 23 December 2026. The full document is the reference.</p>
     <div class="md">
-<p>Nizho itself has not run on real hardware yet. The two laptops below ran ArkaOS builds; Nizho began as a copy of ArkaOS and shares its base, but a result on ArkaOS is not a result on Nizho. No machine is listed here as working. This page records what testers report, including what failed.</p>
-<h2>How to run the tool</h2>
+<p>Nizho has been installed on one laptop, a Nokia PureBook X14, on 2026-12-23. It is the first row of the table. The other two rows are ArkaOS builds; Nizho began as a copy of ArkaOS and shares its base, but a result on ArkaOS is not a result on Nizho. No machine is listed here as working. This page records what testers report, including what failed.</p>
+<h2 id="how-to-run-the-tool">How to run the tool</h2>
 <p><code>nizho-hwreport</code> prints a Markdown report. It reads files on your computer and runs three read-only tools if they are present: <code>lspci</code>, <code>kscreen-doctor</code> and <code>mokutil</code>. It sends nothing over the network and writes no files. The Containerfile installs it as <code>/usr/bin/nizho-hwreport</code>; from a source checkout, run <code>python3 hardware/nizho-hwreport</code>.</p>
 <pre><code>nizho-hwreport --redact-check &gt; report.md
 </code></pre>
 <p>The report leaves out serial numbers, MAC and IP addresses, host and user names, Wi-Fi network names, disk labels and UUIDs, and paths in your home folder. The <code>--redact-check</code> flag scans the report again and fails if it finds a MAC address, an IP address, or a serial or UUID looking string. Read the report yourself before you post it. The tool's tests (<code>hardware/test_nizho_hwreport.py</code>, run in CI) read a made-up file tree, not a real machine.</p>
 <p>The checklist at the end of the report is blank. Fill it in by hand with works, partly, broken or not tested. Leave out what you did not try.</p>
-<h2>How to submit a report</h2>
+<h2 id="how-to-submit-a-report">How to submit a report</h2>
 <ol>
 <li>Run the tool as above and fill in the checklist.</li>
 <li>Open a GitHub issue in this repository and paste the report.</li>
 <li>Write the image version and how you booted (USB stick, installed, virtual machine).</li>
 </ol>
 <p>A report with "broken" lines is as useful as one with "works" lines.</p>
-<h2>Tested machines</h2>
+<h2 id="tested-machines">Tested machines</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -255,7 +316,15 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 </thead>
 <tbody>
 <tr>
-<td>Nokia PureBook NKi510UL85S, Intel Core i5-10210U, Intel UHD graphics, 8 GB RAM, AMI Aptio UEFI, BIOS N.1.02 (2020-10-23)</td>
+<td><strong>Nizho:</strong> Nokia PureBook X14, Intel Core i5-10210U (the same laptop as in the next row)</td>
+<td>A Nizho test build, installed from its USB installer. The build is newer than the preview and not released.</td>
+<td>2026-12-23</td>
+<td>Installed next to Windows with Secure Boot on and disk encryption. Nizho and Windows both start. The recovery key opened the disk. Setup finished and the desktop came up. The privacy settings were read out and were in place; that network had no IPv6. Six files were converted from the command line.</td>
+<td>After the install the laptop did not start Nizho by itself: an old ArkaOS start entry came first, and the start order had to be changed by hand in the firmware settings. The first time Windows was started from the Nizho menu it showed its recovery screen. After Continue, Windows started. The cause is not known. The screen stayed black for about 15 seconds before the PIN was asked for. Remote login could not be turned on in Settings. Not tried: sound, microphone, camera, Bluetooth, gestures, sleep, updating, going back.</td>
+<td>Not published</td>
+</tr>
+<tr>
+<td><strong>ArkaOS:</strong> Nokia PureBook NKi510UL85S, Intel Core i5-10210U, Intel UHD graphics, 8 GB RAM, AMI Aptio UEFI, BIOS N.1.02 (2020-10-23)</td>
 <td>First boot (2026-09-13): a raw image written to a USB stick, image version not recorded. Rollback test (2026-10-12): a USB stick with the image whose base digest is <code>684ffa4a</code>.</td>
 <td>First boot 2026-09-13. Rollback test 2026-10-12.</td>
 <td>Booted from the USB stick; the internal Windows disk was not touched. GRUB, kernel, setup wizard and KDE Plasma desktop at native resolution. Wi-Fi connects, touchpad, brightness and volume keys, suspend and resume. nizho-pulse read a temperature of 51 C. On 2026-10-12 a deliberately broken update rolled back after three failed boots and a healthy update stayed. On 2026-11-21 Arka Install, started with Secure Boot on, installed ArkaOS next to Windows 11 Home (no BitLocker), encrypted with a passphrase; Windows still starts.</td>
@@ -263,7 +332,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <td>Not recorded</td>
 </tr>
 <tr>
-<td>HP Victus 15 (15-fa2xxx, board 8DCD, BIOS F.08), Intel Core Raptor Lake-P with Intel graphics and an NVIDIA RTX 3050 6 GB (open nouveau driver), Realtek 8852BTE Wi-Fi, 1 TB disk, Windows on the same disk</td>
+<td><strong>ArkaOS:</strong> HP Victus 15 (15-fa2xxx, board 8DCD, BIOS F.08), Intel Core Raptor Lake-P with Intel graphics and an NVIDIA RTX 3050 6 GB (open nouveau driver), Realtek 8852BTE Wi-Fi, 1 TB disk, Windows on the same disk</td>
 <td>An ArkaOS build installed with Arka Install from its live ISO (2026-12-11); image <code>44.20261211</code> when the log of 2026-12-13 was taken.</td>
 <td>Installed 2026-12-11. Log and battery reading 2026-12-13.</td>
 <td>Installed next to Windows in 60 GB of free space, encrypted with a passphrase. Windows' EFI partition (100 MB) was full, so the installer made a separate one and left Windows' partitions as they were. ArkaOS and Windows both start from the ArkaOS boot menu. The laptop itself wakes from sleep.</td>
@@ -272,15 +341,15 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 </tr>
 </tbody>
 </table></div>
-<p>Sources: <code>docs/FIELD-NOTES.md</code>, <code>docs/NOKIA-USB-DIAGNOSIS.md</code>, <code>docs/RELEASE-VALIDATION.md</code>, <code>docs/FEATURES.md</code>. For the Nokia, these are the project's own notes from one tester; the HP Victus results come from its owner's reports and a system log read on 2026-12-13. They were not made with <code>nizho-hwreport</code>, so no hardware report exists for either machine. Bluetooth, webcam, microphone, external monitor, fingerprint and printing are not recorded. The notes of 2026-09-13 also say that fixes made after that test are not confirmed on the laptop.</p>
-<h2>Performance</h2>
-<p>Boot time, idle memory and battery have not been measured on any machine. <a href="https://github.com/nizho-os/nizho/blob/main/docs/PERFORMANCE.md">PERFORMANCE.md</a>
+<p>Sources: <code>docs/FIELD-NOTES.md</code>, <code>docs/NOKIA-USB-DIAGNOSIS.md</code>, <code>docs/RELEASE-VALIDATION.md</code>, <code>docs/FEATURES.md</code>. For the Nokia, these are the project's own notes from one tester; the HP Victus results come from its owner's reports and a system log read on 2026-12-13. They were not made with <code>nizho-hwreport</code>, so no hardware report is published for either machine. Bluetooth, webcam, microphone, external monitor, fingerprint and printing are not recorded. The notes of 2026-09-13 also say that fixes made after that test are not confirmed on the laptop.</p>
+<h2 id="performance">Performance</h2>
+<p>Boot time, idle memory and battery have not been measured with the project's measuring script on any machine. <a href="https://github.com/nizho-os/nizho/blob/main/docs/PERFORMANCE.md">PERFORMANCE.md</a>
 has the budgets, the measuring script and what to record with each result.</p>
-<h2>What we have not tested at all</h2>
+<h2 id="what-we-have-not-tested-at-all">What we have not tested at all</h2>
 <ul>
-<li>Anything on real hardware with a Nizho build. Everything in the table above was on ArkaOS builds.</li>
-<li>Any laptop or desktop other than the two above.</li>
-<li>The Nizho installer on real hardware. Installs next to Windows were done only with ArkaOS's installer, on the two laptops above.</li>
+<li>With a Nizho build on a laptop: sound, microphone, camera, Bluetooth, touchpad gestures, sleep, updating and going back.</li>
+<li>Any laptop or desktop other than the two above, and Nizho on any but the Nokia.</li>
+<li>The Nizho installer on a laptop in any other way than the one above: on an empty disk, erasing a disk, or without encryption.</li>
 <li>Dual boot with BitLocker turned on.</li>
 <li>Bluetooth pairing.</li>
 <li>Webcam and microphone.</li>
@@ -289,20 +358,32 @@ has the budgets, the measuring script and what to record with each result.</p>
 <li>HiDPI scaling on real panels. The first boot looked too small and the scale was not recorded.
   The image now has a login step, <code>system/nizho-display-scale</code>, that sets a scale once for each new
   screen from its EDID size when KWin left it at 100%. It is tested only with made-up EDIDs and a
-  stand-in <code>kscreen-doctor</code> (<code>scripts/test-display-scale.py</code>). It has not run on a real display or
-  a booted Nizho image.</li>
+  stand-in <code>kscreen-doctor</code> (<code>scripts/test-display-scale.py</code>). What it does on a real display has not been checked.</li>
 <li>Touchpad gestures beyond basic pointing.</li>
 <li>Fingerprint readers.</li>
 <li>Printing and scanning.</li>
-<li>AMD graphics, and NVIDIA's own driver. The HP Victus runs its NVIDIA card on the open nouveau driver; nothing on that card was measured.</li>
+<li>AMD graphics, and NVIDIA's own driver. An image with that driver was built but never started on a laptop, so it is experimental at most and not in the preview. The HP Victus runs its NVIDIA card on the open nouveau driver; nothing on that card was measured.</li>
 <li>Battery life, beyond the one reading by hand on the HP Victus.</li>
 <li>Suspend and resume on any machine other than the two above, and hibernate.</li>
-<li>Secure Boot with a Nizho build on real hardware (an ArkaOS install started with it on, on the Nokia).</li>
 <li>Wi-Fi chips other than the two in the machines above.</li>
 <li>Updates that fail before the system starts, on hardware.</li>
 </ul>
     </div>
   </main>
+  <aside class="toc on"><div class="stay">
+    <nav aria-label="On this page">
+      <div class="group">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#how-to-run-the-tool">How to run the tool</a></li>
+          <li><a href="#how-to-submit-a-report">How to submit a report</a></li>
+          <li><a href="#tested-machines">Tested machines</a></li>
+          <li><a href="#performance">Performance</a></li>
+          <li><a href="#what-we-have-not-tested-at-all">What we have not tested at all</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
 </div>
 <footer class="site">
   <div class="wrap">
@@ -332,6 +413,15 @@ has the budgets, the measuring script and what to record with each result.</p>
     try { localStorage.setItem('nizho-theme', next); } catch (e) {}
     label();
   });
+  // Mark the section being read. The list works without this.
+  var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var n = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) n = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+    links.forEach(function (a, i) { if (i === n) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); var box = a.closest('.stay'); box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); } } else a.removeAttribute('aria-current'); });
+  }
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
 })();
 </script>
 </body>

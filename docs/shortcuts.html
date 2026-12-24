@@ -176,19 +176,62 @@ footer.site .end { margin-left: auto; }
   header.site { position: static; }
   nav.main { margin-left: 0; gap: 4px 18px; }
 }
-.md { max-width: 76ch; }
-.md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
+/* Wide windows: page list, text, and what is on this page. */
+aside.on { display: none; }
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 40px; }
+  aside.on { display: block; }
+  aside.toc { align-self: stretch; position: static; padding: 0; }
+  aside.toc > .stay { position: sticky; top: 65px; max-height: calc(100vh - 65px); overflow-y: auto; padding: 40px 0 32px; scrollbar-width: thin; }
+  aside.toc.pages { border-right: 1px solid var(--line); padding-right: 20px; }
+  aside.toc.on { border-left: 1px solid var(--line); padding-left: 20px; }
+  aside.toc.on a { padding: 5px 10px; font-size: 14px; }
+  aside.toc .mid { display: none; }
+  aside.toc .mid + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  main { width: 100%; max-width: 920px; margin: 0 auto; padding-top: 40px; }
+  .measure, .md, .src, .lead { max-width: none; }
+  .md > .contents { display: none; }
+}
+@media (min-width: 1600px) {
+  .layout { grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 56px; }
+  aside.toc { font-size: 16px; } aside.toc.on a { font-size: 15px; }
+  main { font-size: 18px; max-width: 960px; }
+}
+@media (min-width: 2100px) { .layout { grid-template-columns: 340px minmax(0, 1fr) 360px; } main { font-size: 20px; max-width: 1180px; } }
+@media (min-width: 1280px) { .layout.two { grid-template-columns: 280px minmax(0, 1fr); } .two main { max-width: 1240px; } }
+@media (min-width: 2100px) { .two main { max-width: 1600px; } }
+.md { max-width: 76ch; overflow-wrap: break-word; }
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw, .md > .contents, .contents > ol { margin-top: 16px; }
 .md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .md h3 { margin-top: 32px; }
 .md ul, .md ol { padding-left: 22px; } .md li + li { margin-top: 6px; }
 .md pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }
 .md .tw { overflow-x: auto; }
+.md img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
+.md .shot-d { display: none; }
+:root[data-theme="dark"] .md .shot-l { display: none; } :root[data-theme="dark"] .md .shot-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md .shot-l { display: none; } :root:not([data-theme="light"]) .md .shot-d { display: block; } }
+.md p > em:only-child { display: block; margin-top: -8px; font-size: 14px; font-style: normal; color: var(--ink-2); }
+.md code { overflow-wrap: anywhere; } .md pre code { overflow-wrap: normal; }
+@media (max-width: 700px) { .md th, .md td { overflow-wrap: break-word; } }
 .md table { border-collapse: collapse; font-size: 15px; width: 100%; }
 .md th { text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 .md td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
 .md td:first-child { font-weight: 600; }
 .src { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }
 aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); font-weight: 600; }
+@media (min-width: 1280px) { .md, .src { max-width: none; } }
 </style>
 </head>
 <body>
@@ -208,24 +251,34 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
     </nav>
   </div>
 </header>
-<div class="layout">
-  <aside class="toc">
+<div class="layout two">
+  <aside class="toc pages"><div class="stay">
     <nav aria-label="Help pages">
       <div class="group">
         <h2>Help</h2>
         <ul>
+          <li><a href="guide.html">User guide</a></li>
           <li><a href="shortcuts.html" aria-current="page">Keyboard shortcuts</a></li>
           <li><a href="recovery.html">Going back to the previous version</a></li>
           <li><a href="hardware.html">Hardware</a></li>
           <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
+      <div class="group">
+        <h2>About Nizho</h2>
+        <ul>
+          <li><a href="./#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="./#prove">What we prove, and what we don’t</a></li>
+          <li><a href="./#how-it-works">How Nizho works</a></li>
+          <li><a href="./#status">Project status</a></li>
+          <li><a href="./#faq">Questions</a></li>
+        </ul>
+      </div>
     </nav>
-  </aside>
+  </div></aside>
   <main id="main">
     <h1>Keyboard shortcuts</h1>
-    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/SHORTCUTS.md">docs/SHORTCUTS.md</a> at commit
-      <code>dfb8487</code>. The full document is the reference.</p>
+    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/SHORTCUTS.md">docs/SHORTCUTS.md</a> as drafted on 23 December 2026. The full document is the reference.</p>
     <div class="md">
 <p>The same list opens inside Nizho with <strong>Meta + /</strong> (Meta is the Windows or Super key). KDE's own shortcuts
 can be changed in System Settings › Shortcuts.</p>
@@ -347,8 +400,8 @@ It has not been tried on real hardware.</p>
 </tr>
 <tr>
 <td>Meta + V</td>
-<td>Clipboard history, at the pointer</td>
-<td>Pressed</td>
+<td>Clipboard history, at the pointer; pick an item to paste it</td>
+<td>Pressed in ArkaOS, not yet in Nizho</td>
 </tr>
 <tr>
 <td>Meta + L</td>
@@ -365,6 +418,45 @@ It has not been tried on real hardware.</p>
 <p>New accounts start with three spaces. The wheel keys open a ring that waits for a file: start dragging a file, then
 move it over the ring. To use a file without dragging, right-click it and choose Convert with the format wheel or
 Edit with the edit wheel.</p>
+<h2 id="touchpad-gestures">Touchpad gestures</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>What it does</th>
+<th>Whose</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three fingers up</td>
+<td>Overview of all windows and spaces</td>
+<td>Nizho's KWin plugin</td>
+<td>Not tried yet (needs a VM run with <code>scripts/vm/touchpad-swipe.py</code>, then hardware)</td>
+</tr>
+<tr>
+<td>Three fingers down</td>
+<td>Show the desktop</td>
+<td>Nizho's KWin plugin</td>
+<td>Not tried yet</td>
+</tr>
+<tr>
+<td>Three fingers left or right</td>
+<td>Switch spaces</td>
+<td>Plasma's own</td>
+<td>Not checked by us</td>
+</tr>
+<tr>
+<td>Four-finger gestures</td>
+<td>Whatever Plasma sets</td>
+<td>Plasma's own</td>
+<td>Not checked by us</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two Nizho gestures need a touchpad that reports three fingers. They can be turned off in
+Settings &gt; Devices &gt; Touchpad gestures, which appears only when a touchpad is found.</p>
     </div>
   </main>
 </div>
@@ -396,6 +488,15 @@ Edit with the edit wheel.</p>
     try { localStorage.setItem('nizho-theme', next); } catch (e) {}
     label();
   });
+  // Mark the section being read. The list works without this.
+  var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var n = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) n = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+    links.forEach(function (a, i) { if (i === n) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); var box = a.closest('.stay'); box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); } } else a.removeAttribute('aria-current'); });
+  }
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
 })();
 </script>
 </body>

@@ -149,6 +149,10 @@ footer.site .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; displ
 footer.site a { color: var(--ink-2); padding: 6px 0; }
 footer.site .end { margin-left: auto; }
 
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 280px minmax(0, 1fr); }
+}
 @media (max-width: 880px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   aside.toc { position: static; padding: 28px 0 0; }
@@ -161,6 +165,16 @@ footer.site .end { margin-left: auto; }
   header.site { position: static; }
   nav.main { margin-left: 0; gap: 4px 18px; }
 }
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
 .md { max-width: 76ch; }
 .md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
 .md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }

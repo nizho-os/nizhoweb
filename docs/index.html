@@ -177,6 +177,41 @@ footer.site .end { margin-left: auto; }
   header.site { position: static; }
   nav.main { margin-left: 0; gap: 4px 18px; }
 }
+/* Phones: the header links follow the name, so everything fits on two lines, with space above and below. */
+@media (max-width: 768px) {
+  header.site .wrap { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
+  nav.main { display: contents; }
+  .theme { margin-left: auto; }
+}
+@media (max-width: 400px) { .theme { padding: 6px 10px; } }
+/* Wide windows: page list, text, and what is on this page. */
+aside.on { display: none; }
+@media (min-width: 1280px) {
+  header.site .wrap, footer.site .wrap, .layout { max-width: 2240px; padding-left: 32px; padding-right: 32px; }
+  .layout { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 40px; }
+  aside.on { display: block; }
+  aside.toc { align-self: stretch; position: static; padding: 0; }
+  aside.toc > .stay { position: sticky; top: 65px; max-height: calc(100vh - 65px); overflow-y: auto; padding: 40px 0 32px; scrollbar-width: thin; }
+  aside.toc.pages { border-right: 1px solid var(--line); padding-right: 20px; }
+  aside.toc.on { border-left: 1px solid var(--line); padding-left: 20px; }
+  aside.toc.on a { padding: 5px 10px; font-size: 14px; }
+  aside.toc .mid { display: none; }
+  aside.toc .mid + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  main { width: 100%; max-width: 920px; margin: 0 auto; padding-top: 40px; }
+  .measure, .md, .src, .lead { max-width: none; }
+  .md > .contents { display: none; }
+}
+@media (min-width: 1600px) {
+  .layout { grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 56px; }
+  aside.toc { font-size: 16px; } aside.toc.on a { font-size: 15px; }
+  main { font-size: 18px; max-width: 960px; }
+}
+@media (min-width: 2100px) { .layout { grid-template-columns: 340px minmax(0, 1fr) 360px; } main { font-size: 20px; max-width: 1180px; } }
+@media (min-width: 1280px) { .layout.two { grid-template-columns: 280px minmax(0, 1fr); } .two main { max-width: 1240px; } }
+@media (min-width: 2100px) { .two main { max-width: 1600px; } }
 </style>
 </head>
 <body>
@@ -199,9 +234,9 @@ footer.site .end { margin-left: auto; }
 </header>
 
 <div class="layout">
-  <aside class="toc">
-    <nav aria-label="On this page">
-      <div class="group">
+  <aside class="toc pages"><div class="stay">
+    <nav aria-label="Documentation pages">
+      <div class="group mid">
         <h2>On this page</h2>
         <ul>
           <li><a href="#what-is-nizho">What is Nizho?</a></li>
@@ -212,7 +247,7 @@ footer.site .end { margin-left: auto; }
           <li><a href="#faq">Questions</a></li>
         </ul>
       </div>
-      <div class="group">
+      <div class="group mid">
         <h2>Reference</h2>
         <ul>
           <li><a href="#nizhod">nizhod</a></li>
@@ -223,6 +258,7 @@ footer.site .end { margin-left: auto; }
       <div class="group">
         <h2>Help</h2>
         <ul>
+          <li><a href="guide.html">User guide</a></li>
           <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
           <li><a href="recovery.html">Going back to the previous version</a></li>
           <li><a href="hardware.html">Hardware</a></li>
@@ -231,7 +267,7 @@ footer.site .end { margin-left: auto; }
       </div>
     </nav>
     <p class="aside-note">These pages follow the preview. Anything not yet tested says so.</p>
-  </aside>
+  </div></aside>
 
   <main id="main">
     <div class="measure">
@@ -267,14 +303,14 @@ footer.site .end { margin-left: auto; }
       <ul class="plain">
         <li><i class="dot no" aria-hidden="true"></i><span>It is not anonymity software. It does not route your traffic, and it cannot make you untrackable.</span></li>
         <li><i class="dot no" aria-hidden="true"></i><span>It is not a hardened security distribution or a replacement for threat-model-specific tooling.</span></li>
-        <li><i class="dot no" aria-hidden="true"></i><span>It is not production ready. The graphical installer is VM-tested only and not published, and there is no hardware compatibility guarantee.</span></li>
+        <li><i class="dot no" aria-hidden="true"></i><span>It is not production ready. The installer is not published, Nizho has been installed on one laptop, and other computers may not work with it.</span></li>
         <li><i class="dot no" aria-hidden="true"></i><span>It is not a Linux fork. The kernel, drivers and desktop come from upstream.</span></li>
       </ul>
     </section>
 
     <section id="getting-started" class="measure">
       <h2>Getting started</h2>
-      <p class="body">There is no installer ISO to download yet; one can be built from source with scripts/make-iso.sh. Three routes work today. Start with the virtual machine unless you are testing hardware support on purpose.</p>
+      <p class="body">There is nothing to download yet, neither an installer nor a disk image. For the virtual machine and the USB stick you build the disk image yourself, as in the third route. The <a href="guide.html">user guide</a> explains installing, everyday use and what to do when something goes wrong. Three routes work today. Start with the virtual machine unless you are testing hardware support on purpose.</p>
 
       <h3>Run in a VM <span class="label ok">Recommended</span></h3>
       <p class="muted">QEMU/KVM with 4&nbsp;GB of RAM and 40&nbsp;GB of disk. Use only a disposable image file and no physical disk passthrough. Test rollback and personal-data preservation inside that guest.</p>
@@ -284,7 +320,7 @@ footer.site .end { margin-left: auto; }
   -drive file=nizho-preview.qcow2,if=virtio</pre>
 
       <h3>Boot from USB <span class="label warn">Preview testing</span></h3>
-      <p class="muted">For development testing only. Real-hardware testing has begun, but the set of validated machines is small. Wi-Fi firmware, discrete GPUs, suspend/resume and display scaling are all known to vary. Assume you may need a wired connection and a second machine to read logs.</p>
+      <p class="muted">For development testing only. Nizho has been installed on one laptop, and ArkaOS builds on two. Wi-Fi firmware, discrete GPUs, suspend/resume and display scaling are all known to vary. Assume you may need a wired connection and a second machine to read logs.</p>
       <pre class="code">sudo dd if=nizho-preview.raw of=/dev/sdX \
   bs=4M status=progress conv=fsync &amp;&amp;
   sudo sgdisk -e /dev/sdX &amp;&amp;
@@ -300,7 +336,7 @@ bootc-image-builder --type qcow2 nizho:dev</pre>
 
       <div class="aside">
         <h3>First run</h3>
-        <p>A graphical setup asks for your language, account and look, then shows where your privacy settings stand. It has run in a VM, not yet on a real computer. <code>nizhod</code> attempts to apply privacy settings during startup; check its current status for failures.</p>
+        <p>A graphical setup asks for your language, account and look, then shows where your privacy settings stand. It has run in a VM and once on a laptop (23 December 2026). <code>nizhod</code> attempts to apply privacy settings during startup; check its current status for failures.</p>
       </div>
     </section>
 
@@ -344,7 +380,7 @@ Hardware                 x86_64 · UEFI</pre>
 s "Encrypted"
 b true
 s "Persistent"</pre>
-      <p class="muted" style="margin-top:14px">What this does not do: it does not hide your IP address from sites you visit, and DNS-over-TLS moves your resolution to Quad9 rather than making it unobservable. In the current preview the network’s own DNS server can be asked as well, over TLS; a fix is being tested.</p>
+      <p class="muted" style="margin-top:14px">What this does not do: it does not hide your IP address from sites you visit, and DNS-over-TLS moves your resolution to Quad9 rather than making it unobservable. In the current preview the network’s own DNS server can be asked as well, over TLS. A fix worked in a VM on 23 December 2026 but isn’t in the preview yet.</p>
 
       <h3 id="pulse">nizho-pulse, the reliability layer</h3>
       <p>Local reliability monitoring and prediction. Currently focused on telemetry, detection, prediction and verification; recovery actions remain constrained and experimental. Nothing is sent off the device.</p>
@@ -358,7 +394,8 @@ s "Persistent"</pre>
 
       <h3 id="updates">Updates and rollback</h3>
       <p>The OS is delivered as a container-native image. An update fetches a new image and stages it for the next boot; updates never restart the computer on their own. After you restart into it, greenboot runs start-up checks. If they fail, or the new version fails before the desktop starts (a kernel panic or an early-boot error), the computer restarts, and after three failed boots it goes back to the previous version by itself. Nizho adds two fixes to greenboot 0.16.4: upstream never recorded which version to go back to, because the unit that records it was not stopped at shutdown; and GRUB’s boot counter is armed as soon as an update is staged, so an early failure restarts and falls back instead of waiting at a recovery screen.</p>
-      <p>Tested in a VM on 11 October 2026, on an ArkaOS build (the project Nizho began as): a deliberately broken update went back after three failed boots with nobody touching the computer, an update that could not start went back within about 30 seconds, a healthy update stayed installed across restarts, an update that failed to apply at shutdown left the current version in place instead of rolling it back, bootc rollback still went back by hand, and the test files in /home and /var were unchanged. Going back after a failed health check was also seen on one laptop (12 October 2026); an update that fails before start-up has been tested in a VM only. None of these cases has been repeated on a Nizho image yet.</p>
+      <p>Tested in a VM on 23 December 2026, on a Nizho test build (newer than the preview and not released): a version made to fail its start-up check went back after three starts, a good update stayed across two restarts, bootc rollback went back by hand, and the marker files in /home and /var were unchanged. An unsigned image and an image signed with another key were both refused.</p>
+      <p>Tested in a VM on 11 October 2026, on an ArkaOS build (the project Nizho began as): a deliberately broken update went back after three failed boots with nobody touching the computer, an update that could not start went back within about 30 seconds, a healthy update stayed installed across restarts, an update that failed to apply at shutdown left the current version in place instead of rolling it back, bootc rollback still went back by hand, and the test files in /home and /var were unchanged. Going back after a failed health check was also seen on one laptop (12 October 2026); an update that fails before start-up has been tested in a VM only. Going back has not been tried with the preview image itself. On a laptop with Nizho, neither updating nor going back has been tried yet.</p>
       <p><strong>Known problem (December 2026):</strong> in the current preview an update can fail to apply when you restart. You then stay on the version you have. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet. <a href="../updates.html">More about updates</a>.</p>
       <pre class="code">$ bootc upgrade          # stage the next image
 $ systemctl reboot       # boot into it
@@ -389,6 +426,29 @@ $ bootc rollback         # go back to the previous version at the next boot</pre
       </div>
     </div>
   </main>
+  <aside class="toc on"><div class="stay">
+    <nav aria-label="On this page">
+      <div class="group">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#prove">What we prove, and what we don’t</a></li>
+          <li><a href="#how-it-works">How Nizho works</a></li>
+          <li><a href="#status">Project status</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="#nizhod">nizhod</a></li>
+          <li><a href="#pulse">nizho-pulse</a></li>
+          <li><a href="#updates">Updates and rollback</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
 </div>
 
 <footer class="site">
@@ -427,7 +487,7 @@ $ bootc rollback         # go back to the previous version at the next boot</pre
   });
 
   // Table of contents: marks the section being read.
-  var links = [].slice.call(document.querySelectorAll('aside.toc .group:first-child a'));
+  var links = [].slice.call(document.querySelectorAll('aside.toc .group:first-child a[href^="#"]'));
   if (window.IntersectionObserver) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -447,19 +507,21 @@ $ bootc rollback         # go back to the previous version at the next boot</pre
     'not yet': { label: 'Not yet', dot: 'no' }
   };
   var PROOFS = [
-    { mech: 'MAC address randomized', note: 'Per-connection randomization at the NetworkManager layer. Does not hide you from anything above link level.', tag: 'configured' },
-    { mech: 'DNS-over-TLS · Quad9', note: 'System resolver policy requires TLS to Quad9. In the current preview the network’s own DNS server can be asked as well, also over TLS. This does not prove query success or cover applications using their own DNS.', tag: 'configured' },
+    { mech: 'MAC address randomized', note: 'A made-up address kept for each Wi-Fi network name (also Fedora’s default), and a new one each time a cable is connected. Does not hide you from anything above link level.', tag: 'configured' },
+    { mech: 'DNS-over-TLS · Quad9', note: 'System resolver policy requires TLS to Quad9. In the current preview the network’s own DNS server can be asked as well, also over TLS; a fix is not in the preview yet. This does not prove query success or cover applications using their own DNS.', tag: 'configured' },
     { mech: 'Hostname masked', note: 'A generic hostname is advertised on the network instead of your machine name.', tag: 'configured' },
     { mech: 'IPv6 privacy addresses', note: 'Temporary addresses rather than ones derived from the interface identifier.', tag: 'configured' },
     { mech: 'Firefox in bubblewrap', note: 'A real containment boundary with a restricted filesystem view. Not complete isolation.', tag: 'configured' },
     { mech: 'Read-only runtime root', note: 'System image files are read-only at runtime. Writable state remains; composefs alone does not establish verified boot.', tag: 'configured' },
-    { mech: 'Atomic update + rollback', note: 'Updates are staged and wait for a restart. In the current preview one can fail to apply, and you stay on the version you have; a fix is not in the preview yet. In a VM test on 11 October 2026, on an ArkaOS build, a broken update went back to the previous version on its own after three failed boots, an update that could not start went back too, and a healthy update stayed. On 12 October 2026 a broken update and a healthy update were also tried on one real laptop with the same results, again on an ArkaOS build; an update that fails before the system starts has not been tried on hardware. Personal files are not rolled back.', tag: 'experimental' },
+    { mech: 'Atomic update + rollback', note: 'Updates are staged and wait for a restart. In the current preview one can fail to apply, and you stay on the version you have; a fix is not in the preview yet. In a VM test on 23 December 2026, on a Nizho test build, a version that failed its start-up check went back on its own after three starts, and a good update stayed. In a VM test on 11 October 2026, on an ArkaOS build, a broken update went back to the previous version on its own after three failed boots, an update that could not start went back too, and a healthy update stayed. On 12 October 2026 a broken update and a healthy update were also tried on one real laptop with the same results, again on an ArkaOS build; an update that fails before the system starts has not been tried on hardware. Not tried with the preview image itself, or on a laptop with Nizho. Personal files are not rolled back.', tag: 'experimental' },
+    { mech: 'Signed images', note: 'The images are public and signed with the Nizho key. An image from the same address without that signature is refused: tried in a VM on a Nizho test build (23 December 2026) with an unsigned image and with one signed with another key. An older signed image is not refused.', tag: 'configured' },
+    { mech: 'Kernel options', note: 'Memory is cleared when it is handed out and again when it is freed, and the lockdown setting blocks ways to change the kernel while it runs. Hibernation is off because of it. Active in a VM on a Nizho test build (23 December 2026). What the options stop has not been tested.', tag: 'configured' },
     { mech: 'nizho-pulse prediction', note: 'Early warning models and thresholds are still being calibrated against real failures.', tag: 'experimental' },
-    { mech: 'Bare-metal hardware support', note: 'Testing has begun on a small set of machines. Wi-Fi, GPU and suspend vary.', tag: 'experimental' },
-    { mech: 'Graphical first-run setup', note: 'Asks for your language, account and look, then shows where your privacy settings stand. It has run in a VM, not yet on a real computer.', tag: 'experimental' },
-    { mech: 'Full-disk encryption by default', note: 'The installer ISO encrypts the disk (LUKS2) by default; tested in a VM on 12 October 2026, on an ArkaOS build. The VM and USB disk images are not encrypted.', tag: 'experimental' },
+    { mech: 'Bare-metal hardware support', note: 'Nizho has been installed on one laptop, a Nokia PureBook X14, next to Windows (23 December 2026). Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there. ArkaOS builds ran on two laptops. NVIDIA’s own driver is not in the preview.', tag: 'experimental' },
+    { mech: 'Graphical first-run setup', note: 'Asks for your language, account and look, then shows where your privacy settings stand. It has run in a VM and once on a laptop (23 December 2026).', tag: 'experimental' },
+    { mech: 'Full-disk encryption by default', note: 'The installer encrypts the system and your files (LUKS2) by default. Used on one laptop with Nizho (23 December 2026), where the recovery key opened the disk. The start files are not encrypted, so someone with the laptop in their hands could change them. The VM and USB disk images are not encrypted.', tag: 'experimental' },
     { mech: 'Measured boot, end to end', note: 'Partial coverage only. Do not rely on it.', tag: 'not yet' },
-    { mech: 'Graphical installer', note: "Fedora's installer (Anaconda) built from the image: you pick the disk, nothing is written before you confirm. Tested in a VM on 12 October 2026, on an ArkaOS build; not published and not tested on hardware. It still shows Fedora branding and asks for the passphrase twice. ArkaOS's own installer has put ArkaOS next to Windows on two laptops; Nizho's copy of it has not been tried on real hardware.", tag: 'experimental' },
+    { mech: 'Graphical installer', note: "Nizho's own installer: next to Windows, on an empty disk or erasing one, with a review page before anything is written. Next to Windows it has been tested in virtual machines. Encryption can use the TPM chip with a PIN. It has been used on one laptop, next to Windows with Secure Boot on (23 December 2026). Not published.", tag: 'experimental' },
     { mech: 'Autonomous recovery', note: 'Not shipped. Recovery is supervised.', tag: 'not yet' }
   ];
   var tb = document.getElementById('proofRows');
@@ -475,9 +537,9 @@ $ bootc rollback         # go back to the previous version at the next boot</pre
 
   // Project status: three lists.
   var STATUS = [
-    { head: 'Works today', dot: 'ok', items: ['Immutable bootc image, read-only root', 'KDE Plasma session', 'nizhod privacy enforcement', 'Firefox in a bubblewrap sandbox', 'nizho-pulse telemetry and detection'] },
-    { head: 'Being validated', dot: 'exp', items: ['Updates (in the current preview one can fail to apply)', 'Broader bare-metal validation', 'Reliability calibration', 'Display and scaling refinement', 'Graphical first-run UX', 'Additional privacy UX'] },
-    { head: 'Planned next', dot: 'no', items: ['Publishing the installer', 'Unlocking with the TPM', 'Stronger measured-boot coverage', 'Installer evolution', 'NizhoWM exploration', 'Agentic system interfaces (research)'] }
+    { head: 'Works today', dot: 'ok', items: ['Immutable bootc image, read-only root', 'KDE Plasma session', 'nizhod privacy enforcement', 'Firefox in a bubblewrap sandbox', 'nizho-pulse telemetry and detection', 'Signed updates, unsigned ones refused'] },
+    { head: 'Being validated', dot: 'exp', items: ['Updates (in the current preview one can fail to apply)', 'More laptops (Nizho has run on one)', 'Sound, camera, Bluetooth, gestures and sleep on a laptop', 'Reliability calibration', 'Display and scaling refinement', 'Graphical first-run UX', 'Additional privacy UX'] },
+    { head: 'Planned next', dot: 'no', items: ['Publishing the installer', 'Stronger measured-boot coverage', 'Installer evolution', 'NizhoWM exploration', 'Agentic system interfaces (research)'] }
   ];
   var sc = document.getElementById('statusCols');
   STATUS.forEach(function (c) {
@@ -489,12 +551,12 @@ $ bootc rollback         # go back to the previous version at the next boot</pre
 
   // Questions: native disclosure, so long answers are never cut off.
   var FAQS = [
-    { q: 'Does Nizho make me anonymous?', a: 'No. It reduces what your machine leaks by default: randomized MAC address, masked hostname, encrypted DNS, IPv6 privacy addresses. Your IP address is still visible to the sites you visit, and nothing here is a substitute for anonymity tooling.' },
-    { q: 'Can I use it as my daily driver?', a: 'Not yet. This is a Developer Preview: the Nizho installer is new and only tested in a VM, ArkaOS builds have run on just two laptops, and hardware support is still being validated. Run it in a VM, or on a machine you can afford to reinstall.' },
-    { q: 'What happens if an update breaks my system?', a: 'Updates are atomic: a new image is staged and booted rather than applied in place, and the image you came from stays on disk. In the current preview an update can also fail to apply, and you then stay on the version you have. After you restart into a new version, start-up checks run. If they fail, or the new version does not start at all, Nizho restarts to try again and, after three failed boots, goes back to the previous version by itself. You can also go back yourself with sudo bootc rollback and a restart. In a VM test on 11 October 2026, on an ArkaOS build, a deliberately broken update was rolled back without anyone touching it, a healthy update stayed, and the test files in /home and /var were unchanged. The same two cases also ran on one real laptop on 12 October 2026, again on an ArkaOS build; an update that fails before the system starts has not been tried on hardware.' },
+    { q: 'Does Nizho make me anonymous?', a: 'No. It reduces what your machine leaks by default: a made-up MAC address, a plain computer name, encrypted DNS, IPv6 privacy addresses. Your IP address is still visible to the sites you visit, and nothing here is a substitute for anonymity tooling.' },
+    { q: 'Can I use it as my daily driver?', a: 'Not yet. This is a Developer Preview: Nizho has been installed on one laptop, and sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there yet. There is also nothing to download yet. Run it in a VM, or on a machine you can afford to reinstall.' },
+    { q: 'What happens if an update breaks my system?', a: 'Updates are atomic: a new image is staged and booted rather than applied in place, and the image you came from stays on disk. In the current preview an update can also fail to apply, and you then stay on the version you have. After you restart into a new version, start-up checks run. If they fail, or the new version does not start at all, Nizho restarts to try again and, after three failed boots, goes back to the previous version by itself. You can also go back yourself with sudo bootc rollback and a restart. In a VM test on 23 December 2026, on a Nizho test build, both ways of going back worked and a good update stayed. This has not been tried with the preview image itself, or on a laptop with Nizho. In a VM test on 11 October 2026, on an ArkaOS build, a deliberately broken update was rolled back without anyone touching it, a healthy update stayed, and the test files in /home and /var were unchanged. The same two cases also ran on one real laptop on 12 October 2026, again on an ArkaOS build; an update that fails before the system starts has not been tried on hardware.' },
     { q: 'Is nizho-pulse self-healing?', a: 'No. It collects local telemetry, detects degradation, and is being validated for prediction and verification. Recovery actions are constrained and experimental. It recommends; you act.' },
     { q: 'Why Fedora bootc instead of building your own base?', a: 'Because the parts underneath already work. Kernel, drivers, composefs, systemd and KDE Plasma come from upstream, and Nizho spends its effort on the privacy and reliability layers above them.' },
-    { q: 'Is my data sent anywhere?', a: 'nizho-pulse telemetry stays on the device. Nizho has no account system and collects no usage analytics. The Fedora base still includes Fedora\'s own weekly install count; a change that turns it off is being tested. DNS queries go to Quad9 over TLS, so Quad9 sees them. In the current preview your network’s own DNS server can be asked as well, and then sees them too; a fix is being tested. The system also contacts other servers: Fedora\'s, every few minutes over plain HTTP, to notice sign-in pages; time servers, including ones run by Cloudflare and Google; and ghcr.io for updates. Each of them sees your IP address. Apps you use make their own connections.' }
+    { q: 'Is my data sent anywhere?', a: 'nizho-pulse telemetry stays on the device. Nizho has no account system and collects no usage analytics. The weekly install count of the Fedora base is turned off. DNS queries go to Quad9 over TLS, so Quad9 sees them. In the current preview your network’s own DNS server can be asked as well, and then sees them too; a fix is not in the preview yet. The system also contacts other servers: Fedora\'s, every few minutes over plain HTTP, to notice sign-in pages; time servers, including ones run by Cloudflare and Google; and ghcr.io for updates. Each of them sees your IP address. Apps you use make their own connections.' }
   ];
   var fl = document.getElementById('faqList');
   FAQS.forEach(function (f) {

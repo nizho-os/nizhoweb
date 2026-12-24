@@ -1,14 +1,15 @@
 # Nizho — public website
 
-`index.html` is the public landing page for Nizho: a single, self-contained
-file (no build step, no requests to other sites: no web fonts, scripts or images
-from elsewhere). Screenshots live in `img/` and come from tested images. Open it directly
+`index.html` is the public landing page for Nizho. `privacy.html`, `updates.html`
+and the pages in `docs/` go with it. There is no build step, and the pages load no
+fonts, scripts or images from other sites. Screenshots live in `img/` and were
+taken in a virtual machine. Open it directly
 or host it anywhere static.
 
 **One job:** explain Nizho to a first-time visitor, honestly. The copy is held
-to the same bar as the rest of the project — *honesty over marketing*. It claims
-only what a booted image actually does, and labels the dashboard as a UI mockup,
-not a security score.
+to the same bar as the rest of the project — *honesty over marketing*. It says
+where each thing was tested (a virtual machine or a laptop, which build, which day)
+and what has not been tried.
 
 ## Deploying (GitHub Pages)
 
@@ -39,14 +40,11 @@ Bing Webmaster Tools) once, and again if the page list changes.
 
 ## Links
 
-- **GitHub** (nav + footer) → the repository.
-- **Read the architecture** → in-page `#architecture` section.
-- **Docs** (footer) → `docs/` on GitHub.
-- **Build DP1 (qcow2)** → `docs/BUILDING.md`. DP1 is built from source (no
-  installer, by design). The built qcow2 is ~4 GB — over GitHub's 2 GB
-  release-asset limit — so it is *not* a release download. To offer a hosted
-  image later, compress it and host it externally (or split it), then repoint
-  this button.
+- **Source code**, **Report a problem**, **Security**, **Licence** (footer) → the
+  [nizho-os/nizho](https://github.com/nizho-os/nizho) repository.
+- **Docs**, **Getting started**, **USB notes** → `docs/` on this site.
+- **Build guide** → `docs/BUILDING.md` in nizho-os/nizho. There is no download yet:
+  the installer has been used on one laptop and is not published.
 
 ## Design notes
 
@@ -54,7 +52,8 @@ Bing Webmaster Tools) once, and again if the page list changes.
   remembered in `localStorage`; with no stored choice the page follows the OS.
 - Accent is green: `#0e8a5f`, and `#3ad19a` on dark.
 - The name: *Nizho* comes from the Tamil *nizhal* (நிழல்), shadow.
-- Type: **Fraunces** (display) + **IBM Plex Sans / Mono** (body / technical).
+- Type: **Noto Serif** (headings), **Inter** (text), **JetBrains Mono** (commands), used
+  if they are on the visitor's computer, with common system fonts as fallback.
 
 ---
 
@@ -67,7 +66,7 @@ because those aren't what Nizho is built from.
 ### Bio (< 160 characters)
 
 ```
-Immutable desktop Linux preview with atomic image updates and inspectable privacy settings. Recovery failed its VM test and remains under investigation.
+Immutable desktop Linux preview with atomic image updates and inspectable privacy settings. Not ready for everyday use; no download yet.
 ```
 
 ### Topics (20)
@@ -98,8 +97,8 @@ linux-distribution
 ### Search-friendly phrases (weave into descriptions / meta, don't spam)
 
 - image-based / immutable Linux desktop
-- atomic image upgrades; recovery currently fails its VM test
+- atomic image upgrades; going back after a broken update was tested in a VM on
+  23 December 2026, on a Nizho test build that is not released
 - read-only root filesystem (composefs)
 - system-level network privacy: encrypted DNS (DoT), MAC randomization
 - per-app browser sandboxing with bubblewrap
-- "the GrapheneOS-for-desktop gap"

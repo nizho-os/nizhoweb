@@ -22,6 +22,8 @@ REPO = "https://github.com/nizho-os/nizho/blob/main"
 # page, source file, title, one-line description, sections to keep (by their "## " heading; None
 # keeps the whole document). The text before the first "## " is always kept.
 PAGES = [
+    ("guide", "GUIDE.md", "User guide",
+     "How to use Nizho, from the USB stick to everyday use, and what to do when something goes wrong.", None),
     ("shortcuts", "SHORTCUTS.md", "Keyboard shortcuts",
      "Nizho's keyboard shortcuts, and which ones were pressed in a test.", None),
     ("recovery", "RECOVERY.md", "Going back to the previous version",
@@ -60,14 +62,41 @@ def fix_links(md):
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", repl, md)
 
 
+def pictures(body):
+    """Screenshots of this site: use the local file, with its dark copy when the page is dark."""
+    def repl(m):
+        alt, name = m.group(1), m.group(2)
+        one = lambda look, cls: f'<img class="{cls}" src="../img/{name}-{look}.png" alt="{alt}" width="1440" loading="lazy">'
+        return one("light", "shot-l") + one("dark", "shot-d")
+    # Documents that have their own page here.
+    for doc, own in (("SHORTCUTS", "shortcuts"), ("RECOVERY", "recovery")):
+        body = body.replace(f'href="{REPO}/docs/{doc}.md"', f'href="{own}.html"')
+    return re.sub(r'<img alt="([^"]*)" src="https://nizho-os\.github\.io/nizhoweb/img/([a-z-]+)-light\.png" />', repl, body)
+
+
 def page(slug, src, title, desc, keep, nizho, css, commit):
     md = (nizho / "docs" / src).read_text(encoding="utf-8")
     md = re.sub(r"\A# .*\n", "", md)  # the page sets its own heading
-    body = markdown.markdown(fix_links(sections(md, keep)), extensions=["tables", "fenced_code"], output_format="html")
+    body = markdown.markdown(fix_links(sections(md, keep)), extensions=["tables", "fenced_code", "toc"], output_format="html")
     body = body.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
     toc = "\n".join(
         f'          <li><a href="{p}.html"{" aria-current=\"page\"" if p == slug else ""}>{html.escape(t)}</a></li>'
         for p, _, t, _, _ in PAGES)
+    body = pictures(body)
+    # The list at the top is for narrow windows; wide ones show it beside the text.
+    body = re.sub(r"<p>Contents:</p>\n(<ol>.*?</ol>)", r'<div class="contents"><p>Contents:</p>\n\1</div>', body, count=1, flags=re.S)
+    here = "\n".join(f'          <li><a href="#{i}">{t}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
+    on = "" if here.count("<li>") < 2 else f"""  <aside class="toc on"><div class="stay">
+    <nav aria-label="On this page">
+      <div class="group">
+        <h2>On this page</h2>
+        <ul>
+{here}
+        </ul>
+      </div>
+    </nav>
+  </div></aside>
+"""
     which = "" if keep is None else " (the parts written for people using Nizho)"
     return f"""<!doctype html>
 <html lang="en">
@@ -100,19 +129,35 @@ def page(slug, src, title, desc, keep, nizho, css, commit):
 <!-- Made by tools/import-help.py from docs/{src} in nizho-os/nizho. Edit that file, not this one. -->
 <style>
 {css}
-.md {{ max-width: 76ch; }}
-.md > p, .md > ul, .md > ol, .md > pre, .md > .tw {{ margin-top: 16px; }}
+.md {{ max-width: 76ch; overflow-wrap: break-word; }}
+.md > p, .md > ul, .md > ol, .md > pre, .md > .tw, .md > .contents, .contents > ol {{ margin-top: 16px; }}
 .md h2 {{ margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }}
 .md h3 {{ margin-top: 32px; }}
 .md ul, .md ol {{ padding-left: 22px; }} .md li + li {{ margin-top: 6px; }}
 .md pre {{ background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; overflow-x: auto; }}
 .md .tw {{ overflow-x: auto; }}
+.md img {{ max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }}
+.md .shot-d {{ display: none; }}
+:root[data-theme="dark"] .md .shot-l {{ display: none; }} :root[data-theme="dark"] .md .shot-d {{ display: block; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) .md .shot-l {{ display: none; }} :root:not([data-theme="light"]) .md .shot-d {{ display: block; }} }}
+.md p > em:only-child {{ display: block; margin-top: -8px; font-size: 14px; font-style: normal; color: var(--ink-2); }}
+.md code {{ overflow-wrap: anywhere; }} .md pre code {{ overflow-wrap: normal; }}
+@media (max-width: 700px) {{ .md th, .md td {{ overflow-wrap: break-word; }} }}
 .md table {{ border-collapse: collapse; font-size: 15px; width: 100%; }}
 .md th {{ text-align: left; font: 600 14px var(--sans); color: var(--ink-2); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }}
 .md td {{ vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }}
+/* A table with six columns may be wider than the text, up to the page lists on both sides. */
+@media (min-width: 1800px) {{
+  .md .tw:has(th:nth-child(6)) {{ --w: calc(min(100vw - 16px, 2240px) - 756px); width: var(--w); margin-left: calc((100% - var(--w)) / 2); }}
+  .tw:has(th:nth-child(6)) table {{ table-layout: fixed; }}
+  .tw th:nth-child(1):nth-last-child(6) {{ width: 15%; }} .tw th:nth-child(2):nth-last-child(5) {{ width: 13%; }} .tw th:nth-child(3):nth-last-child(4) {{ width: 106px; }}
+  .tw th:nth-child(6) {{ width: 100px; }}
+}}
+@media (min-width: 2100px) {{ .md .tw:has(th:nth-child(6)) {{ --w: calc(min(100vw - 16px, 2240px) - 876px); }} }}
 .md td:first-child {{ font-weight: 600; }}
 .src {{ margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 64ch; }}
 aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); font-weight: 600; }}
+@media (min-width: 1280px) {{ .md, .src {{ max-width: none; }} }}
 </style>
 </head>
 <body>
@@ -132,8 +177,8 @@ aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); 
     </nav>
   </div>
 </header>
-<div class="layout">
-  <aside class="toc">
+<div class="layout{"" if on else " two"}">
+  <aside class="toc pages"><div class="stay">
     <nav aria-label="Help pages">
       <div class="group">
         <h2>Help</h2>
@@ -141,8 +186,18 @@ aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); 
 {toc}
         </ul>
       </div>
+      <div class="group">
+        <h2>About Nizho</h2>
+        <ul>
+          <li><a href="./#what-is-nizho">What is Nizho?</a></li>
+          <li><a href="./#prove">What we prove, and what we don’t</a></li>
+          <li><a href="./#how-it-works">How Nizho works</a></li>
+          <li><a href="./#status">Project status</a></li>
+          <li><a href="./#faq">Questions</a></li>
+        </ul>
+      </div>
     </nav>
-  </aside>
+  </div></aside>
   <main id="main">
     <h1>{html.escape(title)}</h1>
     <p class="src">Taken from <a href="{REPO}/docs/{src}">docs/{src}</a>{which} at commit
@@ -151,7 +206,7 @@ aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); 
 {body}
     </div>
   </main>
-</div>
+{on}</div>
 <footer class="site">
   <div class="wrap">
     <a href="../">Home</a>
@@ -180,6 +235,15 @@ aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); 
     try {{ localStorage.setItem('nizho-theme', next); }} catch (e) {{}}
     label();
   }});
+  // Mark the section being read. The list works without this.
+  var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) {{ return document.getElementById(a.getAttribute('href').slice(1)); }});
+  function mark() {{
+    var n = 0;
+    heads.forEach(function (h, i) {{ if (h && h.getBoundingClientRect().top < 140) n = i; }});
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+    links.forEach(function (a, i) {{ if (i === n) {{ if (!a.hasAttribute('aria-current')) {{ a.setAttribute('aria-current', 'true'); var box = a.closest('.stay'); box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); }} }} else a.removeAttribute('aria-current'); }});
+  }}
+  if (links.length) {{ addEventListener('scroll', mark, {{ passive: true }}); mark(); }}
 }})();
 </script>
 </body>
