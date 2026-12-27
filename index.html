@@ -285,7 +285,7 @@ main { overflow-x: clip; }
         </div>
         <div>
           <h3>Updates that wait for you</h3>
-          <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. The images are public and signed, and an update without Nizho’s signature is refused. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself. Going back after a failed start-up check was tested in a VM on a Nizho test build (23 December 2026), and on ArkaOS builds in a VM and on one laptop. A version that doesn’t start at all was tried only in a VM on an ArkaOS build. None of this has been tried with the preview image itself, or on a laptop with Nizho.</p>
+          <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. The images are public and signed, and an update without Nizho’s signature is refused. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself. Going back after a failed start-up check was tested in a VM on a Nizho test build (23 December 2026), and on ArkaOS builds in a VM and on one laptop. A version that doesn’t start at all was tried only in a VM on an ArkaOS build. Going back by itself has not been tried with the preview image, or on a laptop with Nizho.</p>
           <p style="margin-top:12px"><strong>Known problem:</strong> in the current preview an update can fail to apply when you restart. You then stay on the version you have. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet. An installed copy applies that update with its old version, so it may need a step by hand; we’ll describe it on the updates page.</p>
           <p style="margin-top:12px"><a href="updates.html">More about updates →</a></p>
         </div>
@@ -302,7 +302,7 @@ main { overflow-x: clip; }
     <div class="wrap">
       <div class="head">
       <h2>What’s in the preview</h2>
-      <p class="lead" style="margin-top:14px">Beyond the privacy settings, this is what the December 2026 preview adds to KDE Plasma. Each part says how far it’s been tested. A Nizho test build is newer than the preview and not released. On the one laptop with Nizho, only file conversion has been tried so far, from the command line.</p>
+      <p class="lead" style="margin-top:14px">Beyond the privacy settings, this is what the December 2026 preview adds to KDE Plasma. Each part says how far it’s been tested. A Nizho test build is newer than the preview and not released. On laptops only test builds have run, not the preview, and of the parts below only file conversion from the command line, three-finger swipes and Settings were tried there.</p>
       </div>
       <div class="body">
       <div class="rows">
@@ -314,7 +314,7 @@ main { overflow-x: clip; }
         <div class="row"><div><b>Windows programs</b><span>Opening an .exe file hands it to Bottles, once you’ve installed Bottles from App Library. It runs some Windows programs, not all.</span></div><div class="state test">The hand-over was tested in a VM on a Nizho build (17 December 2026), not which programs run</div></div>
         <div class="row"><div><b>A place for developer tools</b><span>Typing <code>dnf install</code> in a terminal puts the package in a container, so the system stays as it came. The container shares your home folder and is not a sandbox.</span></div><div class="state test">Not yet tested in a built image</div></div>
         <div class="row"><div><b>Tamil and Hindi typing</b><span>Setup can add a second way to type, by sound or with a standard layout. Meta + Space switches to it and back.</span></div><div class="state test">Tamil was tested in a VM on a Nizho test build (23 December 2026). Hindi hasn’t been tried in a built image</div></div>
-        <div class="row"><div><b>Three-finger swipes</b><span>Up shows all windows, down shows the desktop.</span></div><div class="state test">Known problem: in the current preview one swipe can do both. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet</div></div>
+        <div class="row"><div><b>Three-finger swipes</b><span>Up shows all windows, down shows the desktop.</span></div><div class="state test">Known problem: in the current preview one swipe can do both. The fix isn’t in the preview yet. With a Nizho test build that has it, the swipes worked on one laptop (25 December 2026)</div></div>
         <div class="row"><div><b>Battery settings</b><span>A charging limit where the laptop allows one, and a saver that slows background apps when the battery is low.</span></div><div class="state test">Not yet tested on a laptop</div></div>
       </div>
       </div>
@@ -371,6 +371,7 @@ main { overflow-x: clip; }
             <li>Going back to the previous version on its own after a broken update, keeping a good update, and going back by hand with one command. In a VM on a Nizho test build (23 December 2026) and on an ArkaOS build (11 October 2026); the first two also on one real laptop with an ArkaOS build (12 October 2026)</li>
             <li>Refusing an update that is not signed or is signed with another key, in a VM on a Nizho test build (23 December 2026)</li>
             <li>Installing Nizho from its USB installer on one laptop, a Nokia PureBook X14, next to Windows, with disk encryption and Secure Boot on (a test build, 23 December 2026). Both systems start, and the recovery key opened the disk.</li>
+            <li>Running a newer Nizho test build from a USB stick on a second laptop, an HP Victus 15, for one evening (25 December 2026): one update (started with a test script, not from the Updates app), sign-in, closing the lid twice, the screen lock, Wi-Fi, three-finger swipes and sound from Firefox.</li>
             <li>Booting an ArkaOS build from USB on one laptop</li>
             <li>ArkaOS, which Nizho began as, installed next to Windows on two laptops (21 November and 11 December 2026).</li>
           </ul>
@@ -387,10 +388,10 @@ main { overflow-x: clip; }
           <h3>Not yet</h3>
           <ul>
             <li>A download. The installer has been used on one laptop, but it isn’t published.</li>
-            <li>On a laptop with Nizho: sound, microphone, camera, Bluetooth, touchpad gestures, sleep, updating and going back. None of these has been tried there.</li>
+            <li>On a laptop with Nizho: microphone, camera, Bluetooth, updating and going back from the Updates app. None of these has been tried there.</li>
             <li>Secure Boot with Nizho’s own keys</li>
             <li>Support for a wide range of hardware</li>
-            <li>NVIDIA’s own driver. An image with it was built, but it has never been started on a laptop.</li>
+            <li>NVIDIA’s own driver. On 27 December 2026 a private test image with NVIDIA’s driver ran on one laptop (HP Victus 15, RTX 3050, Secure Boot off, from a USB stick). The desktop, a 3D test and video worked. Sleep did not work, and the screen stayed black after waking. Both were repaired by hand on that stick and then worked. The repairs have not been tried as part of an image yet, and no image with this driver is published.</li>
             <li>Anonymity of any kind. Nizho doesn’t hide who you are online.</li>
           </ul>
         </div>
@@ -414,7 +415,7 @@ main { overflow-x: clip; }
         </div>
         <div>
           <h3>From a USB stick</h3>
-          <p>For testing only. Nizho has been installed on one laptop so far, and ArkaOS builds on two. Wi-Fi, graphics or sleep may not work on yours.</p>
+          <p>For testing only. Test builds of Nizho have run on two laptops so far. Wi-Fi, graphics or sleep may not work on yours.</p>
           <a href="docs/#getting-started">USB notes →</a>
         </div>
         <div>
@@ -428,10 +429,12 @@ main { overflow-x: clip; }
         <h3 id="limits">Tested hardware and known limits</h3>
         <dl>
           <div><dt>No download yet</dt><dd>The installer was used from a USB stick on one laptop. It isn’t published.</dd></div>
-          <div><dt>One laptop</dt><dd>A Nizho test build was installed on a Nokia PureBook X14 (Intel i5-10210U) on 23 December 2026, next to Windows, with disk encryption and Secure Boot on. Both systems start. Windows showed its recovery screen once, the first time it was started from the Nizho menu; the cause is not known. Remote login could not be turned on. Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there.</dd></div>
+          <div><dt>Two laptops</dt><dd>A Nizho test build was installed on a Nokia PureBook X14 (Intel i5-10210U) on 23 December 2026, next to Windows, with disk encryption and Secure Boot on. Both systems start. Windows showed its recovery screen once, the first time it was started from the Nizho menu; the cause is not known. Remote login could not be turned on. Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there. A newer test build ran on an HP Victus 15 from a USB stick for one evening (25 December 2026). It was not installed on that laptop’s disk. One update (started with a test script, not from the Updates app), sleep and wake, Wi-Fi, three-finger swipes and sound worked there. One long sleep was measured there once, in the night to 26 December 2026: 523 minutes with the lid closed, on battery. The laptop woke. It used 1.02 W on average (from 34.55 to 25.68 Wh). It did not reach its deepest power state, as in the short sleeps before. This is one laptop, one night.</dd></div>          <div><dt>The installer can follow an old choice</dt><dd>Found by reading the installer’s code, and shown in a test with a slowed-down stand-in for the disk step. We do not know of a real install where it happened. After very quick changes of the choice, the installer could follow an earlier choice instead of the one you confirmed. That could be another disk, or erasing the disk instead of installing next to Windows. A repair is written and not in the public image yet. Until then, do not use the installer on a computer that has files you want to keep.</dd></div>
+          <div><dt>A space on the lock screen</dt><dd>A space pressed while only the clock shows can count as the first character of the password, and the password field does not appear. It was seen on the HP Victus 15 with a test build. Move the pointer to show the field, delete what is in it and type the password again.</dd></div>
+          <div><dt>Not every choice is kept</dt><dd>If you rename the computer outside setup, or turn temporary IPv6 addresses off, Nizho sets them back at its next check, about once a minute. This was read in the code and not tried.</dd></div>
           <div><dt>The start files are not encrypted</dt><dd>Disk encryption covers the system and your files. It does not cover the small part of the disk that starts the computer. Someone with the laptop in their hands could change it.</dd></div>
           <div><dt>No anonymity</dt><dd>Websites, accounts and apps can still identify you, and your internet address is not hidden.</dd></div>
-          <div><dt>No wide hardware support</dt><dd>On other computers, Wi-Fi, graphics or sleep may not work. NVIDIA’s own driver is not in the preview.</dd></div>
+          <div><dt>No wide hardware support</dt><dd>On other computers, Wi-Fi, graphics or sleep may not work. NVIDIA’s own driver is not in the preview; a private test image with it ran on one laptop (27 December 2026).</dd></div>
         </dl>
         <a href="docs/hardware.html">More about tested hardware →</a>
       </div>
