@@ -281,7 +281,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
     <p class="src">Written on 23 December 2026.</p>
     <div class="md">
 <p>Nizho is a developer preview. Keep a backup of anything you care about, and do not make it your only computer yet.</p>
-<p>This guide is written from the source of the test build of 23 December 2026. That build is newer than the published preview. The larger differences are marked "not in the preview yet". Almost everything here was tried in a virtual machine only, or not at all. Nizho has been installed on one laptop, a Nokia PureBook X14, on 23 December 2026: next to Windows, with disk encryption and Secure Boot on. Both systems start, and the recovery key worked. Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there. Your computer may behave differently.</p>
+<p>This guide is written from the source of the test build of 23 December 2026. That build is newer than the published preview. The larger differences are marked "not in the preview yet". Almost everything here was tried in a virtual machine only, or not at all. Nizho has been installed on one laptop, a Nokia PureBook X14, on 23 December 2026: next to Windows, with disk encryption and Secure Boot on. Both systems start, and the recovery key worked. Sound, microphone, camera, Bluetooth, gestures, sleep, updating and going back have not been tried there. A newer test build ran on an HP Victus 15 from a USB stick on 25 December 2026, for one evening: one update (started with a test script, not from the Updates app), sleep and wake, Wi-Fi, three-finger swipes and sound worked there. Your computer may behave differently.</p>
 <div class="contents"><p>Contents:</p>
 <ol>
 <li><a href="#what-you-need">What you need</a></li>
@@ -416,6 +416,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <p><strong>Check this laptop</strong> reads your hardware and disks and changes no disk. It only tells you what it read. It is not a test of Nizho on your computer.</p>
 <p><strong>No disk is written to until you confirm on the review page.</strong></p>
 <p>Then pick where to install.</p>
+<p><strong>For now, do not use the installer on a computer that has files you want to keep.</strong> After very quick changes of the choice it could follow an earlier choice instead of the one you confirmed. That could be another disk, or erasing the disk instead of installing next to Windows. A repair is written and not in the public image yet.</p>
 <h3 id="next-to-windows">Next to Windows</h3>
 <p>This has been tried in virtual machines and on one laptop, with Secure Boot on and disk encryption.</p>
 <p>Do this in Windows first:</p>
@@ -492,7 +493,7 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <h3 id="spaces">Spaces</h3>
 <p>A space is a separate screenful of windows. A new account has three. Click a peak in the top bar, or press <strong>Meta+Ctrl+left or right</strong>. <strong>Meta+W</strong> shows all windows and spaces.</p>
 <h3 id="touchpad">Touchpad</h3>
-<p>Three fingers up shows all windows, three fingers down shows the desktop, and three fingers left or right switches spaces. This needs a touchpad that reports three fingers. It has not been tried on a real touchpad.</p>
+<p>Three fingers up shows all windows, three fingers down shows the desktop, and three fingers left or right switches spaces. This needs a touchpad that reports three fingers. In the preview one swipe can do two things at once. With a newer test build the swipes worked on one laptop (25 December 2026).</p>
 <h3 id="meeting-mode">Meeting mode</h3>
 <p>Turn it on in Settings, <strong>Meeting mode</strong>, then press <strong>Save changes</strong>. While it is on:</p>
 <ul>
@@ -706,7 +707,7 @@ nizho remove org.videolan.VLC
 <li><strong>Battery saver</strong> slows apps in the background and uses the power saver profile. It turns on by itself at 20%.</li>
 <li><strong>60 Hz on battery</strong> (not in the preview yet), on screens that have a faster rate.</li>
 </ul>
-<p>Battery behaviour has not been measured on a laptop with Nizho. Hibernate is turned off.</p>
+<p>Battery use asleep was measured once on one laptop, an HP Victus 15 with a test build: 1.02 W on average in one night (523 minutes, 26 December 2026). Another laptop can behave differently. Hibernate is turned off.</p>
 <h2 id="developer-tools">Developer tools</h2>
 <p>Settings, <strong>Developer tools</strong> sets up one Fedora container, <code>nizho-dev</code>, for compilers, languages and VS Code. In a terminal, <code>dnf install</code> puts packages in that container. The container shares your home folder and network. It is not a sandbox. It needs 4 GB free.</p>
 <p>Git and VARA can be chosen in setup. Details, databases, Docker commands and serial boards are in <a href="https://github.com/nizho-os/nizho/blob/main/docs/INSTALLING-SOFTWARE.md">Installing software</a>. Much of this has not been tried on a running Nizho.</p>
@@ -802,7 +803,7 @@ nizho remove org.videolan.VLC
 </table></div>
 <p>The full list, with which keys were tried, is in <a href="shortcuts.html">Keyboard shortcuts</a>.</p>
 <h2 id="when-something-goes-wrong">When something goes wrong</h2>
-<p>The commands below are standard Linux tools. On the one laptop with Nizho, an old ArkaOS entry was removed from the start-up list with <code>efibootmgr</code>. The other steps that change the start-up list or the EFI partition have <strong>not been tested on a Nizho computer</strong>. Read all the steps first.</p>
+<p>The commands below are standard Linux tools. On the Nokia, an old ArkaOS entry was removed from the start-up list with <code>efibootmgr</code>. The other steps that change the start-up list or the EFI partition have <strong>not been tested on a Nizho computer</strong>. Read all the steps first.</p>
 <h3 id="the-laptop-starts-another-system">The laptop starts another system</h3>
 <p>After installing, the computer may go straight to Windows or an old system.</p>
 <ol>

@@ -286,9 +286,9 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
   </div></aside>
   <main id="main">
     <h1>Hardware</h1>
-    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/HARDWARE.md">docs/HARDWARE.md</a> as drafted on 23 December 2026. The full document is the reference.</p>
+    <p class="src">Taken from <a href="https://github.com/nizho-os/nizho/blob/main/docs/HARDWARE.md">docs/HARDWARE.md</a> as drafted on 26 December 2026. The full document is the reference.</p>
     <div class="md">
-<p>Nizho has been installed on one laptop, a Nokia PureBook X14, on 2026-12-23. It is the first row of the table. The other two rows are ArkaOS builds; Nizho began as a copy of ArkaOS and shares its base, but a result on ArkaOS is not a result on Nizho. No machine is listed here as working. This page records what testers report, including what failed.</p>
+<p>Test builds of Nizho have run on two laptops: installed on a Nokia PureBook X14 (2026-12-23), and from a USB stick on an HP Victus 15 (2026-12-25 to 2026-12-27). They are the first two rows of the table. The other two rows are ArkaOS builds; Nizho began as a copy of ArkaOS and shares its base, but a result on ArkaOS is not a result on Nizho. No machine is listed here as working. This page records what testers report, including what failed.</p>
 <h2 id="how-to-run-the-tool">How to run the tool</h2>
 <p><code>nizho-hwreport</code> prints a Markdown report. It reads files on your computer and runs three read-only tools if they are present: <code>lspci</code>, <code>kscreen-doctor</code> and <code>mokutil</code>. It sends nothing over the network and writes no files. The Containerfile installs it as <code>/usr/bin/nizho-hwreport</code>; from a source checkout, run <code>python3 hardware/nizho-hwreport</code>.</p>
 <pre><code>nizho-hwreport --redact-check &gt; report.md
@@ -324,6 +324,14 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 <td>Not published</td>
 </tr>
 <tr>
+<td><strong>Nizho:</strong> HP Victus 15 (the same laptop as in the last row), started from a USB stick and not installed on its disk</td>
+<td>A Nizho test build, newer than the preview and not released</td>
+<td>2026-12-25, one evening, and one night's sleep on 2026-12-26</td>
+<td>An update to this build was installed on the stick with a test script. Sign-in; no system service had failed. The lid was closed twice and the laptop slept and woke both times. The screen was locked and unlocked five times. Wi-Fi joined, and a wrong password gave a message. The three-finger swipes worked. Firefox played sound through the speakers. All pages of Settings opened.</td>
+<td>Asleep for one night (523 minutes, lid closed, on battery) the laptop used 1.02 W on average, from 34.55 to 25.68 Wh; measured once. It did not reach its deepest power state, as in the short sleeps before. For about a minute the Wi-Fi page in Settings said "Connecting" when Wi-Fi was already connected. The lock screen showed Fedora's wallpaper. Firefox had a close button only, without minimise and maximise. Not tried: installing to the disk, microphone, camera, Bluetooth, going back from the Updates app. NVIDIA's own driver: see <a href="#what-we-have-not-tested-at-all">below</a>.</td>
+<td>Not published</td>
+</tr>
+<tr>
 <td><strong>ArkaOS:</strong> Nokia PureBook NKi510UL85S, Intel Core i5-10210U, Intel UHD graphics, 8 GB RAM, AMI Aptio UEFI, BIOS N.1.02 (2020-10-23)</td>
 <td>First boot (2026-09-13): a raw image written to a USB stick, image version not recorded. Rollback test (2026-10-12): a USB stick with the image whose base digest is <code>684ffa4a</code>.</td>
 <td>First boot 2026-09-13. Rollback test 2026-10-12.</td>
@@ -341,29 +349,30 @@ aside.toc a[aria-current="page"] { color: var(--ink); background: var(--bg-2); f
 </tr>
 </tbody>
 </table></div>
-<p>Sources: <code>docs/FIELD-NOTES.md</code>, <code>docs/NOKIA-USB-DIAGNOSIS.md</code>, <code>docs/RELEASE-VALIDATION.md</code>, <code>docs/FEATURES.md</code>. For the Nokia, these are the project's own notes from one tester; the HP Victus results come from its owner's reports and a system log read on 2026-12-13. They were not made with <code>nizho-hwreport</code>, so no hardware report is published for either machine. Bluetooth, webcam, microphone, external monitor, fingerprint and printing are not recorded. The notes of 2026-09-13 also say that fixes made after that test are not confirmed on the laptop.</p>
+<p>Sources: <code>docs/TEST-LOG.md</code>, <code>docs/FIELD-NOTES.md</code>, <code>docs/NOKIA-USB-DIAGNOSIS.md</code>, <code>docs/RELEASE-VALIDATION.md</code>, <code>docs/FEATURES.md</code>. For the Nokia, these are the project's own notes from one tester; the ArkaOS results of the HP Victus come from written notes and a system log read on 2026-12-13, and its Nizho results from the person who tested it and the laptop's logs of 2026-12-25 to 2026-12-27. They were not made with <code>nizho-hwreport</code>, so no hardware report is published for either machine. Bluetooth, webcam, microphone, external monitor, fingerprint and printing are not recorded. The notes of 2026-09-13 also say that fixes made after that test are not confirmed on the laptop.</p>
 <h2 id="performance">Performance</h2>
 <p>Boot time, idle memory and battery have not been measured with the project's measuring script on any machine. <a href="https://github.com/nizho-os/nizho/blob/main/docs/PERFORMANCE.md">PERFORMANCE.md</a>
 has the budgets, the measuring script and what to record with each result.</p>
 <h2 id="what-we-have-not-tested-at-all">What we have not tested at all</h2>
 <ul>
-<li>With a Nizho build on a laptop: sound, microphone, camera, Bluetooth, touchpad gestures, sleep, updating and going back.</li>
-<li>Any laptop or desktop other than the two above, and Nizho on any but the Nokia.</li>
+<li>With a Nizho build on a laptop: microphone, camera, Bluetooth, and updating or going back from the Updates app.</li>
+<li>Any laptop or desktop other than the two above, and Nizho installed on the disk of any but the Nokia.</li>
 <li>The Nizho installer on a laptop in any other way than the one above: on an empty disk, erasing a disk, or without encryption.</li>
 <li>Dual boot with BitLocker turned on.</li>
 <li>Bluetooth pairing.</li>
 <li>Webcam and microphone.</li>
-<li>Speakers and the headphone jack (browser audio failed once and the fix is unconfirmed).</li>
+<li>The headphone jack. Speakers were tried on the HP Victus only.</li>
 <li>External monitors and multiple screens.</li>
 <li>HiDPI scaling on real panels. The first boot looked too small and the scale was not recorded.
   The image now has a login step, <code>system/nizho-display-scale</code>, that sets a scale once for each new
   screen from its EDID size when KWin left it at 100%. It is tested only with made-up EDIDs and a
   stand-in <code>kscreen-doctor</code> (<code>scripts/test-display-scale.py</code>). What it does on a real display has not been checked.</li>
-<li>Touchpad gestures beyond basic pointing.</li>
+<li>Four-finger gestures. Three-finger swipes were tried on the HP Victus only.</li>
 <li>Fingerprint readers.</li>
 <li>Printing and scanning.</li>
-<li>AMD graphics, and NVIDIA's own driver. An image with that driver was built but never started on a laptop, so it is experimental at most and not in the preview. The HP Victus runs its NVIDIA card on the open nouveau driver; nothing on that card was measured.</li>
-<li>Battery life, beyond the one reading by hand on the HP Victus.</li>
+<li>AMD graphics.</li>
+<li>NVIDIA's own driver, beyond one test on one laptop. On 2026-12-27 a private test image with NVIDIA's driver ran on one laptop (HP Victus 15, RTX 3050, Secure Boot off, from a USB stick). The desktop, a 3D test and video worked. Sleep did not work, and the screen stayed black after waking. Both were repaired by hand on that stick and then worked. The repairs have not been tried as part of an image yet, and no image with this driver is published. The preview uses the open nouveau driver.</li>
+<li>Battery life. There are only single readings from the HP Victus.</li>
 <li>Suspend and resume on any machine other than the two above, and hibernate.</li>
 <li>Wi-Fi chips other than the two in the machines above.</li>
 <li>Updates that fail before the system starts, on hardware.</li>
