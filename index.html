@@ -286,7 +286,7 @@ main { overflow-x: clip; }
         <div>
           <h3>Updates that wait for you</h3>
           <p>A new version is prepared next to the one you’re using and takes over only when you restart. Updates never restart your computer on their own, and the previous version is kept on disk. The images are public and signed, and an update without Nizho’s signature is refused. If a new version fails its start-up checks, or doesn’t start at all, Nizho tries it three times and then goes back to the previous version by itself. Going back after a failed start-up check was tested in a VM on a Nizho test build (23 December 2026), and on ArkaOS builds in a VM and on one laptop. A version that doesn’t start at all was tried only in a VM on an ArkaOS build. Going back by itself has not been tried with the preview image, or on a laptop with Nizho.</p>
-          <p style="margin-top:12px"><strong>Known problem:</strong> in the current preview an update can fail to apply when you restart. You then stay on the version you have. A fix worked in a VM on 18 December 2026 but isn’t in the preview yet. An installed copy applies that update with its old version, so it may need a step by hand; we’ll describe it on the updates page.</p>
+          <p style="margin-top:12px"><strong>Known problem:</strong> a copy on a version from before the evening of 28 December 2026 can lose an update when it restarts. It then stays on the version it had. This was repaired in the preview on 28 December and tested in a VM, not on a laptop. What to do with an older copy is on the updates page.</p>
           <p style="margin-top:12px"><a href="updates.html">More about updates →</a></p>
         </div>
         <div>
@@ -379,7 +379,7 @@ main { overflow-x: clip; }
         <div>
           <h3>Being tested</h3>
           <ul>
-            <li>Fixes for updates that don’t apply, for three-finger swipes, and for lookups that also reach your network’s DNS server. They are not in the preview yet.</li>
+            <li>Fixes for three-finger swipes and for lookups that also reach your network’s DNS server. They are not in the preview yet.</li>
             <li>More real laptops</li>
             <li>nizho-pulse, which watches system health locally. Its predictions are estimates and it takes no action on its own.</li>
           </ul>
