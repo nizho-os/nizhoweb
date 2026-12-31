@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<script src="look.js" data-fade="--bg --bg-2 --ink --ink-2 --line --accent --warn --pill-bg --pill-fg"></script>
 <title>Updates and going back · Nizho OS</title>
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -74,7 +75,8 @@ header.site .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; display:
 nav.main { margin-left: auto; display: flex; gap: 22px; font-size: 15px; align-items: center; flex-wrap: wrap; }
 nav.main a { color: var(--ink-2); text-decoration: none; padding: 8px 0; }
 nav.main a:hover { color: var(--ink); }
-.theme { background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font: 14px var(--sans); cursor: pointer; min-height: 32px; }
+.look { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0 -11px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; } .look:hover { background: var(--bg-2); } .look svg { width: 26px; height: 26px; }
+html[style*="transition"] :is(.sl, .sd, .mk-l, .mk-d, .shot-l, .shot-d) { transition: opacity .45s linear; } @starting-style { html[style*="transition"] :is(.sl, .sd, .mk-l, .mk-d, .shot-l, .shot-d) { opacity: 0; } }
 
 .layout { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
 aside.toc { position: sticky; top: 88px; padding: 48px 0; font-size: 15px; }
@@ -182,9 +184,8 @@ footer.site .end { margin-left: auto; }
 @media (max-width: 640px) {
   header.site .wrap { gap: 4px clamp(11px, 3.6vw, 18px); }
   nav.main { display: contents; }
-  .theme { margin-left: auto; }
+  .look { margin-left: auto; }
 }
-@media (max-width: 400px) { .theme { padding: 6px 10px; } }
 .md { max-width: 76ch; }
 .md > p, .md > ul, .md > ol, .md > pre, .md > .tw { margin-top: 16px; }
 .md h2 { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
@@ -251,7 +252,6 @@ aside.on { display: none; }
       <a href="docs/">Documentation</a>
       <a href="./#honest">What we can show</a>
       <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
-      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">Dark</button>
     </nav>
   </div>
 </header>
@@ -320,24 +320,5 @@ aside.on { display: none; }
     <span class="end">Developer Preview. Not affiliated with Fedora or the KDE project.</span>
   </div>
 </footer>
-<script>
-(function () {
-  var root = document.documentElement, btn = document.getElementById('theme');
-  function current() { var t = root.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-  function label() {
-    btn.textContent = current() === 'dark' ? 'Light' : 'Dark';
-    var bg = current() === 'dark' ? '#111317' : '#ffffff';
-    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.removeAttribute('media'); m.setAttribute('content', bg); });
-  }
-  try { var saved = localStorage.getItem('nizho-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  label();
-  btn.addEventListener('click', function () {
-    var next = current() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('nizho-theme', next); } catch (e) {}
-    label();
-  });
-})();
-</script>
 </body>
 </html>

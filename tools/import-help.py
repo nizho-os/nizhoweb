@@ -106,6 +106,7 @@ def page(slug, src, title, desc, keep, nizho, css, commit):
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<script src="../look.js" data-fade="--bg --bg-2 --ink --ink-2 --line --accent --warn --pill-bg --pill-fg"></script>
 <title>{html.escape(title)} · Nizho help</title>
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -173,7 +174,6 @@ aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); 
       <a href="./">Documentation</a>
       <a href="../#honest">What we can show</a>
       <a href="https://github.com/nizho-os/nizho" rel="noopener">Source code</a>
-      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">Dark</button>
     </nav>
   </div>
 </header>
@@ -220,21 +220,6 @@ aside.toc a[aria-current="page"] {{ color: var(--ink); background: var(--bg-2); 
 </footer>
 <script>
 (function () {{
-  var root = document.documentElement, btn = document.getElementById('theme');
-  function current() {{ var t = root.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }}
-  function label() {{
-    btn.textContent = current() === 'dark' ? 'Light' : 'Dark';
-    var bg = current() === 'dark' ? '#111317' : '#ffffff';
-    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) {{ m.removeAttribute('media'); m.setAttribute('content', bg); }});
-  }}
-  try {{ var saved = localStorage.getItem('nizho-theme'); if (saved) root.setAttribute('data-theme', saved); }} catch (e) {{}}
-  label();
-  btn.addEventListener('click', function () {{
-    var next = current() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try {{ localStorage.setItem('nizho-theme', next); }} catch (e) {{}}
-    label();
-  }});
   // Mark the section being read. The list works without this.
   var links = [].slice.call(document.querySelectorAll('aside.on a')), heads = links.map(function (a) {{ return document.getElementById(a.getAttribute('href').slice(1)); }});
   function mark() {{
